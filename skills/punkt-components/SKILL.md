@@ -126,6 +126,24 @@ selecting one clears the others. Form reset works the same way.
 Supported by: checkbox, combobox, datepicker, fileupload, radiobutton, select, textarea, textinput
 and timepicker. Button also takes `form`, to submit or reset a form it sits outside of.
 
+## Dropdowns in modals, cards and scroll containers
+
+Combobox, datepicker and timepicker open their dropdown with `position: fixed`, so it shows on top
+of the edges of a modal, a card or any container with `overflow: hidden` or `auto`. The dropdown
+stays in place in the DOM. It opens below the field and flips above it when only that side has
+room. When neither side has room, it opens on the side with more room and scrolls. It follows the
+field when the page or a container scrolls, and hides while the field is scrolled out of view.
+
+An ancestor with `transform`, `filter`, `perspective`, `backdrop-filter`, `contain: paint` or
+`layout`, or `will-change: transform` traps `position: fixed`. Inside such an ancestor, the dropdown
+flips and shrinks to fit the ancestor's visible area instead of showing on top of its edges.
+
+Escape closes an open dropdown and nothing else. A surrounding modal stays open, and the next
+Escape closes it.
+
+Only one dropdown is open at a time. Opening one, with the mouse or the keyboard, closes any other
+open combobox, datepicker or timepicker dropdown on the page.
+
 ## Content Security Policy (CSP)
 
 Punkt components load fonts and other resources from `https://punkt-cdn.oslo.kommune.no/`, and icons (SVG) from `https://cdn.ikoner.oslo.kommune.no/`. If the application uses a Content Security Policy, the CSP must allow both origins. This applies to all setup methods (NPM and CDN).

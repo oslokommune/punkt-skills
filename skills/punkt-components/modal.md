@@ -49,6 +49,10 @@ Dark mode: Yes
 - The content can be shown inline on the page
 - You only need to show a short message — use Alert or Messagebox instead
 
+Dropdowns from combobox, datepicker and timepicker inside the modal show on top of its edges. Escape
+closes an open dropdown first and the modal on the next press. See "Dropdowns in modals, cards and
+scroll containers" in SKILL.md.
+
 ## Props / Attributes
 
 | Prop (React)           | Attribute (Elements)   | Type                                 | Default    | Description                                                  |
@@ -72,6 +76,23 @@ Dark mode: Yes
 | ------------------- | ------------------ | ---------------------------------- |
 | `onClose`           | `close`            | Fires when the modal is closed     |
 | `onBackgroundClick` | `background-click` | Fires when the backdrop is clicked |
+
+The Elements `close` event bubbles, and so does `close` from a closable alert or messagebox. A
+`close` listener on `pkt-modal` also receives the `close` of such a component inside the modal, so
+check the target before you update state, or closing an alert closes the modal:
+
+```js
+modal.addEventListener('close', (event) => {
+  if (event.target !== modal) return
+  modalOpen = false
+})
+```
+
+React's `onClose` fires only when the modal itself closes.
+
+Don't put `transform`, `filter`, `perspective`, `backdrop-filter`, `will-change: transform` or
+`contain: paint` on the modal or its content. They make dropdowns from combobox, datepicker and
+timepicker fit inside that element instead of showing on top of the modal's edges.
 
 ## Slots
 
