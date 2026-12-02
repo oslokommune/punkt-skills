@@ -86,7 +86,7 @@ Form fields accept an `inputSize` prop (`input-size` attribute in Elements) with
 | `"xsmall"` | Very tight spaces where a small field is still too tall                 |
 
 Supported by: checkbox, checkbox group, combobox, datepicker, radio button, radio group, searchinput,
-select, textarea, textinput and timepicker. Checkboxes and radio buttons without `inputSize` inherit
+phone input, select, textarea, textinput and timepicker. Checkboxes and radio buttons without `inputSize` inherit
 the size of the surrounding group or Input Wrapper.
 
 ```jsx
@@ -123,12 +123,12 @@ submits the field with that form, wherever it is on the page:
 Radio buttons linked to the same form form one group, whether they are inside it or outside it, so
 selecting one clears the others. Form reset works the same way.
 
-Supported by: checkbox, combobox, datepicker, fileupload, radiobutton, select, textarea, textinput
-and timepicker. Button also takes `form`, to submit or reset a form it sits outside of.
+Supported by: checkbox, combobox, datepicker, fileupload, phone input, radiobutton, select,
+textarea, textinput and timepicker. Button also takes `form`, to submit or reset a form it sits outside of.
 
 ## Dropdowns in modals, cards and scroll containers
 
-Combobox, datepicker and timepicker open their dropdown with `position: fixed`, so it shows on top
+Combobox, datepicker, timepicker and phone input open their dropdown with `position: fixed`, so it shows on top
 of the edges of a modal, a card or any container with `overflow: hidden` or `auto`. The dropdown
 stays in place in the DOM. It opens below the field and flips above it when only that side has
 room. When neither side has room, it opens on the side with more room and scrolls. It follows the
@@ -142,7 +142,7 @@ Escape closes an open dropdown and nothing else. A surrounding modal stays open,
 Escape closes it.
 
 Only one dropdown is open at a time. Opening one, with the mouse or the keyboard, closes any other
-open combobox, datepicker or timepicker dropdown on the page.
+open combobox, datepicker, timepicker or phone input dropdown on the page.
 
 ## Content Security Policy (CSP)
 
@@ -206,16 +206,17 @@ subtree, or per component. See [Strings and overrides](strings.md).
 21. [Messagebox](messagebox.md)
 22. [Modal](modal.md)
 23. [Pagination](pagination.md)
-24. [Progressbar](progressbar.md)
-25. [Radio Button](radiobutton.md)
-26. [Radio Group](radio-group.md)
-27. [Search Input](searchinput.md)
-28. [Select](select.md)
-29. [Steps](steps.md)
-30. [Switch](switch.md)
-31. [Table](table.md)
-32. [Tabs](tabs.md)
-33. [Tag](tag.md)
-34. [Text Input](textinput.md)
-35. [Textarea](textarea.md)
-36. [Timepicker](timepicker.md)
+24. [Phone Input](phoneinput.md)
+25. [Progressbar](progressbar.md)
+26. [Radio Button](radiobutton.md)
+27. [Radio Group](radio-group.md)
+28. [Search Input](searchinput.md)
+29. [Select](select.md)
+30. [Steps](steps.md)
+31. [Switch](switch.md)
+32. [Table](table.md)
+33. [Tabs](tabs.md)
+34. [Tag](tag.md)
+35. [Text Input](textinput.md)
+36. [Textarea](textarea.md)
+37. [Timepicker](timepicker.md)

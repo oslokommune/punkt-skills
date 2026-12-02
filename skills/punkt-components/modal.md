@@ -49,7 +49,7 @@ Dark mode: Yes
 - The content can be shown inline on the page
 - You only need to show a short message — use Alert or Messagebox instead
 
-Dropdowns from combobox, datepicker and timepicker inside the modal show on top of its edges. Escape
+Dropdowns from combobox, datepicker, timepicker and phone input inside the modal show on top of its edges. Escape
 closes an open dropdown first and the modal on the next press. See "Dropdowns in modals, cards and
 scroll containers" in SKILL.md.
 
@@ -91,8 +91,8 @@ modal.addEventListener('close', (event) => {
 React's `onClose` fires only when the modal itself closes.
 
 Don't put `transform`, `filter`, `perspective`, `backdrop-filter`, `will-change: transform` or
-`contain: paint` on the modal or its content. They make dropdowns from combobox, datepicker and
-timepicker fit inside that element instead of showing on top of the modal's edges.
+`contain: paint` on the modal or its content. They make dropdowns from combobox, datepicker,
+timepicker and phone input fit inside that element instead of showing on top of the modal's edges.
 
 ## Slots
 

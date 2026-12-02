@@ -102,6 +102,9 @@ The catalogue is two levels: namespace → key.
 | `searchinput` | `placeholder`, `submit`                                      |
 | `listbox`     | Search field, empty list, add value, max reached             |
 | `combobox`    | Status messages for selection, search and the max limit      |
+| `phoneinput` | `countryCode`, `countryList`, `searchPlaceholder`, `noResults` |
+| `countries`   | Country names keyed by ISO code (Phone Input). See below     |
+| `countryAliases` | Extra search words per country (Phone Input). See below   |
 | `fileupload`  | Drop zone, queue actions, preview and announcements          |
 | `backlink`    | `label` (also Breadcrumbs with a single item)                |
 | `breadcrumbs` | `ariaLabel`                                                  |
@@ -117,6 +120,29 @@ import the catalogue:
 import { pktStringsNb } from '@oslokommune/punkt-react'
 console.log(pktStringsNb.validation)
 ```
+
+### Country names
+
+`countries` holds the country names in Phone Input, keyed by ISO 3166-1 alpha-2 code. It is not
+part of `pktStringsNb`, so only Phone Input ships the names. The Norwegian defaults are exported as
+`pktCountryNamesNb`.
+
+`countryAliases` holds extra search words per country, never shown: names people type that the
+displayed name doesn't contain, like Holland, England and UK. Norwegian defaults are
+`pktCountryAliasesNb`. A value is one word or a list, and an override replaces that country's
+aliases. The search also matches the ISO code (`GB`, `US`) and the calling code.
+
+Punkt ships English names and aliases. Set both:
+
+```ts
+import { pktCountryAliasesEn, pktCountryNamesEn, setPktStrings } from '@oslokommune/punkt-react'
+
+setPktStrings({ countries: pktCountryNamesEn, countryAliases: pktCountryAliasesEn })
+```
+
+Partial overrides work like any namespace: `{ countries: { TR: 'Turkey' } }` renames one country.
+The list is sorted by the language of the closest `lang` attribute, Norwegian if there is none, so
+set `lang="en"` on the page or around the field when the names are English.
 
 ## Deprecated props
 

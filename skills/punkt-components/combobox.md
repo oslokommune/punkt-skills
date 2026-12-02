@@ -73,7 +73,7 @@ When using multi select, selected values appear as tags. Tags can be placed insi
 | `optionalText`           | `optionaltext`           | string                                       | —                | Deprecated — use `strings`. See [Strings](strings.md)              |
 | `tagText`                | `tagtext`                | string                                       | —                | Custom tag text next to label                                      |
 | `fullwidth`              | `fullwidth`              | boolean                                      | `false`          | Field takes full width                                             |
-| `inputSize`              | `input-size`             | `"xsmall"` \| `"small"` \| `"medium"`        | `"medium"`       | Field height                                                       |
+| `inputSize`              | `input-size`             | `"xsmall"` \| `"small"` \| `"medium"`        | `"medium"`       | Field height, and the option list follows it                       |
 | `defaultOptions`         | `default-options`        | `Array<OptionObject>`                        | `[]`             | Initial options list (not modified by the component)               |
 | `options`                | `options`                | `Array<OptionObject>`                        | `[]`             | Current options list                                               |
 
@@ -87,7 +87,7 @@ When using multi select, selected values appear as tags. Tags can be placed insi
   description?: string    // Description of the option
   disabled?: boolean      // Option is disabled
   selected?: boolean      // Option is pre-selected
-  tagSkinColor?: string   // Tag color, default "blue": "blue" | "blue-dark" | "blue-light" | "green" | "red" | "yellow" | "beige" | "gray"
+  tagSkinColor?: string   // Tag color, default "blue-light": "blue" | "blue-dark" | "blue-light" | "green" | "red" | "yellow" | "beige" | "gray"
 }
 ```
 
@@ -96,6 +96,7 @@ When using multi select, selected values appear as tags. Tags can be placed insi
 - All fields must have a label — visible or hidden with `pkt-sr-only`
 - Labels must be connected to the field in code so screen readers read the correct information
 - The helptext is linked to the `role="combobox"` widget via `aria-describedby`, in both select-only and text-input mode
+- The `role="listbox"` element is the `<ul class="pkt-listbox__options">` with id `{id}-listbox`. The search field and banners sit beside it inside `.pkt-listbox`, not in the listbox. In tests, query `[role="listbox"]` or `#{id}-listbox`, and check `.pkt-listbox` for the open state (`pkt-listbox__open`)
 - Error messages must be visible text that identifies the specific field where the error occurred
 - Use single-column layout for form elements
 - Test that tags in multi select don't become visually overwhelming on small screens
