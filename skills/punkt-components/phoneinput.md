@@ -29,7 +29,8 @@ Calling codes are shared by several countries (+1, +7, +44, +47 and more). The l
 - **Typing the code:** the country code field is editable. Digits filter the list by calling code (`4` shows +40 to +49x). Letters search country names. Tab or a click elsewhere accepts an exact calling code and restores the previous one otherwise. Enter picks the first match. Escape restores the previous code.
 - **Picking from the list:** a click on the code or the chevron opens the list, scrolled to the selected country. The search field at the top searches names and codes. Choosing a country moves focus to the number field.
 - **Pasting a full number:** typing or pasting `+46 70 123 45 67` into the number field moves `+46` to the country code field.
-- **Autofill:** the fields get `autocomplete="tel-country-code"` and `autocomplete="tel-national"`.
+- **A number in the code field:** more than three digits can't be a calling code, so once typing stops for a moment the number moves to the number field (and a leading `+46` becomes the code). This catches the iPhone keyboard's number suggestion when the code field has focus.
+- **Autofill:** the number field gets `autocomplete="tel"`. When a browser fills in the full number with its calling code, the code moves to the code field. The code field has autofill off: the iPhone fills it with a code the user typed earlier, not the number's code. The iPhone only fills in the national number when it's from the phone's own country, so the selected code stays.
 
 The country list shows on top of the edges of modals, cards and `overflow` containers, closes when
 another dropdown opens, and Escape closes it without closing a surrounding modal. See "Dropdowns in
@@ -62,7 +63,7 @@ modals, cards and scroll containers" in SKILL.md.
 | `defaultValue`     | —                    | string                                | —          | Initial value, uncontrolled (React only)                               |
 | `countryCode`      | `country-code`       | string                                | `"+47"`    | Starting country code. A code in `value` wins                          |
 | `placeholder`      | `placeholder`        | string                                | —          | Hint in the number field                                               |
-| `autoComplete`     | `autocomplete`       | string                                | `"tel"`    | Split into `tel-country-code` and `tel-national`. `off` turns both off |
+| `autoComplete`     | `autocomplete`       | string                                | `"tel"`    | Applies to the number field (`tel`); the code field is always `off`             |
 | `readOnly`         | `readonly`           | boolean                               | `false`    | Read only                                                              |
 | `required`         | `required`           | boolean                               | `false`    | The number is required                                                 |
 | `disabled`         | `disabled`           | boolean                               | `false`    | Disables both fields                                                   |
