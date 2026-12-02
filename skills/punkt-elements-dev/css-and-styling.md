@@ -143,7 +143,7 @@ protected updated(changedProperties: PropertyValues): void {
 
 **2. Build aria ids from the same base as `forId`.** The wrapper derives `{forId}-helptext` and
 `{forId}-error` from what you pass as `forId`. Passing `this.id + '-input'` as `forId` while
-building `aria-errormessage` from `this.id` points the reference at an element that does not
+building the error id from `this.id` points the reference at an element that does not
 exist, and nothing fails loudly — check the ids resolve.
 
 **3. Describe the control, not the label.** `aria-describedby` belongs on the input itself; on a
@@ -154,6 +154,7 @@ aria-describedby=${ifDefined(
   describedByIds({
     id: this.id + '-input',
     hasHelptext: !!this.helptext || this.hasSlotContent('helptext'),
+    hasErrorMessage: this.hasError && !!this.errorMessage,
     hasCounter: showCounter,
   }),
 )}
@@ -173,11 +174,15 @@ a `<label>`: a label cannot name a fieldset.
 
 Composite controls need this on every focusable part, and the id still comes from `forId`:
 `pkt-timepicker` passes `forId={id}-hours` and puts the same `aria-describedby` on both
-spinbuttons, matching how it already shares one `aria-errormessage`. A widget whose `role` sits on
+spinbuttons, error included. A widget whose `role` sits on
 a wrapping element — `pkt-combobox` in select-only mode — needs it on that element too, not only
 on the fieldset around it.
 
-**4. Only emit `aria-errormessage` when there is an error**, and pair it with `aria-invalid`.
+**4. Link the error message through `aria-describedby`, not `aria-errormessage`**, and keep
+`aria-invalid` on the control. Screen reader support for `aria-errormessage` is uneven, so the
+error is not announced when focus lands in the field (#3855). Pass
+`hasErrorMessage: this.hasError && !!this.errorMessage` to `describedByIds`: the wrapper only
+renders `{forId}-error` when both are set, and the reference must not point at nothing.
 
 **5. Resolve tri-state props before forwarding.** `counter` and `hasFieldset` are
 `boolean | null` on `PktInputElement`: null means "derive a sensible default", explicit `false`

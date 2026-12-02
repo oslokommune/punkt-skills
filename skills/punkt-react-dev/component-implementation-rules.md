@@ -81,10 +81,15 @@ using the same base you pass as the wrapper's `forId`:
 const describedBy = describedByIds({
   id: inputId,
   hasHelptext: !!helptext,
+  hasErrorMessage: hasError && !!errorMessage,
   hasCounter: showCounter,
   ariaDescribedby,
 })
 ```
+
+The error message is linked here too, not with `aria-errormessage`, which screen readers support
+unevenly (#3855). Keep `aria-invalid` on the control. `hasErrorMessage` needs both `hasError` and
+`errorMessage`, because the wrapper only renders `{forId}-error` when both are set.
 
 `PktInputWrapper` emits `aria-describedby` itself only when `hasFieldset` is set, where it
 describes the group with the helptext and, when `hasError` and `errorMessage` are set, the error

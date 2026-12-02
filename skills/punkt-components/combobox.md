@@ -96,6 +96,7 @@ When using multi select, selected values appear as tags. Tags can be placed insi
 - All fields must have a label — visible or hidden with `pkt-sr-only`
 - Labels must be connected to the field in code so screen readers read the correct information
 - The helptext is linked to the `role="combobox"` widget via `aria-describedby`, in both select-only and text-input mode
+- With `hasError` and `errorMessage`, the error message is added to the same `aria-describedby`, and the widget gets `aria-invalid="true"`
 - The `role="listbox"` element is the `<ul class="pkt-listbox__options">` with id `{id}-listbox`. The search field and banners sit beside it inside `.pkt-listbox`, not in the listbox. In tests, query `[role="listbox"]` or `#{id}-listbox`, and check `.pkt-listbox` for the open state (`pkt-listbox__open`)
 - Error messages must be visible text that identifies the specific field where the error occurred
 - Use single-column layout for form elements
