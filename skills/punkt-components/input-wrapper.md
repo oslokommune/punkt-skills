@@ -41,7 +41,7 @@ Dark mode: Yes
 | `requiredText`           | `requiredText`           | string                                | —              | Deprecated — use `strings`. See [Strings](strings.md)                                                                            |
 | `tagText`                | `tagText`                | string                                | —              | Custom tag text next to label                                                                                                    |
 | `hasError`               | `hasError`               | boolean                               | `false`        | Shows error state                                                                                                                |
-| `errorMessage`           | `errorMessage`           | string                                | —              | Error message shown below the field                                                                                              |
+| `errorMessage`           | `errorMessage`           | string                                | —              | Error message shown below the field. React also takes JSX                                                                        |
 | `disabled`               | `disabled`               | boolean                               | `false`        | Disabled state. With `hasFieldset` the fieldset gets `disabled`, which disables every field in it, like `<fieldset disabled>`    |
 | `inline`                 | `inline`                 | boolean                               | `false`        | Display inline with page content                                                                                                 |
 | `hasFieldset`            | `hasFieldset`            | boolean                               | `false`        | Render as a `fieldset` with `legend` instead of `div`/`label`                                                                    |
@@ -49,6 +49,14 @@ Dark mode: Yes
 | `useWrapper`             | `useWrapper`             | boolean                               | `true`         | Enable/disable the wrapper                                                                                                       |
 | `size`                   | `input-wrapper-size`     | `"small"` \| `"medium"` \| `"xsmall"` | `"medium"`     | Size of label, help text and error message. Checkboxes and radio buttons inside inherit it unless they set their own `inputSize` |
 | `role`                   | `role`                   | string                                | —              | ARIA role for the wrapper element. Not set by default — use `hasFieldset` for real groups                                        |
+
+For a rich error message, such as one with a link, pass JSX to `errorMessage` in React. A string is
+shown as plain text there. Elements and the Astro components render a string `errorMessage` as HTML,
+so escape anything the user typed before putting it in the message.
+
+```tsx
+<PktTextinput hasError errorMessage={<>Ugyldig nummer. <a href="/hjelp">Se eksempler</a></>} />
+```
 
 ## Events
 

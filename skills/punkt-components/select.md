@@ -40,7 +40,7 @@ Dark mode: Yes
 | `helptextDropdown`       | `helptextDropdown`       | string  | —              | Expandable help text content                |
 | `helptextDropdownButton` | `helptextDropdownButton` | string  | —              | Deprecated — use `strings`. See [Strings](strings.md) |
 | `hasError`               | `hasError`               | boolean | `false`        | Shows error state                           |
-| `errorMessage`           | `errorMessage`           | string  | —              | Error message shown below the field         |
+| `errorMessage`           | `errorMessage`           | string  | —              | Error message shown below the field. React also takes JSX |
 | `disabled`               | `disabled`               | boolean | `false`        | Disables the field                          |
 | `inline`                 | `inline`                 | boolean | `false`        | Display inline with page content            |
 | `fullwidth`              | `fullwidth`              | boolean | `false`        | Field takes full width                      |

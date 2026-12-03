@@ -70,8 +70,9 @@ Rules that follow from this:
 - **The host needs a `display` rule** in `packages/css` — custom elements are `display: inline` by
   default. `display` only; never width or other layout properties.
 
-`packages/conformance` enforces this: it renders React and Elements and fails on any
-difference in the markup inside the host. Run `npm run test-conformance`.
+`packages/conformance` enforces this: it renders React, Elements and the Astro components in
+`packages/css/src/components/pkt/` and fails on any difference in the markup inside the host.
+Run `npm run test-conformance`.
 
 **Not yet migrated:** the form components still put the component class on the host (see
 [Input wrapper](#input-wrapper) below). They are logged as known divergences in the conformance suite.

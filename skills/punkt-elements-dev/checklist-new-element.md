@@ -31,3 +31,6 @@
 9. Verify the CSS classes exist in `@oslokommune/punkt-css` — if not, create them using the punkt-css-dev skill.
 10. Run `npm run build` to verify compilation. The build entry is picked up from the component directory automatically.
 11. Run `npm run test:run` to verify tests pass.
+12. Add the element to its conformance test in `packages/conformance/src/tests/` and run
+    `npm run test-conformance`. If the spec has `isHTML: true`, the Astro component in
+    `packages/css/src/components/pkt/` must produce the same markup.

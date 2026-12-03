@@ -53,15 +53,51 @@ import Layout from '../layouts/Layout.astro'
 
 ### Frontmatter
 
-Only the Layout import is needed. No other frontmatter fields:
+Import the Layout, plus any Astro components the page uses:
 
 ```astro
 ---
 import Layout from '../layouts/Layout.astro'
+import Alert from '../components/pkt/Alert.astro'
 ---
 ```
 
 The `title` prop is passed to `<Layout>` and sets the page `<title>`.
+
+## Astro components (the HTML recipes)
+
+`src/components/pkt/*.astro` render the same markup as the React and Elements components, and pages
+should use them instead of hand-written HTML. They are the third implementation in
+`packages/conformance` (React ≡ Elements ≡ Astro), and `punkt-css` publishes them in `dist/astro`
+with their rendered examples in `dist/html`. Rules:
+
+- **Props mirror the React props** (camelCase names, same defaults from `shared-types`). The
+  conformance tests pass the same props to all three.
+- **`Props` is built on the shared base type**, the same `IPkt…Base` from `shared-types` that React
+  and Elements extend (`export type Props = IPktTagBase`, or an interface that extends it). Leave
+  out what HTML can't do with `Omit` (`Omit<IPktLoaderBase, 'delay'>`), so the gap is visible in
+  the type. Astro-only props (`text`, `closed`, `id`) go in the interface itself, typed from
+  `shared-types` or `astro/types` (`HTMLAttributes<'span'>['role']`), never as hand-written unions.
+  Defaults come from the `*_DEFAULTS` constant.
+- **Texts come from `shared-strings`** through the `strings` prop, never hard-coded and never as
+  separate text props. Resolve them the way Elements does:
+  `const s = resolveStrings(['forms'], Astro.props.strings)`, then `optionalText = s.forms.optional`.
+  Components that wrap Inputwrapper pass `strings` on to it.
+- **Type-check with the Astro extension for VS Code** (`astro-build.astro-vscode`, recommended in
+  `.vscode/extensions.json`). It shows wrong or unknown props in `.astro` files, in the components
+  and in the dev pages.
+- **Icons are `<PktIcon>`**, which renders an empty `<pkt-icon>` element. `Layout.astro` loads
+  `@oslokommune/punkt-elements/dist/pkt-icon.js`, which fills it in. The tests fail if a component
+  renders an icon as anything other than `<pkt-icon>`.
+- **Generate an id when none is given** (`id = crypto.randomUUID()`), like React's `useGeneratedId`.
+- **Parent-to-child state** (groups, accordion) goes through `AsyncLocalStorage` around
+  `Astro.slots.render('default')` — see `check-group.ts` and `accordion-context.ts`. It is the Astro
+  counterpart to React context.
+- **Imports from `shared-types`, `shared-strings` and `shared-utils`** are allowed. The build
+  (`scripts/build-html.mjs`) copies them into `dist/astro/lib` and rewrites the imports.
+  `shared-types` and `shared-strings` are copied whole; `shared-utils` files are copied by following
+  the imports from the components, so a new util needs no change to the build.
+- **Client scripts are not part of the recipe.** The tests and `dist/html` strip them.
 
 ## Layouts
 
@@ -74,6 +110,7 @@ The standard layout. Provides:
 - Dark mode toggle (checkbox that sets `data-mode="dark"` on `<body>`)
 - Component navigation dropdown (`<select>` listing all pages)
 - Inline SVG sprite with common icons
+- Loads the `pkt-icon` element, so `<pkt-icon>` from the Astro components gets its SVG
 - `<slot />` for page content, inside a `.dev-layout` grid
 - Table of contents (`.dev-toc`) listing the first `<h1>` (as title), `<h2>` and `<h3>` (indented). Every such heading in `<main>` gets an `id` automatically (via `ensureHeadingIds` in `shared-utils/heading-ids`). Smooth-scrolls on click and highlights the section in view. Sticky on the right from `laptop-up`, a sticky menu bar (current section + dropdown) on smaller screens. Hidden when the page has fewer than two `<h2>`/`<h3>`
 

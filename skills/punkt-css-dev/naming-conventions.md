@@ -55,7 +55,7 @@ Consequences for CSS:
   rule the host is `display: inline` and the component sits wrong in the flow.
 
 `packages/conformance` enforces the "identical inside" half of this: it renders React, Elements
-and fails on any difference. Run `npm run test-conformance`.
+and the Astro components and fails on any difference. Run `npm run test-conformance`.
 
 **Not yet migrated:** the form components (`pkt-textinput`, `pkt-select`, `pkt-textarea`,
 `pkt-checkbox`, `pkt-radiobutton`, `pkt-input-wrapper`) still put the component class on the host,

@@ -10,5 +10,8 @@
 8. Export interface in `packages/react/src/components/interfaces.ts`.
 9. Create a dev page: `src/routes/{name}.tsx` and register it in `src/main.tsx` and `src/routes/root.tsx` (see [Dev Pages](dev-pages.md)).
 10. If the component needs props to render anything, add them to `requiredProps` in `src/utils/serverRenderCases.tsx`. The SSR and hydration tests render every exported component.
-11. Add a conformance test in `packages/conformance/src/tests/{name}.conformance.test.tsx` so React and Elements render the same markup.
+11. Add a conformance test in `packages/conformance/src/tests/{name}.conformance.test.tsx` so React and Elements render the same markup. If the spec has
+    `isHTML: true`, set `spec: '{name}'` there and write the Astro component in
+    `packages/css/src/components/pkt/`. The test fails without it. See the section
+    «HTML-oppskriftene» in `packages/conformance/README.md`.
 12. Run `npm run lint` and `npm run test` from `packages/react/`.

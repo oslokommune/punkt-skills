@@ -17,7 +17,7 @@ Key `tsconfig.json` settings for Lit:
   "shared-types": ["../../shared-types"],
   "shared-types/*": ["../../shared-types/*"],
   "shared-utils/*": ["../../shared-utils/*"],
-  "pkt/*": ["node_modules/@oslokommune/punkt-css/dist/*"],
+  "pkt/*": ["../css/src/*"],
   "pktAssets/*": ["node_modules/@oslokommune/punkt-assets/dist/*"],
   "componentSpecs/*": ["../../component-specs/*"],
   "punkt-elements": ["src/components/index.ts"]

@@ -42,12 +42,17 @@ resolve: {
     'shared-utils': '../../shared-utils/',
     'shared-strings': '../../shared-strings/',
     '@': path.resolve(__dirname, 'src'),
-    'pkt': '@oslokommune/punkt-css/dist',
+    'pkt': path.resolve(__dirname, '../css/src'),
     'pktAssets': '@oslokommune/punkt-assets/dist',
     'componentSpecs': '../../component-specs/',
   }
 }
 ```
+
+`pkt` points at the CSS package's **source**, not its built `dist`, so the demo app (`src/index.scss`,
+`@use 'pkt/scss/pkt'`) works without building `punkt-css` first. Elements does not depend on
+`punkt-css` in `package.json`; keep it that way, since `punkt-css` depends on Elements for
+`pkt-icon.js` in its dev pages.
 
 ## Dev app build (`vite.config-app.ts`)
 
