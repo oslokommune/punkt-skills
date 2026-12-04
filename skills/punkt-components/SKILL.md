@@ -126,6 +126,19 @@ selecting one clears the others. Form reset works the same way.
 Supported by: checkbox, combobox, datepicker, fileupload, phone input, radiobutton, select,
 textarea, textinput and timepicker. Button also takes `form`, to submit or reset a form it sits outside of.
 
+## Custom validation
+
+Form fields validate like native fields: `required`, `minlength` and `maxlength`, `min`, `max` and `step`, and `pattern` on textinput and phoneinput. For rules of your own, call `setCustomValidity()` as on a native field. A non-empty message makes the field invalid and stops the form from submitting. An empty string clears it. The message stays until you clear it, also when the value changes.
+
+```js
+const field = document.querySelector('pkt-textinput#username')
+field.setCustomValidity(taken ? 'Brukernavnet er opptatt' : '')
+```
+
+Every Elements form field also has `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()`. Punkt does not show the message in the field by itself: set `hasError` and `errorMessage` for that, or call `reportValidity()` for the browser's own message.
+
+In React, textinput, textarea, select, checkbox and radio forward `ref` to the native field, so call the same methods on `ref.current`. Combobox, datepicker, timepicker and phoneinput don't expose them in React.
+
 ## Dropdowns in modals, cards and scroll containers
 
 Combobox, datepicker, timepicker and phone input open their dropdown with `position: fixed`, so it shows on top

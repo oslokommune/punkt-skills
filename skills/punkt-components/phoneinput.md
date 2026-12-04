@@ -66,6 +66,7 @@ modals, cards and scroll containers" in SKILL.md.
 | `autoComplete`     | `autocomplete`       | string                                | `"tel"`    | Applies to the number field (`tel`); the code field is always `off`             |
 | `readOnly`         | `readonly`           | boolean                               | `false`    | Read only                                                              |
 | `required`         | `required`           | boolean                               | `false`    | The number is required                                                 |
+| `pattern`          | `pattern`            | string                                | —          | Regular expression the number must match, like the native `pattern` attribute. Checks the number field, without the country code |
 | `disabled`         | `disabled`           | boolean                               | `false`    | Disables both fields                                                   |
 | `helptext`         | `helptext`           | string                                | —          | Help text below the label                                              |
 | `helptextDropdown` | `helptextDropdown`   | string                                | —          | Expandable help text                                                   |

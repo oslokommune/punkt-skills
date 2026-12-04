@@ -256,7 +256,13 @@ Validates the input and sets the `ElementInternals` validity state. Checks, in o
 7. `stepMismatch` → `stepMismatch`
 8. `rangeOverflow` → `rangeOverflow` (with `{max}` substitution)
 9. `customError` → uses the input's `validationMessage`
-10. Otherwise → valid (`setValidity({})`)
+10. Otherwise → valid
+
+#### `setCustomValidity(message)` and `applyValidity()`
+
+`setCustomValidity(message)` works like the native method. A non-empty message makes the field invalid with `customError`, and the message wins over a built-in one, whose flag stays set. An empty string clears it. The message is stored on the host, so it survives value changes, re-renders and form reset, as in native HTML. The host also exposes `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` from `ElementInternals`.
+
+**Never call `this.internals.setValidity()` directly**, in the base class or a subclass. Use `applyValidity(flags, message, anchor)`. It adds the custom message, and it passes every flag, because `element-internals-polyfill` merges new flags into the old ones instead of resetting them, which leaves stale flags behind. A subclass that overrides `manageValidity()` (timepicker) must use it too. `src/base-elements/custom-validity.test.ts` runs the API against every form element.
 
 `minlength` and `maxlength` count characters, except when `multiple` is set: then they count selected items (combobox options, datepicker dates). The public `value` of those components is a comma-joined string, so its `.length` is a character count and cannot be used directly.
 
