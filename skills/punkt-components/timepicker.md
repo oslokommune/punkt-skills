@@ -43,48 +43,49 @@ Dark mode: Yes
 
 ## Props / Attributes
 
-| Prop (React)             | Attribute (Elements)       | Type               | Default          | Description                                              |
-| ------------------------ | -------------------------- | ------------------ | ---------------- | -------------------------------------------------------- |
-| `id`                     | `id`                       | string             | —                | Unique identifier (required)                             |
-| `name`                   | `name`                     | string             | —                | Form field name; falls back to `id`                      |
-| `form`                   | `form`                     | string             | —                | `id` of the `<form>` the field belongs to, when it sits outside it |
-| `label`                  | `label`                    | string             | —                | Label displayed above the field (required)               |
-| `value`                  | `value`                    | string             | —                | Controlled value in `HH:MM` format                       |
-| `defaultValue`           | —                          | string             | —                | Initial value (uncontrolled mode, React only)            |
-| `min`                    | `min`                      | string             | —                | Earliest valid time (`HH:MM`)                            |
-| `max`                    | `max`                      | string             | —                | Latest valid time (`HH:MM`)                              |
-| `step`                   | `step`                     | number             | `60`             | Step in seconds. Must divide evenly into minutes or be exactly `3600` |
-| `hidePicker`             | `hide-picker`              | boolean            | `false`          | Hides the clock button; shows a static icon              |
-| `stepArrows`             | `step-arrows`              | boolean            | `false`          | Shows prev/next step buttons instead of the dropdown     |
-| `helptext`               | `helptext`                 | string             | —                | Help text below the label                                |
-| `helptextDropdown`       | `helptext-dropdown`        | string             | —                | Expandable help text content                             |
-| `helptextDropdownButton` | `helptext-dropdown-button` | string             | `"Les mer"`      | Button text for expandable help                          |
-| `disabled`               | `disabled`                 | boolean            | `false`          | Disables the timepicker                                  |
-| `required`               | `required`                 | boolean            | `false`          | Field is required                                        |
-| `fullwidth`              | `fullwidth`                | boolean            | `false`          | Field takes full width                                   |
-| `inputSize`              | `input-size`               | `"xsmall"` \| `"small"` \| `"medium"` | `"medium"`       | Field height                                             |
-| `hasError`               | `hasError`                 | boolean            | `false`          | Shows error state                                        |
-| `errorMessage`           | `errorMessage`             | string             | —                | Error message shown below the field                      |
-| `requiredTag`            | `requiredTag`              | boolean            | `false`          | Show "Required" tag next to label                        |
-| `requiredText`           | `requiredText`             | string             | `"Må fylles ut"` | Deprecated — use `strings`. See [Strings](strings.md)                                 |
-| `optionalTag`            | `optionalTag`              | boolean            | `false`          | Show "Optional" tag next to label                        |
-| `optionalText`           | `optionalText`             | string             | `"Valgfritt"`    | Deprecated — use `strings`. See [Strings](strings.md)                                 |
-| `tagText`                | `tagText`                  | string             | —                | Custom tag text next to label                            |
-| `useWrapper`             | `useWrapper`               | boolean            | `true`           | Show label, help text, and wrapper                       |
-| `inline`                 | `inline`                   | boolean            | `false`          | Inline layout                                            |
-| `strings`                | `strings`                  | TPktStringsOverride | —               | Overrides text for this component. See [Strings](strings.md) |
-| `ariaDescribedby`        | `aria-describedby`         | string             | —                | ID of element describing the field                       |
+| Prop (React)             | Attribute (Elements)     | Type                                  | Default    | Description                                                                                       |
+| ------------------------ | ------------------------ | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
+| `id`                     | `id`                     | string                                | —          | Unique identifier. Required in React; Elements generates one                                      |
+| `name`                   | `name`                   | string                                | —          | Form field name; falls back to `id`                                                               |
+| `form`                   | `form`                   | string                                | —          | `id` of the `<form>` the field belongs to, when it sits outside it                                |
+| `label`                  | `label`                  | string                                | —          | Label displayed above the field. Required in React                                                |
+| `value`                  | `value`                  | string                                | —          | Value in `HH:MM` format                                                                           |
+| `defaultValue`           | `defaultvalue`           | string                                | —          | Value at start and after a form reset (`HH:MM`). Gives an uncontrolled field in React             |
+| `min`                    | `min`                    | string                                | —          | Earliest valid time (`HH:MM`)                                                                     |
+| `max`                    | `max`                    | string                                | —          | Latest valid time (`HH:MM`)                                                                       |
+| `step`                   | `step`                   | number                                | `60`       | Step in seconds: a whole number of minutes that divides an hour, or exactly `3600`                |
+| `hidePicker`             | `hide-picker`            | boolean                               | `false`    | Hides the clock button; shows a static icon                                                       |
+| `stepArrows`             | `step-arrows`            | boolean                               | `false`    | Shows prev/next step buttons instead of the dropdown                                              |
+| `helptext`               | `helptext`               | string                                | —          | Help text below the label                                                                         |
+| `helptextDropdown`       | `helptextdropdown`       | string                                | —          | Expandable help text content                                                                      |
+| `helptextDropdownButton` | `helptextdropdownbutton` | string                                | —          | Deprecated. Use `strings`, see [Strings](strings.md)                                              |
+| `disabled`               | `disabled`               | boolean                               | `false`    | Disables the timepicker                                                                           |
+| `required`               | `required`               | boolean                               | `false`    | Field is required                                                                                 |
+| `fullwidth`              | `fullwidth`              | boolean                               | `false`    | Field takes full width                                                                            |
+| `inputSize`              | `input-size`             | `"xsmall"` \| `"small"` \| `"medium"` | `"medium"` | Field height                                                                                      |
+| `hasError`               | `haserror`               | boolean                               | `false`    | Shows error state                                                                                 |
+| `errorMessage`           | `errormessage`           | string                                | —          | Error message shown below the field                                                               |
+| `requiredTag`            | `requiredtag`            | boolean                               | `false`    | Show "Required" tag next to label                                                                 |
+| `requiredText`           | `requiredtext`           | string                                | —          | Deprecated. Use `strings`, see [Strings](strings.md)                                              |
+| `optionalTag`            | `optionaltag`            | boolean                               | `false`    | Show "Optional" tag next to label                                                                 |
+| `optionalText`           | `optionaltext`           | string                                | —          | Deprecated. Use `strings`, see [Strings](strings.md)                                              |
+| `tagText`                | `tagtext`                | string                                | —          | Custom tag text next to label                                                                     |
+| `useWrapper`             | `usewrapper`             | boolean                               | `true`     | Show label, help text, and wrapper                                                                |
+| `hasFieldset`            | `hasfieldset`            | boolean                               | —          | Use `fieldset` and `legend` instead of `label`, when hours and minutes are described as one group |
+| `inline`                 | `inline`                 | boolean                               | `false`    | Inline layout                                                                                     |
+| `strings`                | `strings`                | TPktStringsOverride                   | —          | Overrides text for this component. See [Strings](strings.md)                                      |
+| `ariaDescribedby`        | `aria-describedby`       | string                                | —          | ID of element describing the field                                                                |
 
 ## Events
 
-| Event (React)      | Event (Elements) | Description                                                                             |
-| ------------------ | ---------------- | --------------------------------------------------------------------------------------- |
-| `onChange`          | `change`         | Fires when a time is committed. `e.target.value` contains the `HH:MM` string.          |
-| `onValueChange`    | `value-change`   | Returns the committed `HH:MM` string (`string` in React, `CustomEvent.detail` in Elements) |
-| `onInput`          | `input`          | Fires on each keystroke or arrow-key spin while editing                                 |
-| `onFocus`          | `focus`          | Fires when focus enters the component from outside                                      |
-| `onBlur`           | `blur`           | Fires when focus leaves the component entirely                                          |
-| —                  | `toggleHelpText` | Fires when expandable help text opens/closes. `{ isOpen: boolean }`                     |
+| Event (React)   | Event (Elements) | Description                                                                                                                                                                         |
+| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onChange`      | `change`         | Fires when a new time is committed or the field is cleared. `e.target.value` contains the `HH:MM` string                                                                            |
+| `onValueChange` | `value-change`   | Returns the committed `HH:MM` string, or `''` when cleared (`string` in React, `CustomEvent.detail` in Elements)                                                                    |
+| —               | `input`          | Elements: fires on each keystroke or arrow-key step while editing. React has no `onInput`                                                                                           |
+| `onFocus`       | `focus`          | Fires once when focus enters the component from outside                                                                                                                             |
+| `onBlur`        | `blur`           | Fires once when focus leaves the component entirely                                                                                                                                 |
+| —               | —                | `toggleHelpText` is dispatched by the inner input wrapper with `bubbles: false`. `pkt-timepicker` does not re-dispatch it, and React `PktTimepicker` has no `onToggleHelpText` prop |
 
 ## Accessibility
 
