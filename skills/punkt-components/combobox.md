@@ -1,188 +1,107 @@
 # Combobox
 
-Combobox (multiselect) combines a text field with a dropdown list. It lets the user search by typing text (to filter options), select one or more items from a predefined list, and optionally add custom values. Useful when there are many options to choose from.
+Text field with a dropdown list: the user filters by typing, picks one or several options, and can add their own values. When to use it instead of radio buttons, select or checkboxes: [choosing-inputs.md](../punkt-form-design/choosing-inputs.md).
 
-## Availability
+**React:** `PktCombobox` · **Elements:** `<pkt-combobox>` · **Dark mode:** yes
 
-| Package        | Available | Tag / Import                                                                                 |
-| -------------- | --------- | -------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktCombobox>` — `import { PktCombobox } from '@oslokommune/punkt-react'`                   |
-| Elements       | Yes       | `<pkt-combobox>` — `import '@oslokommune/punkt-elements/dist/pkt-combobox.js'`               |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-combobox.js" type="module">` |
+## Contents
 
-Dark mode: Yes
-
-## Variants
-
-| Type          | Use                              |
-| ------------- | -------------------------------- |
-| Single select | User can choose only one option  |
-| Multi select  | User can choose multiple options |
-
-When using multi select, selected values appear as tags. Tags can be placed inside or outside the field via `tagPlacement`.
-
-## Usage guidelines
-
-**Use combobox when:**
-
-- The user has many options and can select more than one
-- You want the user to search or filter options
-- The user should be able to enter free text
-
-**Avoid combobox when:**
-
-- There are fewer than 3 options — use Checkbox or Radio Button instead
-- It's important that the user only chooses from a fixed list — use Select
-- Only search is needed — use Search Input instead
-
-**Content guidelines:**
-
-- Write clear, descriptive labels and help text
-- Explain rules like max selections or free text input in the help text
-- If you allow custom values, explain how the user should use the component
+- Props / Attributes
+- Option object
+- Events
+- Testing
+- Examples
 
 ## Props / Attributes
 
-| Prop (React)             | Attribute (Elements)     | Type                                         | Default          | Description                                                        |
-| ------------------------ | ------------------------ | -------------------------------------------- | ---------------- | ------------------------------------------------------------------ |
-| `name`                   | `name`                   | string                                       | —                | Form field name                                                    |
-| `form`                   | `form`                   | string                                       | —                | `id` of the `<form>` the field belongs to, when it sits outside it |
-| `id`                     | `id`                     | string                                       | —                | Unique identifier                                                  |
-| `ariaDescribedby`        | `aria-describedby`       | string                                       | —                | `id` of an extra element describing the field                      |
-| `label`                  | `label`                  | string                                       | —                | Label displayed above the field                                    |
-| `placeholder`            | `placeholder`            | string                                       | —                | Hint text shown when empty                                         |
-| `multiple`               | `multiple`               | boolean                                      | `false`          | Allow selecting multiple options                                   |
-| `tagPlacement`           | `tag-placement`          | `"inside"` \| `"outside"`                    | —                | Where selected tags appear in multi select                         |
-| `maxlength`              | `maxlength`              | number                                       | —                | Max number of selections in multi select                           |
-| `typeahead`              | `typeahead`              | boolean                                      | `false`          | Auto-complete from the options list                                |
-| `includeSearch`          | `include-search`         | boolean                                      | `false`          | Include a search field inside the dropdown                         |
-| `searchPlaceholder`      | `search-placeholder`     | string                                       | `"Søk…"`         | Placeholder text for the search field in dropdown                  |
-| `allowUserInput`         | `allow-user-input`       | boolean                                      | `false`          | Allow the user to add custom values                                |
-| `displayValueAs`         | `display-value-as`       | `"label"` \| `"value"` \| `"prefixAndValue"` | `"label"`        | How the selected value is displayed                                |
-| `value`                  | `value`                  | `string` \| `string[]`                       | —                | Selected value (string for single, array for multi)                |
-| `helptext`               | `helptext`               | string                                       | —                | Help text below the label                                          |
-| `helptextDropdown`       | `helptextdropdown`       | string                                       | —                | Expandable help text content                                       |
-| `helptextDropdownButton` | `helptextdropdownbutton` | string                                       | `forms.readMore` | Deprecated — use `strings`. See [Strings](strings.md)              |
-| `disabled`               | `disabled`               | boolean                                      | `false`          | Disables the field                                                 |
-| `hasError`               | `haserror`               | boolean                                      | `false`          | Shows error state                                                  |
-| `errorMessage`           | `errormessage`           | string                                       | —                | Error message shown below the field                                |
-| `required`               | `required`               | boolean                                      | `false`          | Field is required                                                  |
-| `requiredTag`            | `requiredtag`            | boolean                                      | `false`          | Show "Required" tag next to label                                  |
-| `requiredText`           | `requiredtext`           | string                                       | —                | Deprecated — use `strings`. See [Strings](strings.md)              |
-| `optionalTag`            | `optionaltag`            | boolean                                      | `false`          | Show "Optional" tag next to label                                  |
-| `optionalText`           | `optionaltext`           | string                                       | —                | Deprecated — use `strings`. See [Strings](strings.md)              |
-| `tagText`                | `tagtext`                | string                                       | —                | Custom tag text next to label                                      |
-| `fullwidth`              | `fullwidth`              | boolean                                      | `false`          | Field takes full width                                             |
-| `inputSize`              | `input-size`             | `"xsmall"` \| `"small"` \| `"medium"`        | `"medium"`       | Field height, and the option list follows it                       |
-| `defaultOptions`         | `default-options`        | `Array<OptionObject>`                        | `[]`             | Initial options list (not modified by the component)               |
-| `options`                | `options`                | `Array<OptionObject>`                        | `[]`             | Current options list                                               |
+| Prop (React)       | Attribute (Elements) | Type                                         | Default        | Description                                                          |
+| ------------------ | -------------------- | -------------------------------------------- | -------------- | -------------------------------------------------------------------- |
+| `id`               | `id`                 | string                                       | **required**   | Unique id                                                            |
+| `label`            | `label`              | string                                       | —              | Label above the field                                                |
+| `name`             | `name`               | string                                       | —              | Form field name                                                      |
+| `form`             | `form`               | string                                       | —              | `id` of the `<form>` the field belongs to, when it sits outside it   |
+| `options`          | `options`            | `Array<Option>`                              | `[]`           | Current options (see below)                                          |
+| `defaultOptions`   | `default-options`    | `Array<Option>`                              | `[]`           | Initial options; the component doesn't change this list             |
+| `value`            | `value`              | `string` \| `string[]`                       | —              | Selected value: a string, or an array with `multiple`                |
+| `defaultValue`     | —                    | `string` \| `string[]`                       | —              | React only: initial value of an uncontrolled field                   |
+| `multiple`         | `multiple`           | boolean                                      | `false`        | Several selections, shown as tags                                    |
+| `maxlength`        | `maxlength`          | number                                       | —              | Max number of selections with `multiple`                             |
+| `tagPlacement`     | `tag-placement`      | `"inside"` \| `"outside"`                    | —              | Where the tags sit with `multiple`                                   |
+| `typeahead`        | `typeahead`          | boolean                                      | `false`        | Completes the text from the options                                  |
+| `includeSearch`    | `include-search`     | boolean                                      | `false`        | Search field inside the dropdown                                     |
+| `searchPlaceholder`| `search-placeholder` | string                                       | `"Søk…"`       | Placeholder of that search field. Prefer `strings` ([strings.md](strings.md)) |
+| `allowUserInput`   | `allow-user-input`   | boolean                                      | `false`        | Lets the user add their own values                                   |
+| `displayValueAs`   | `display-value-as`   | `"label"` \| `"value"` \| `"prefixAndValue"` | `"label"`      | How the selected value is shown                                      |
+| `placeholder`      | `placeholder`        | string                                       | —              | Hint when empty                                                      |
+| `helptext`         | `helptext`           | string                                       | —              | Help text below the label                                            |
+| `helptextDropdown` | `helptextDropdown`   | string                                       | —              | Expandable help text                                                 |
+| `required`         | `required`           | boolean                                      | `false`        | Field is required                                                    |
+| `disabled`         | `disabled`           | boolean                                      | `false`        | Disables the field                                                   |
+| `hasError`         | `hasError`           | boolean                                      | `false`        | Error state, sets `aria-invalid`                                     |
+| `errorMessage`     | `errorMessage`       | string                                       | —              | Error message, added to `aria-describedby`                           |
+| `requiredTag` / `optionalTag` | `requiredTag` / `optionalTag` | boolean          | `false`        | Tag next to the label                                                |
+| `tagText`          | `tagText`            | string                                       | —              | Custom tag next to the label                                         |
+| `fullwidth`        | `fullwidth`          | boolean                                      | `false`        | Full width                                                           |
+| `inputSize`        | `input-size`         | `"xsmall"` \| `"small"` \| `"medium"`        | `"medium"`     | Field height; the option list follows it                             |
+| `ariaDescribedby`  | `aria-describedby`   | string                                       | —              | `id` of an extra element describing the field                        |
 
-### Option object shape
+With no options, the list shows an empty-list banner. Hide it with `strings={{ listbox: { empty: '' } }}`. The dropdown shows on top of modal and container edges: see [forms.md](forms.md#dropdowns-in-modals-cards-and-scroll-containers).
+
+## Option object
 
 ```ts
 {
-  value: string           // Value submitted on selection (required)
-  label?: string          // Display text
-  prefix?: string         // Text shown before the label
-  description?: string    // Description of the option
-  disabled?: boolean      // Option is disabled
-  selected?: boolean      // Option is pre-selected
-  tagSkinColor?: string   // Tag color, default "blue-light": "blue" | "blue-dark" | "blue-light" | "green" | "red" | "yellow" | "beige" | "gray"
+  value: string           // submitted value (required)
+  label?: string          // display text
+  prefix?: string         // text before the label
+  description?: string
+  disabled?: boolean
+  selected?: boolean      // pre-selected
+  tagSkinColor?: string   // any Tag skin (see tag.md); default "blue-light"
 }
 ```
 
-## Accessibility
+## Events
 
-- All fields must have a label — visible or hidden with `pkt-sr-only`
-- Labels must be connected to the field in code so screen readers read the correct information
-- The helptext is linked to the `role="combobox"` widget via `aria-describedby`, in both select-only and text-input mode
-- With `hasError` and `errorMessage`, the error message is added to the same `aria-describedby`, and the widget gets `aria-invalid="true"`
-- The `role="listbox"` element is the `<ul class="pkt-listbox__options">` with id `{id}-listbox`. The search field and banners sit beside it inside `.pkt-listbox`, not in the listbox. In tests, query `[role="listbox"]` or `#{id}-listbox`, and check `.pkt-listbox` for the open state (`pkt-listbox__open`)
-- Error messages must be visible text that identifies the specific field where the error occurred
-- Use single-column layout for form elements
-- Test that tags in multi select don't become visually overwhelming on small screens
+| Event (React)   | Event (Elements) | Description                                                                                  |
+| --------------- | ---------------- | -------------------------------------------------------------------------------------------- |
+| `onChange`      | `change`         | The selection changed                                                                        |
+| `onValueChange` | `value-change`   | The new value. React: `string[]`. Elements: `detail` is a string, or an array with `multiple` |
+| —               | `search`         | Elements only: the search text changed. `detail` is the text. Doesn't bubble                 |
+
+## Testing
+
+The `role="combobox"` element is the field to click. The `role="listbox"` element is `<ul class="pkt-listbox__options">` with id `{id}-listbox`; the search field and banners sit beside it inside `.pkt-listbox`, which has `pkt-listbox__open` while open.
 
 ## Examples
-
-### React
 
 ```jsx
 import { PktCombobox } from '@oslokommune/punkt-react'
 
-{
-  /* Single select (multiple defaults to false) */
-}
-;<PktCombobox
-  label="District"
-  name="district"
-  id="district"
-  options={[
-    { value: 'frogner', label: 'Frogner' },
-    { value: 'gamle-oslo', label: 'Gamle Oslo' },
-    { value: 'grorud', label: 'Grorud' },
-  ]}
-/>
-
-{
-  /* Multi select with max 3 */
-}
-;<PktCombobox
-  label="Choose districts"
+<PktCombobox
+  id="districts"
   name="districts"
-  id="districts-multi"
+  label="Bydeler"
   multiple
   maxlength={3}
-  helptext="Select up to 3 districts"
+  helptext="Velg opptil tre bydeler"
   options={[
     { value: 'frogner', label: 'Frogner' },
     { value: 'gamle-oslo', label: 'Gamle Oslo' },
     { value: 'grorud', label: 'Grorud' },
-    { value: 'other', label: 'Other districts' },
   ]}
-/>
-
-{
-  /* With custom user input allowed */
-}
-;<PktCombobox
-  label="Tags"
-  name="tags"
-  id="tags"
-  allowUserInput
-  helptext="Select from the list or type to add your own"
-  options={existingTags}
+  onValueChange={setDistricts}
 />
 ```
 
-### Elements
+`options` is an array, so in Elements set it as a property:
 
 ```html
-<!-- Single select (multiple defaults to false) -->
-<pkt-combobox label="District" name="district" id="district"></pkt-combobox>
-
-<!-- Multi select with search -->
-<pkt-combobox
-  label="Choose districts"
-  name="districts"
-  id="districts-multi"
-  multiple
-  include-search
-  search-placeholder="Search..."
-></pkt-combobox>
-
+<pkt-combobox id="districts" name="districts" label="Bydeler" multiple include-search></pkt-combobox>
 <script>
-  document.querySelectorAll('pkt-combobox').forEach((combobox) => {
-    combobox.options = [
-      { value: 'frogner', label: 'Frogner' },
-      { value: 'gamle-oslo', label: 'Gamle Oslo' },
-      { value: 'grorud', label: 'Grorud' },
-    ]
-  })
+  document.querySelector('#districts').options = [
+    { value: 'frogner', label: 'Frogner' },
+    { value: 'gamle-oslo', label: 'Gamle Oslo' },
+  ]
 </script>
 ```
-
-## Notes
-
-For Elements, array/object props like `options` and `defaultOptions` can be passed as JavaScript properties, as JSON strings in HTML attributes (Lit will `JSON.parse` them internally), or directly as objects in frameworks like Vue that bind to properties.
-
-With no options, the listbox shows an empty-list banner. Set `listbox.empty` to `''` to hide it, for example with `strings={{ listbox: { empty: '' } }}` or `setPktStrings({ listbox: { empty: '' } })`. See [Strings](strings.md).

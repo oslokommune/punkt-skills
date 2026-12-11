@@ -1,98 +1,46 @@
 # Header Menu
 
-Header Menu is the global mega menu for Oslo kommune. It renders the `megamenu` slice of the shared header/footer payload — the same endpoint the global header and footer use — so the navigation stays in sync without the consuming site maintaining it.
+Oslo kommune's global mega menu, built from the `megamenu` part of the shared header/footer payload. `<PktHeader type="global">` already includes it: use Header Menu on its own only when you build your own header shell.
 
-**Most solutions do not need this component directly.** `<PktHeader type="global">` already renders the mega menu for you. Reach for Header Menu only when you are building a custom header shell and need the menu on its own.
+**React:** `PktHeaderMenu` · **Elements:** `<pkt-header-menu>` · **Dark mode:** yes
 
-## Availability
-
-| Package        | Available | Tag / Import                                                                                        |
-| -------------- | --------- | ----------------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktHeaderMenu>` — `import { PktHeaderMenu } from '@oslokommune/punkt-react'`                      |
-| Elements       | Yes       | `<pkt-header-menu>` — `import '@oslokommune/punkt-elements/dist/pkt-header-menu.js'`                |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-header-menu.js" type="module">` |
-
-Dark mode: Yes
+It fetches from `cdn.web.oslo.kommune.no`, so the CSP needs that domain in `connect-src`, unless you pass a server-fetched payload as `data` ([csp.md](csp.md)).
 
 ## Props / Attributes
 
-| Prop (React)       | Attribute (Elements) | Type                                | Default          | Description                                            |
-| ------------------ | -------------------- | ----------------------------------- | ---------------- | ------------------------------------------------------ |
-| `open`             | `open`               | boolean                             | `false`          | Whether the menu is visible. You control this          |
-| `dataUrl`          | `data-url`           | string                              | Oslo kommune CDN | Endpoint to fetch the payload from                     |
-| `data`             | `.data` (property)   | `THeaderFooterApi`                  | —                | Pre-fetched payload. When set, no fetch is made        |
-| `locale`           | `locale`             | `"nb-NO"` \| `"en-GB"` \| string    | `"nb-NO"`        | Which locale to select from the payload                |
-| `mobileBreakpoint` | `mobile-breakpoint`  | number                              | `768`            | Width below which sections collapse into accordions    |
+| Prop (React)       | Attribute (Elements)    | Type                             | Default          | Description                                       |
+| ------------------ | ----------------------- | -------------------------------- | ---------------- | ------------------------------------------------- |
+| `open`             | `open`                  | boolean                          | `false`          | Whether the menu shows. You control it            |
+| `data`             | `.data` (property only) | `THeaderFooterApi`               | —                | Payload fetched on the server. When set, nothing is fetched |
+| `dataUrl`          | `data-url`              | string                           | Oslo kommune CDN | Endpoint for the payload                          |
+| `locale`           | `locale`                | `"nb-NO"` \| `"en-GB"` \| string | `"nb-NO"`        | Locale to pick from the payload                   |
+| `mobileBreakpoint` | `mobile-breakpoint`     | number                           | `768`            | Width below which sections collapse into accordions |
 
 ## Events
 
-| Event (React)  | Event (Elements) | Description                                 |
-| -------------- | ---------------- | ------------------------------------------- |
-| `onDataLoaded` | `data-loaded`    | Payload was fetched, or `data` was supplied |
-| `onDataError`  | `data-error`     | Fetching the payload failed                 |
+| Event (React)  | Event (Elements) | Description                                   |
+| -------------- | ---------------- | --------------------------------------------- |
+| `onDataLoaded` | `data-loaded`    | The payload was fetched, or `data` was given  |
+| `onDataError`  | `data-error`     | Fetching the payload failed                   |
 
 ## You own open state and focus
 
-The component is presentational. It does not trap focus, lock scrolling, or decide when to open — the parent header does all of that. If you use Header Menu standalone you are responsible for:
+The component only renders. When you use it standalone, you must:
 
-- toggling `open`
-- moving focus into the menu when it opens and restoring it on close
-- locking body scroll while it is open
-- closing on `Escape` and on outside clicks
+- toggle `open`, and set `aria-expanded` on your menu button
+- move focus into the menu when it opens and back when it closes
+- lock body scrolling while it is open
+- close it on Escape and on clicks outside
 
-This is the main reason to prefer `<PktHeader type="global">`, which handles all of it.
+Test Tab and Escape by hand. This is the main reason to prefer `<PktHeader type="global">`, which does all of it.
 
-## Content Security Policy
-
-Header Menu fetches from `https://cdn.web.oslo.kommune.no/` — a different domain from the rest of Punkt:
-
-```
-connect-src 'self' https://punkt-cdn.oslo.kommune.no/ https://cdn.ikoner.oslo.kommune.no/ https://cdn.web.oslo.kommune.no/;
-```
-
-If you set your own `dataUrl`, allow that URL instead. Fetching the payload server-side and passing it as `data` avoids the requirement entirely. The global header and footer share the same endpoint and the same cached request.
-
-## Accessibility
-
-- Sections collapse into accordions below `mobileBreakpoint`
-- The menu must be reachable and dismissible by keyboard — since focus handling is yours, test `Tab` and `Escape` explicitly
-- Announce the open/closed state on the control that toggles it, e.g. with `aria-expanded`
-
-## Examples
-
-### React
+## Example
 
 ```jsx
-import { PktHeaderMenu } from '@oslokommune/punkt-react'
-
 const [open, setOpen] = useState(false)
 
-;<>
-  <button aria-expanded={open} onClick={() => setOpen(!open)}>
-    Menu
-  </button>
+<>
+  <button aria-expanded={open} onClick={() => setOpen(!open)}>Meny</button>
   <PktHeaderMenu open={open} onDataError={(error) => reportError(error)} />
 </>
-```
-
-Passing a payload you already fetched server-side:
-
-```jsx
-<PktHeaderMenu open={open} data={headerFooterData} locale="en-GB" />
-```
-
-### Elements
-
-```html
-<pkt-header-menu open></pkt-header-menu>
-
-<script>
-  const menu = document.querySelector('pkt-header-menu')
-  menu.addEventListener('data-error', (e) => console.warn(e.detail.error))
-
-  // Toggle from your own control
-  document.querySelector('#menu-button').addEventListener('click', () => {
-    menu.open = !menu.open
-  })
-</script>
 ```

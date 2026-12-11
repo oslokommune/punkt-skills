@@ -1,72 +1,73 @@
 # File Upload
 
-File Upload lets the user attach files, either by dropping them on a drop zone or by picking them from a file dialog. Selected files appear in a queue where they can be removed, renamed and commented on before the form is submitted.
+Drop zone and file dialog. Picked files appear in a queue where they can be removed, renamed and commented on before the form is submitted.
 
-## Availability
+**React:** `PktFileUpload` · **Elements:** `<pkt-fileupload>` · **Dark mode:** yes
 
-| Package        | Available | Tag / Import                                                                                      |
-| -------------- | --------- | --------------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktFileUpload>` — `import { PktFileUpload } from '@oslokommune/punkt-react'`                    |
-| Elements       | Yes       | `<pkt-fileupload>` — `import '@oslokommune/punkt-elements/dist/pkt-fileupload.js'`                |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-fileupload.js" type="module">` |
+## Contents
 
-Dark mode: Yes
+- Upload strategies
+- Props / Attributes
+- Events
+- Shapes
+- Examples
 
 ## Upload strategies
 
-The `uploadStrategy` prop decides when files leave the browser. Pick one up front — it changes which other props you need.
+`uploadStrategy` decides when files leave the browser. Pick it first: it changes which other props you need.
 
-| Strategy   | Behaviour                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| `"form"`   | Default. Files ride along with the normal form submit via a native `<input type="file">`. No JavaScript upload code needed |
-| `"custom"` | Files upload immediately as they are added. You start the upload and report progress back                |
+| Strategy          | Behaviour                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `"form"` (default) | Files go with the normal form submit through a native `<input type="file">`. No upload code |
+| `"custom"`        | Files upload as soon as they are added. You start the upload and report progress in `transfers` |
 
-With `"custom"` you must supply `id`, `transfers` and `onFileUploadRequested`. Punkt renders the progress; you do the transferring.
+`"custom"` needs `id`, `transfers` and `onFileUploadRequested`.
 
 ## Props / Attributes
 
-| Prop (React)             | Attribute (Elements)        | Type                                     | Default      | Description                                                              |
-| ------------------------ | --------------------------- | ---------------------------------------- | ------------ | ------------------------------------------------------------------------ |
-| `name`                   | `name`                      | string                                   | **(required)** / `"files"` | Form field name                                            |
-| `form`                   | `form`                      | string                                   | —                          | `id` of the `<form>` the field belongs to, when it sits outside it |
-| `id`                     | `id`                        | string                                   | auto         | Required when `uploadStrategy="custom"`                                  |
-| `uploadStrategy`         | `upload-strategy`           | `"form"` \| `"custom"`                   | `"form"`     | When files are uploaded                                                  |
-| `multiple`               | `multiple`                  | boolean                                  | `false`      | Allow more than one file                                                 |
-| `value`                  | `.value`                    | `FileItem[]`                             | —            | Controlled file list                                                     |
-| `defaultValue`           | `.defaultValue`             | `FileItem[]`                             | —            | Uncontrolled initial list. Use either this or `value`, not both          |
-| `disabled`               | `disabled`                  | boolean                                  | `false`      | Disables the whole component                                             |
-| `required`               | `required`                  | boolean                                  | `false`      | Marks the upload as required                                             |
-| `fullwidth`              | `fullwidth`                 | boolean                                  | `false`      | Stretch drop zone and queue to full container width                      |
-| `accept`                 | `accept`                    | string                                   | `""`         | Native file-dialog filter                                                |
-| `allowedFormats`         | `allowed-formats`           | string[]                                 | —            | Validated formats — extensions (`pdf`) or MIME patterns (`image/*`)      |
-| `formatErrorMessage`     | `format-error-message`      | string                                   | —            | Message for invalid format. `{formats}` is substituted                   |
-| `maxFileSize`            | `max-file-size`             | string \| number                         | —            | Max size, e.g. `"5MB"` or a byte count                                   |
-| `sizeErrorMessage`       | `size-error-message`        | string                                   | —            | Message for oversized files. `{maxSize}` is substituted                  |
-| `itemRenderer`           | `item-renderer`             | `"filename"` \| `"thumbnail"` \| function | `"filename"` | How queue items are rendered                                             |
-| `enableImagePreview`     | `enable-image-preview`      | boolean                                  | `false`      | Image preview modal. Only applies to the thumbnail renderer              |
-| `truncateTail`           | `truncate-tail`             | number                                   | `4`          | Trailing characters kept when truncating long filenames                  |
-| `addCommentsEnabled`     | `add-comments-enabled`      | boolean                                  | `false`      | Allow commenting on queued files                                         |
-| `renameFilesEnabled`     | `rename-files-enabled`      | boolean                                  | `false`      | Allow renaming queued files                                              |
-| `extraOperations`        | `.extraOperations`          | `TQueueItemOperation[]`                  | `[]`         | Extra per-file actions, appended after the built-ins                     |
-| `transfers`              | `.transfers`                | `TFileTransfer[]`                        | `[]`         | Upload progress. Required for `uploadStrategy="custom"`                  |
-| `hasError`               | `has-error`                 | boolean                                  | `false`      | External error flag, combined with internal validation                   |
-| `errorMessage`           | `error-message`             | string                                   | —            | External error message shown under the component                         |
+Unlike the other form fields, **every Elements attribute here is kebab-case**, including the label props (`required-tag`, `helptext-dropdown`, `has-error`). Thumbnail previews need `blob:` in the CSP `img-src` ([csp.md](csp.md)).
 
-Comments and renaming are disabled automatically in the thumbnail view.
-
-The component also accepts the standard Input Wrapper label props — `label`, `helptext`, `helptextDropdown`, `helptextDropdownButton`, `optionalTag`, `optionalText`, `requiredTag`, `requiredText` and `tagText` — which wrap it in a `PktInputWrapper`. See [Input Wrapper](input-wrapper.md).
+| Prop (React)          | Attribute (Elements)     | Type                                       | Default      | Description                                                         |
+| --------------------- | ------------------------ | ------------------------------------------ | ------------ | ------------------------------------------------------------------- |
+| `name`                | `name`                   | string                                     | **required** (Elements: `"files"`) | Form field name                               |
+| `id`                  | `id`                     | string                                     | generated    | Required with `uploadStrategy="custom"`                             |
+| `label`               | `label`                  | string                                     | —            | Label; keep it set so the field has a name                          |
+| `form`                | `form`                   | string                                     | —            | `id` of the `<form>` the field belongs to, when it sits outside it  |
+| `uploadStrategy`      | `upload-strategy`        | `"form"` \| `"custom"`                     | `"form"`     | When files are uploaded                                             |
+| `multiple`            | `multiple`               | boolean                                    | `false`      | More than one file                                                  |
+| `value`               | `.value` (property only) | `FileItem[]`                               | —            | Controlled file list                                                |
+| `defaultValue`        | `.defaultValue` (property only) | `FileItem[]`                        | —            | Uncontrolled initial list. Use this or `value`, not both            |
+| `accept`              | `accept`                 | string                                     | `""`         | Filters the native file dialog only. Not validation                 |
+| `allowedFormats`      | `allowed-formats`        | `string[]`                                 | —            | Validated formats: extensions (`pdf`) or MIME patterns (`image/*`). The attribute is comma-separated |
+| `formatErrorMessage`  | `format-error-message`   | string                                     | —            | Message for a wrong format. `{formats}` is replaced                 |
+| `maxFileSize`         | `max-file-size`          | string \| number                           | —            | For example `"5MB"`, or bytes                                       |
+| `sizeErrorMessage`    | `size-error-message`     | string                                     | —            | Message for a too-large file. `{maxSize}` is replaced               |
+| `itemRenderer`        | `item-renderer`          | `"filename"` \| `"thumbnail"` \| function  | `"filename"` | How queued files are shown                                          |
+| `enableImagePreview`  | `enable-image-preview`   | boolean                                    | `false`      | Image preview modal, thumbnail view only                            |
+| `addCommentsEnabled`  | `add-comments-enabled`   | boolean                                    | `false`      | Comments on queued files (not in thumbnail view)                    |
+| `renameFilesEnabled`  | `rename-files-enabled`   | boolean                                    | `false`      | Renaming queued files (not in thumbnail view)                       |
+| `truncateTail`        | `truncate-tail`          | number                                     | `4`          | Characters kept at the end of long file names                       |
+| `extraOperations`     | `.extraOperations` (property only) | `TQueueItemOperation[]`          | `[]`         | Extra per-file actions after the built-in ones                      |
+| `transfers`           | `.transfers` (property only) | `FileTransfer[]`                       | `[]`         | Upload progress for `"custom"`                                      |
+| `required`            | `required`               | boolean                                    | `false`      | A file is required                                                  |
+| `disabled`            | `disabled`               | boolean                                    | `false`      | Disables the whole component                                        |
+| `fullwidth`           | `fullwidth`              | boolean                                    | `false`      | Full container width                                                |
+| `hasError`            | `has-error`              | boolean                                    | `false`      | External error, combined with the built-in validation               |
+| `errorMessage`        | `error-message`          | string                                     | —            | External error message                                              |
+| `helptext`            | `helptext`               | string                                     | —            | Help text                                                           |
+| `helptextDropdown`    | `helptext-dropdown`      | string                                     | —            | Expandable help text                                                |
+| `requiredTag` / `optionalTag` | `required-tag` / `optional-tag` | boolean                  | `false`      | Tag next to the label                                               |
+| `tagText`             | `tag-text`               | string                                     | —            | Custom tag next to the label                                        |
 
 ## Events
 
-| Event (React)            | Event (Elements)         | Description                                                        |
-| ------------------------ | ------------------------ | ------------------------------------------------------------------ |
-| `onFilesChanged`         | `files-changed`          | The file list changed — files added, removed, renamed or commented |
-| `onFileUploadRequested`  | `file-upload-requested`  | A file is ready to upload. Only with `uploadStrategy="custom"`     |
-| `onTransferCancelled`    | `transfer-cancelled`     | The user cancelled an in-flight upload                             |
-| `onFileValidation`       | —                        | Extra validation hook. Return a string to reject the file          |
-| `onFileValidate`         | `file-validate`          | Low-level validation. Set `errorMessage` on the detail to reject   |
-
-`onFileValidation` runs after the built-in format and size checks, so use it for rules Punkt cannot know about.
+| Event (React)           | Event (Elements)        | Description                                                         |
+| ----------------------- | ----------------------- | ------------------------------------------------------------------- |
+| `onFilesChanged`        | `files-changed`         | Files were added, removed, renamed or commented                     |
+| `onFileUploadRequested` | `file-upload-requested` | A file is ready to upload. Only with `"custom"`                     |
+| `onTransferCancelled`   | `transfer-cancelled`    | The user cancelled an upload in progress                            |
+| `onFileValidation`      | `.onFileValidation` (property) | Your own check after the format and size checks. Return a message to reject the file |
+| `onFileValidate`        | `file-validate`         | Low-level validation. Set `errorMessage` on the detail to reject    |
 
 ## Shapes
 
@@ -79,74 +80,47 @@ interface FileItem {
 
 interface FileTransfer {
   fileId: string
-  progress: TTransferProgress
+  progress: number | 'queued' | 'done' | 'error' | 'canceled'
   errorMessage?: string
   showProgress?: boolean
 }
 ```
 
-## Accessibility
-
-- The drop zone is operable from the keyboard — dropping is never the only way to add a file
-- Validation errors are announced, not only shown in colour
-- Keep `label` set so the field has an accessible name
-
 ## Examples
-
-### React
 
 ```jsx
 import { PktFileUpload } from '@oslokommune/punkt-react'
 
-{
-  /* Form upload — files submit with the form */
-}
-;<PktFileUpload
+<PktFileUpload
   name="attachments"
-  label="Attachments"
-  helptext="PDF or images, max 5 MB each"
+  label="Vedlegg"
+  helptext="PDF eller bilder, maks 5 MB per fil"
   multiple
-  required
   allowedFormats={['pdf', 'image/*']}
   maxFileSize="5MB"
-  onFilesChanged={(files) => setFiles(files)}
 />
 
-{
-  /* Immediate upload — you transfer the file and report progress */
-}
-;<PktFileUpload
+<PktFileUpload
   id="receipts"
   name="receipts"
-  label="Receipts"
+  label="Kvitteringer"
   uploadStrategy="custom"
   transfers={transfers}
   onFileUploadRequested={(fileItem) => startUpload(fileItem)}
-  onTransferCancelled={(fileItemId) => abortUpload(fileItemId)}
+  onTransferCancelled={(fileId) => abortUpload(fileId)}
 />
 ```
-
-### Elements
 
 ```html
 <pkt-fileupload
   name="attachments"
-  label="Attachments"
-  helptext="PDF or images, max 5 MB each"
+  label="Vedlegg"
   multiple
-  required
+  required-tag
   allowed-formats="pdf,image/*"
   max-file-size="5MB"
 ></pkt-fileupload>
-
 <script>
-  const upload = document.querySelector('pkt-fileupload')
-  upload.addEventListener('files-changed', (e) => console.log(e.detail))
+  document.querySelector('pkt-fileupload').addEventListener('files-changed', (e) => showFiles(e.detail))
 </script>
 ```
-
-## Notes
-
-`allowedFormats` is a comma-separated string in the `allowed-formats` attribute, but an array when set as a property. `value`, `defaultValue`, `transfers` and `extraOperations` are property-only — they cannot be set as attributes.
-
-`accept` only filters the native file dialog. It is not validation — use `allowedFormats` for that, since files can still arrive by drag and drop.

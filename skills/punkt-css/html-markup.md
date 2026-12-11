@@ -15,8 +15,7 @@ copied from the browser.
 The examples are the same ones the Preview in the docs offers: the default setup, then each option
 changed one at a time. `dist/html/alert/skin-warning.html` is the alert with `skin="warning"`.
 
-The markup is tested against the React and Elements components on every pull request, so it is the
-same markup those components produce.
+It is the same markup the React and Elements components produce.
 
 Only components that work without JavaScript are included: alert, accordion, backlink, breadcrumbs,
 button, card, checkbox, checkbox group, input wrapper, link, linkcard, loader, messagebox,

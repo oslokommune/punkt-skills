@@ -1,38 +1,30 @@
 # Typography & Layout
 
-## Body defaults
+Text classes, heading sizes, the typography mixins, and the page shell with its layout patterns.
 
-Punkt sets these defaults on `<body>`:
+## Contents
 
-- **Font:** Oslo Sans, arial, sans-serif
-- **Size:** 16px (1rem)
-- **Weight:** light (300)
-- **Line height:** 1.75rem (28px)
-- **Color:** `var(--pkt-color-text-body-default)`
+- Body and heading defaults
+- Typography classes
+- Responsive typography
+- Recommended heading sizes
+- SCSS typography mixins
+- Layout
 
-All heading elements (h1–h6) are **reset to body text size and weight** by the normalise layer. You must apply typography classes explicitly.
+Text alignment, truncation and link classes are in [Helper Classes](helper-classes.md).
+
+## Body and heading defaults
+
+`<body>` gets Oslo Sans (`'Oslo Sans', arial, sans-serif`), 1rem, light weight (300), line height 1.75rem and `color: var(--pkt-color-text-body-default)`.
+
+`h1` to `h6` are reset to 1rem and regular weight (400), and `h1` to `h4` lose their margins. A heading without a `pkt-txt-*` class looks like slightly bolder body text.
 
 ## Typography classes
 
-### Format
+`.pkt-txt-{size}` is regular weight; `.pkt-txt-{size}-{weight}` sets another weight.
 
-`.pkt-txt-{size}` — regular weight at the given size
-`.pkt-txt-{size}-{weight}` — specific weight at the given size
-
-### Available sizes
-
-12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 36, 40, 48, 54, 70
-
-### Weight variants
-
-| Suffix    | Weight        |
-| --------- | ------------- |
-| _(none)_  | regular (400) |
-| `-light`  | light (300)   |
-| `-medium` | medium (500)  |
-| `-bold`   | bold (700)    |
-
-### Examples
+- **Sizes:** 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 36, 40, 48, 54, 70
+- **Weights:** no suffix = regular (400), `-light` (300), `-medium` (500), `-bold` (700)
 
 ```html
 <p class="pkt-txt-16-light">Body text</p>
@@ -40,97 +32,43 @@ All heading elements (h1–h6) are **reset to body text size and weight** by the
 <span class="pkt-txt-14-medium">Small label</span>
 ```
 
-### Font weight utilities
+Weight only, without changing size: `.pkt-font-light`, `.pkt-font-regular`, `.pkt-font-medium`, `.pkt-font-bold`. A weight class beats the weight in a `.pkt-txt-*` class regardless of class order.
 
-Apply a weight without changing size:
+## Responsive typography
 
-- `.pkt-font-light` (300)
-- `.pkt-font-regular` (400)
-- `.pkt-font-medium` (500)
-- `.pkt-font-bold` (700)
+Add `--{breakpoint}-up` (`tablet`, `tablet-big`, `laptop`) to apply a class from that width:
 
-A weight class beats the weight in a `.pkt-txt-*` class regardless of class order. Weight classes also come with `--{breakpoint}-up`. A responsive text class resets the weight from its breakpoint, so repeat the weight class with the same suffix for every responsive text class:
+```html
+<h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Page title</h1>
+```
+
+A responsive text class resets the weight from its breakpoint. Weight classes have the same suffixes, so repeat the weight class for every responsive text class:
 
 ```html
 <!-- Bold at every width. Without pkt-font-bold--tablet-up it turns light from tablet up -->
 <p class="pkt-txt-16-light pkt-txt-20-light--tablet-up pkt-font-bold pkt-font-bold--tablet-up">…</p>
 ```
 
-## Responsive typography
-
-Add `--{breakpoint}-up` to apply a typography class at a specific breakpoint and above:
-
-```html
-<!-- 36px on mobile, 54px from tablet up -->
-<h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Page Title</h1>
-```
-
-Available breakpoints: `tablet`, `tablet-big`, `laptop` (see [Breakpoints](breakpoints.md)).
-
 ## Recommended heading sizes
 
-| Level   | Mobile               | Desktop (tablet-up)             |
+| Level   | Mobile               | From tablet                     |
 | ------- | -------------------- | ------------------------------- |
 | h1      | `.pkt-txt-36`        | `.pkt-txt-54--tablet-up`        |
 | h2      | `.pkt-txt-26`        | `.pkt-txt-36--tablet-up`        |
 | h3      | `.pkt-txt-22`        | `.pkt-txt-30--tablet-up`        |
 | h4      | `.pkt-txt-18-medium` | `.pkt-txt-24-medium--tablet-up` |
-| h5      | `.pkt-txt-22-medium` | _(same)_                        |
+| h5      | not specified        | `.pkt-txt-22-medium`            |
 | Ingress | `.pkt-txt-20-light`  | `.pkt-txt-24-light--tablet-up`  |
-| Body    | `.pkt-txt-16-light`  | _(same)_                        |
+| Body    | `.pkt-txt-16-light`  | same                            |
 
-### Example responsive heading
+## SCSS typography mixins
 
-```html
-<h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Page Title</h1>
-<h2 class="pkt-txt-26 pkt-txt-36--tablet-up">Section Title</h2>
-<p class="pkt-txt-20-light pkt-txt-24-light--tablet-up">Ingress paragraph.</p>
-<p class="pkt-txt-16-light">Body text stays the same across breakpoints.</p>
-```
-
-## Text alignment
-
-- `.pkt-txt-start` — left-aligned
-- `.pkt-txt-center` — centered
-- `.pkt-txt-end` — right-aligned
-
-## Links
-
-- `.pkt-link` — styled inline link with underline and action colors
-- `.pkt-link--icon-left` — link with icon on the left
-- `.pkt-link--icon-right` — link with icon on the right
-- `button.pkt-link` — button element styled as a link
-
-## Text truncation
-
-```html
-<div class="pkt-truncate-text">This long text will be truncated with an ellipsis...</div>
-```
-
-Requires `display: block` or `display: inline-block` on the element.
-
-`.pkt-txt-nowrap` keeps text on one line without truncating it.
-
-## SCSS typography mixin
-
-> Requires SCSS embedding method.
+Requires the SCSS setup.
 
 ```scss
 @use '@oslokommune/punkt-css/dist/scss/abstracts/mixins/typography' as *;
 @use '@oslokommune/punkt-css/dist/scss/abstracts/mixins/breakpoints' as *;
 
-.page-header {
-  @include get-text('pkt-txt-36');
-
-  @include bp('tablet-up') {
-    @include get-text('pkt-txt-54');
-  }
-}
-```
-
-`get-text` also sets the weight. To change size without touching the weight (typically at a breakpoint), use `get-text-size`: it sets `font-size`, `line-height` and `letter-spacing`, not `font-weight`.
-
-```scss
 .lead {
   @include get-text('pkt-txt-20-light');
 
@@ -140,13 +78,11 @@ Requires `display: block` or `display: inline-block` on the element.
 }
 ```
 
----
+`get-text` sets size, weight, line height and letter spacing. `get-text-size` sets everything except the weight, so use it at a breakpoint to keep the weight set earlier.
 
 ## Layout
 
 ### Page shell: `.pkt-layout`
-
-The page shell class provides a header/content/footer structure with the footer always at the bottom of the viewport.
 
 ```html
 <div class="pkt-layout">
@@ -156,114 +92,72 @@ The page shell class provides a header/content/footer structure with the footer 
 </div>
 ```
 
-The three direct children map to grid rows: header (auto height), main (stretches to fill), footer (auto height, always at bottom).
-
-Headers and footers (e.g., `<pkt-header>`, `<pkt-footer>`) are self-contained — they handle their own full-width backgrounds and padding. Never wrap them in a container.
+The three direct children become grid rows: header and footer take their own height, main stretches, so the footer stays at the bottom of the viewport. Headers and footers (`<pkt-header>`, `<pkt-footer>`) handle their own full-width background and padding: never wrap them in a container.
 
 ### Layout patterns
 
-Use `.pkt-container` and `.pkt-grid` inside `<main>` to control content width and columns.
+Use `.pkt-container` and `.pkt-grid` inside `<main>` to control width and columns (see [Grid System](grid-system.md)).
 
-#### Basic page
-
-Content constrained to 1204px by default, the same width as the footer content:
+**Basic page.** Content is 1204px wide at most, the same width as the footer content:
 
 ```html
 <div class="pkt-layout">
   <pkt-header>...</pkt-header>
   <main class="pkt-container">
-    <h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Page Title</h1>
+    <h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Page title</h1>
     <p class="pkt-txt-16-light">Content goes here.</p>
   </main>
   <pkt-footer>...</pkt-footer>
 </div>
 ```
 
-#### Narrow article
+**Narrow article:** `<main class="pkt-container pkt-container--tablet">`.
 
-Use a narrower container for readable article content:
+**Sidebar.** Stacked on mobile, side by side from laptop:
 
 ```html
-<div class="pkt-layout">
-  <pkt-header>...</pkt-header>
-  <main class="pkt-container pkt-container--tablet">
-    <article>
-      <h1 class="pkt-txt-36 pkt-txt-54--tablet-up">Article Title</h1>
-      <p class="pkt-txt-20-light">Ingress paragraph...</p>
-      <p class="pkt-txt-16-light">Body text...</p>
-    </article>
-  </main>
-  <pkt-footer>...</pkt-footer>
-</div>
+<main class="pkt-container">
+  <div class="pkt-grid">
+    <nav class="pkt-cell pkt-cell--span12 pkt-cell--span3-laptop-up">Side navigation</nav>
+    <article class="pkt-cell pkt-cell--span12 pkt-cell--span9-laptop-up">Main content</article>
+  </div>
+</main>
 ```
 
-#### Sidebar layout
-
-Use `.pkt-grid` inside the container. Stacks vertically on mobile, side-by-side from laptop up:
+**Landing page with full-width sections.** Leave `<main>` unconstrained and put a container in each section:
 
 ```html
-<div class="pkt-layout">
-  <pkt-header>...</pkt-header>
-  <main class="pkt-container">
-    <div class="pkt-grid">
-      <nav class="pkt-cell pkt-cell--span12 pkt-cell--span3-laptop-up">Side navigation</nav>
-      <article class="pkt-cell pkt-cell--span12 pkt-cell--span9-laptop-up">Main content</article>
+<main>
+  <section class="pkt-color-bg-surface-subtle-gray py-size-64">
+    <div class="pkt-container">
+      <h2 class="pkt-txt-26 pkt-txt-36--tablet-up">Hero section</h2>
     </div>
-  </main>
-  <pkt-footer>...</pkt-footer>
-</div>
-```
-
-#### Landing page with full-width sections
-
-For alternating background colors, leave `<main>` unconstrained and place a `.pkt-container` inside each section:
-
-```html
-<div class="pkt-layout">
-  <pkt-header>...</pkt-header>
-  <main>
-    <section class="pkt-color-bg-surface-subtle-gray py-size-64">
-      <div class="pkt-container">
-        <h2>Hero Section</h2>
-      </div>
-    </section>
-    <section class="py-size-64">
-      <div class="pkt-container">
-        <div class="pkt-grid">
-          <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 1</div>
-          <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 2</div>
-          <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 3</div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <pkt-footer>...</pkt-footer>
-</div>
-```
-
-#### Dashboard / web app
-
-Full-width container with a grid for sidebar navigation and content area:
-
-```html
-<div class="pkt-layout">
-  <pkt-header>...</pkt-header>
-  <main class="pkt-container pkt-container--full">
-    <div class="pkt-grid pkt-grid--full pkt-grid--gap-size-0">
-      <aside class="pkt-cell pkt-cell--span2-tablet-up pkt-color-bg-surface-subtle-gray">
-        App navigation
-      </aside>
-      <div class="pkt-cell pkt-cell--span10-tablet-up p-size-24 p-size-32--laptop-up">
-        Dashboard content
+  </section>
+  <section class="py-size-64">
+    <div class="pkt-container">
+      <div class="pkt-grid">
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 1</div>
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 2</div>
+        <div class="pkt-cell pkt-cell--span12 pkt-cell--span4-tablet-up">Card 3</div>
       </div>
     </div>
-  </main>
-  <pkt-footer>...</pkt-footer>
-</div>
+  </section>
+</main>
 ```
 
-### Accessibility note
+**Dashboard or web app.** Full-width container, no gap, navigation column:
 
-- Use light font weight carefully — it can be too thin for readability
-- Text/background contrast must meet WCAG 4.5:1 ratio
-- Headings must be in correct semantic order (h1, h2, h3, etc.)
+```html
+<main class="pkt-container pkt-container--full">
+  <div class="pkt-grid pkt-grid--full pkt-grid--gap-size-0">
+    <aside class="pkt-cell pkt-cell--span12 pkt-cell--span2-tablet-up pkt-color-bg-surface-subtle-gray">
+      App navigation
+    </aside>
+    <div class="pkt-cell pkt-cell--span12 pkt-cell--span10-tablet-up p-size-24 p-size-32--laptop-up">
+      Dashboard content
+    </div>
+  </div>
+</main>
+```
+
+`p-size-32--laptop-up` needs `pkt-spacing-responsive` (see [Responsive spacing](getting-started.md#responsive-spacing)).

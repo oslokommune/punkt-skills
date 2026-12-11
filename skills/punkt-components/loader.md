@@ -1,97 +1,41 @@
 # Loader
 
-Loader displays a loading animation while content is being fetched or processed. It can wrap content (showing the loader until loading is complete) or be displayed standalone.
+Loading animation while content is fetched or processed. Standalone, or wrapped around content that shows when loading is done.
 
-## Availability
-
-| Package        | Available | Tag / Import                                                                                   |
-| -------------- | --------- | ---------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktLoader>` — `import { PktLoader } from '@oslokommune/punkt-react'`                         |
-| Elements       | Yes       | `<pkt-loader>` — `import '@oslokommune/punkt-elements/dist/pkt-loader.js'`                     |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-loader.js" type="module">` |
-
-Dark mode: Yes
-
-## Variants
-
-### Sizes
-
-| Size               | Use                          |
-| ------------------ | ---------------------------- |
-| `small`            | Inline or tight spaces       |
-| `medium` (default) | Standard use                 |
-| `large`            | Full-page or section loading |
-
-### Color variants
-
-| Variant             | Description                |
-| ------------------- | -------------------------- |
-| `rainbow` (default) | Multi-color animation      |
-| `blue`              | Blue monochrome animation  |
-| `shapes`            | Geometric shapes animation |
+**React:** `PktLoader` · **Elements:** `<pkt-loader>` · **Dark mode:** yes
 
 ## Props / Attributes
 
-| Prop (React) | Attribute (Elements) | Type                                  | Default     | Description                                     |
-| ------------ | -------------------- | ------------------------------------- | ----------- | ----------------------------------------------- |
-| `message`    | `message`            | string                                | —           | Text displayed below the loader                 |
-| `size`       | `size`               | `"small"` \| `"medium"` \| `"large"`  | `"medium"`  | Loader size                                     |
-| `variant`    | `variant`            | `"rainbow"` \| `"blue"` \| `"shapes"` | `"rainbow"` | Color variant                                   |
-| `delay`      | `delay`              | number                                | `0`         | Delay in milliseconds before the loader appears |
-| `inline`     | `inline`             | boolean                               | `false`     | Display inline with page content                |
-| `isLoading`  | `is-loading`         | boolean                               | `true`      | Whether the loader is active. `is-loading="false"` shows the slotted content |
-| `loadingAnimationPath` | `loading-animation-path` | string                    | Punkt CDN   | Overrides where the loader animations are loaded from |
+| Prop (React)           | Attribute (Elements)     | Type                                  | Default     | Description                                                       |
+| ---------------------- | ------------------------ | ------------------------------------- | ----------- | ----------------------------------------------------------------- |
+| `isLoading`            | `is-loading`             | boolean                               | `true`      | Loading. `false` shows the slotted content. Elements: `is-loading="false"` works |
+| `message`              | `message`                | string                                | —           | Text below the animation                                          |
+| `size`                 | `size`                   | `"small"` \| `"medium"` \| `"large"`  | `"medium"`  | `small` inline, `large` for a page or section                     |
+| `variant`              | `variant`                | `"rainbow"` \| `"blue"` \| `"shapes"` | `"rainbow"` | Animation: multi-colour, blue, or geometric shapes                |
+| `delay`                | `delay`                  | number                                | `0`         | Milliseconds before it shows, to avoid a flash on fast loads      |
+| `inline`               | `inline`                 | boolean                               | `false`     | Flows with the page content                                       |
+| `loadingAnimationPath` | `loading-animation-path` | string                                | Punkt CDN   | Where the animations are loaded from                              |
 
-The old lowercase attributes `isloading` and `loadinganimationpath` still work, but new markup should use the kebab-case names.
+Deprecated: Elements attributes `isloading` and `loadinganimationpath` → `is-loading` and `loading-animation-path`.
 
 ## Slots
 
-| Slot    | Description                            |
-| ------- | -------------------------------------- |
-| default | Content shown when loading is complete |
+| Slot    | Description                       |
+| ------- | --------------------------------- |
+| default | Content shown when loading is done |
 
 ## Examples
 
-### React
-
 ```jsx
-import { PktLoader } from '@oslokommune/punkt-react'
-
-{
-  /* Standalone loader */
-}
-;<PktLoader message="Loading data..." />
-
-{
-  /* Wrapping content */
-}
-;<PktLoader isLoading={isLoading} message="Loading...">
-  <div>Content shown after loading</div>
+<PktLoader isLoading={isLoading} delay={300} message="Henter saker …">
+  <CaseList cases={cases} />
 </PktLoader>
 
-{
-  /* Small inline loader */
-}
-;<PktLoader size="small" variant="blue" inline />
-
-{
-  /* With delay to avoid flash for fast loads */
-}
-;<PktLoader isLoading={isLoading} delay={300} message="Loading..." />
+<PktLoader size="small" variant="blue" inline />
 ```
 
-### Elements
-
 ```html
-<pkt-loader message="Loading data..."></pkt-loader>
-
-<pkt-loader size="small" variant="blue" inline></pkt-loader>
-
-<pkt-loader message="Loading...">
-  <div>Content shown after loading</div>
-</pkt-loader>
-
 <pkt-loader is-loading="false">
-  <div>Loading finished, so this content is visible</div>
+  <div>Shown because loading is done</div>
 </pkt-loader>
 ```

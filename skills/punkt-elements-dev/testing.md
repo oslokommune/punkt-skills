@@ -1,263 +1,48 @@
 # Testing
 
-## Framework
+Unit tests run in Vitest with jsdom (`vitest.config.ts`, `setupTests.ts`). This file covers the Elements test helpers and the tests that guard Punkt's rules. The commands are in [checklists.md](checklists.md#before-you-finish).
 
-- **Vitest** with jsdom environment
-- **@testing-library/jest-dom** for DOM matchers
-- **@testing-library/dom** for `fireEvent`
-- **jest-axe** for accessibility testing
+## Conventions
 
-## Configuration
+- Tests sit next to the component (`button/button.test.ts`). A large component can split them by area (`calendar.core.test.ts`, `calendar.accessibility.test.ts`).
+- Test names are in English. Conformance and e2e test names are in Norwegian.
+- Every component has at least one `jest-axe` test (`expect(await axe(container)).toHaveNoViolations()`).
+- Elements render in light DOM, so query the element directly (`element.querySelector('button')`). Only `pkt-accordion` has a `shadowRoot`.
+- After changing a property, `await element.updateComplete` before asserting.
 
-**File:** `vitest.config.ts`
+## createElementTest
 
-```typescript
-{
-  test: {
-    environment: 'jsdom',
-    setupFiles: ['./setupTests.ts'],
-    globals: true,
-  }
-}
-```
+`createElementTest(tag, config)` from `src/tests/test-framework.ts` writes the element into a container in `document.body`, waits for `customElements.whenDefined()` and `updateComplete`, and returns `{ container, element }`.
 
-**File:** `tsconfig.test.json` — relaxes `noUnusedLocals`, `noUnusedParameters`, and `noImplicitAny` for tests.
+- Config keys are written as attributes, exactly as named. `true` adds the attribute, `false`, `null` and `undefined` leave it out, and other values become quoted strings. A prop with a custom attribute name (`attribute: 'full-width'`) needs that name as the key.
+- `content` is the inner HTML. Without it the element gets `Test content`, so pass `content: ''` for an empty element.
+- Each test file wraps it in a typed helper with a config that extends `BaseTestConfig`. Model: `createButtonTest` in `src/components/button/button.test.ts`:
 
-## Test file convention
+  ```ts
+  const { container, element } = await createElementTest<CustomElementFor<'pkt-button'>, ButtonTestConfig>(
+    'pkt-button',
+    config,
+  )
+  ```
 
-- Co-located with component: `button/button.test.ts`
-- Complex components may have multiple test files: `calendar.core.test.ts`, `calendar.accessibility.test.ts`
+- The tag must be in `src/tests/component-registry.ts`, which maps tags to classes. `CustomElementName` only accepts registered tags.
+- When a test expects console output, call `setupConsoleMocking({ mockError, mockWarn, mockLog })` in `beforeEach` and `restoreConsoleMocking()` in `afterEach`.
 
-## Test framework
+## Guard tests
 
-**File:** `src/tests/test-framework.ts`
+These tests enforce Punkt rules across components. Keep them green, and extend them when you add behaviour they cover:
 
-### `createElementTest()`
+| Test | Guards |
+| --- | --- |
+| `src/tests/update-cycles.test.ts` | No element schedules an update from inside an update. Add a case for new lifecycle logic. |
+| `src/tests/option-contexts.ts` | An option behaves the same alone and inside a radio or checkbox group. |
+| `src/base-elements/custom-validity.test.ts` | `setCustomValidity()` and the validity API on every form element |
+| `src/base-elements/polyfill-form-value.test.ts` | The form value survives the polyfill's disconnect cleanup. |
+| `src/base-elements/checkable-native-parity.test.ts` | Checkbox and radio match native inputs (also `packages/e2e/tests/native-parity.spec.ts`) |
+| `src/components/input-wrapper/wrapper-parity.test.ts` | Every form component in both frameworks forwards every wrapper prop. |
 
-The core factory function for creating test elements:
+The `shared-strings` and `shared-utils` tests run in this suite too (`include` in `vitest.config.ts`).
 
-```typescript
-export const createElementTest = async <T extends PktElement, C extends BaseTestConfig>(
-  customElementName: CustomElementName,
-  config: C = {} as C,
-): Promise<{
-  container: HTMLElement
-  element: T
-}>
-```
+## Running a single file
 
-It:
-1. Creates a container `<div>`
-2. Builds HTML with properly escaped attributes from config
-3. Appends to `document.body`
-4. Waits for `customElements.whenDefined()`
-5. Waits for `element.updateComplete`
-6. Returns `{ container, element }`
-
-### Component-specific test helpers
-
-Each test file defines a typed wrapper around `createElementTest`:
-
-```typescript
-import { createElementTest, BaseTestConfig } from '../../tests/test-framework'
-import { CustomElementFor } from '../../tests/component-registry'
-import './button'  // Ensure the component is registered
-
-export interface ButtonTestConfig extends BaseTestConfig {
-  size?: string
-  skin?: string
-  variant?: string
-  disabled?: boolean
-  isLoading?: boolean
-  content?: string
-}
-
-export const createButtonTest = async (config: ButtonTestConfig = {}) => {
-  const { container, element } = await createElementTest<
-    CustomElementFor<'pkt-button'>,
-    ButtonTestConfig
-  >('pkt-button', config)
-
-  return {
-    container,
-    button: element,
-  }
-}
-```
-
-### Component registry
-
-**File:** `src/tests/component-registry.ts`
-
-Maps custom element tag names to their TypeScript classes for type inference:
-
-```typescript
-export const customElementComponentRegistry = {
-  'pkt-button': PktButton,
-  'pkt-select': PktSelect,
-  // ...
-}
-
-export type CustomElementName = keyof typeof customElementComponentRegistry
-export type CustomElementFor<T extends CustomElementName> = InstanceType<
-  (typeof customElementComponentRegistry)[T]
->
-```
-
-When adding a new component, register it here for type-safe testing.
-
-## Test structure
-
-```typescript
-import '@testing-library/jest-dom'
-import { axe, toHaveNoViolations } from 'jest-axe'
-import { fireEvent } from '@testing-library/dom'
-import { vi } from 'vitest'
-
-expect.extend(toHaveNoViolations)
-
-afterEach(() => {
-  document.body.innerHTML = ''
-})
-
-describe('PktButton', () => {
-  describe('Rendering', () => {
-    test('renders without errors', async () => {
-      const { button } = await createButtonTest({ content: 'Click me' })
-      expect(button).toBeInTheDocument()
-    })
-  })
-
-  describe('Properties', () => { ... })
-  describe('States', () => { ... })
-  describe('Events', () => { ... })
-  describe('Accessibility', () => { ... })
-})
-```
-
-## Testing patterns
-
-### Property testing
-```typescript
-test('applies size correctly', async () => {
-  const { button } = await createButtonTest({ size: 'small', content: 'Test' })
-  await button.updateComplete
-
-  expect(button.size).toBe('small')
-  const nativeButton = button.querySelector('button')
-  expect(nativeButton).toHaveClass('pkt-btn--small')
-})
-```
-
-### Dynamic property updates
-```typescript
-test('updates on property change', async () => {
-  const { button } = await createButtonTest({ content: 'Test' })
-
-  button.isLoading = true
-  await button.updateComplete
-
-  const nativeButton = button.querySelector('button')
-  expect(nativeButton).toHaveClass('pkt-btn--isLoading')
-})
-```
-
-### Event testing
-```typescript
-test('dispatches click event', async () => {
-  const { button } = await createButtonTest({ content: 'Test' })
-  const clickSpy = vi.fn()
-  button.addEventListener('click', clickSpy)
-
-  const nativeButton = button.querySelector('button')
-  fireEvent.click(nativeButton!)
-
-  expect(clickSpy).toHaveBeenCalledTimes(1)
-})
-```
-
-### Custom event testing
-```typescript
-test('dispatches tab-selected on click', async () => {
-  const eventListener = vi.fn()
-  tabs.addEventListener('tab-selected', eventListener)
-
-  button?.click()
-
-  expect(eventListener).toHaveBeenCalled()
-  expect(eventListener.mock.calls[0][0].detail.index).toBe(1)
-})
-```
-
-### Slot content testing
-```typescript
-test('renders slot content', async () => {
-  const { element } = await createElementTest('pkt-alert', {
-    content: '<p>Alert message with <a href="#">a link</a>.</p>',
-  })
-
-  const content = element.querySelector('p')
-  expect(content).toBeInTheDocument()
-})
-```
-
-### Light DOM querying
-```typescript
-// Light DOM — query directly on the element
-const nativeButton = button.querySelector('button')
-const icon = button.querySelector('pkt-icon')
-```
-
-### Shadow DOM querying
-```typescript
-// Shadow DOM — use shadowRoot
-const div = accordion.shadowRoot?.querySelector('.pkt-accordion')
-```
-
-### Accessibility testing (jest-axe)
-
-**Every component must have at least one axe test:**
-
-```typescript
-test('has no WCAG violations', async () => {
-  const { container } = await createButtonTest({ content: 'Click me' })
-  const results = await axe(container)
-  expect(results).toHaveNoViolations()
-})
-```
-
-Test multiple variants:
-```typescript
-test('accessible when disabled', async () => {
-  const { container } = await createButtonTest({ disabled: true, content: 'Disabled' })
-  expect(await axe(container)).toHaveNoViolations()
-})
-```
-
-### Waiting for updates
-```typescript
-// Wait for Lit render cycle
-await element.updateComplete
-
-// Wait for async side effects (e.g., keyboard navigation)
-await new Promise((resolve) => setTimeout(resolve, 50))
-
-// Wait for custom element to be defined
-await customElements.whenDefined('pkt-tabs')
-```
-
-### Console mocking
-```typescript
-import { setupConsoleMocking, restoreConsoleMocking } from '../../tests/test-framework'
-
-beforeEach(() => setupConsoleMocking({ mockError: true }))
-afterEach(() => restoreConsoleMocking())
-```
-
-## Commands
-
-```bash
-npm test          # Watch mode
-npm run test:run  # Single run
-npm run test:ui   # Vitest UI
-```
+For a quick loop on one component, run `npx vitest run src/components/{name}` from `packages/elements`. Before you finish, run the whole suite from the root (`CI=true npm run test-elements`). That is the run that counts. Read its `Errors` line as well as the test counts: Vitest can pass every test and still fail the run on an unhandled error.

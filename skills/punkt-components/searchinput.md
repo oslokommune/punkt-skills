@@ -1,107 +1,59 @@
 # Search Input
 
-> **Recommendation:** For most search use cases, use [`<PktTextinput>`](textinput.md) with `type="search"` instead. It provides the same native search affordances (clear button, search icon) with less overhead. Use SearchInput only when you need built-in autocomplete suggestions or the `global` appearance.
+A search field with optional suggestions, as a local in-page search or a full-width site search. For most search fields, [Text Input](textinput.md) with `type="search"` is simpler: use Search Input only for built-in suggestions or the `global` look.
 
-Search Input provides a search field with optional autocomplete suggestions. It comes in different appearances for local in-page search and global site-wide search.
+**React:** `PktSearchInput` · **Elements:** `<pkt-searchinput>` · **Dark mode:** yes
 
-## Availability
-
-| Package        | Available | Tag / Import                                                                                       |
-| -------------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktSearchInput>` — `import { PktSearchInput } from '@oslokommune/punkt-react'`                   |
-| Elements       | Yes       | `<pkt-searchinput>` — `import '@oslokommune/punkt-elements/dist/pkt-searchinput.js'`               |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-searchinput.js" type="module">` |
-
-Dark mode: No
-
-## Variants
-
-| Appearance          | Use                                           |
-| ------------------- | --------------------------------------------- |
-| `local` (default)   | In-page search, simple field with search icon |
-| `local-with-button` | In-page search with a visible search button   |
-| `global`            | Full-width search bar for site-wide search    |
+| Appearance          | Use                                        |
+| ------------------- | ------------------------------------------ |
+| `local` (default)   | In-page search with a search icon          |
+| `local-with-button` | In-page search with a visible search button |
+| `global`            | Full-width bar for site-wide search        |
 
 ## Props / Attributes
 
-| Prop (React)  | Type                                                     | Default        | Description                                      |
-| ------------- | -------------------------------------------------------- | -------------- | ------------------------------------------------ |
-| `name`        | string                                                   | **(required)** | Form field name                                  |
-| `id`          | string                                                   | **(required)** | Unique identifier                                |
-| `appearance`  | `"local"` \| `"local-with-button"` \| `"global"`         | `"local"`      | Visual appearance                                |
-| `placeholder` | string                                                   | —              | Hint text shown when empty                       |
-| `value`       | string                                                   | —              | Controlled value                                 |
-| `label`       | string                                                   | —              | Label for the search field                       |
-| `disabled`    | boolean                                                  | `false`        | Disables the field                               |
-| `fullwidth`   | boolean                                                  | `false`        | Field takes full width                           |
-| `inputSize`   | `"xsmall"` \| `"small"` \| `"medium"`                    | `"medium"`     | Field height                                     |
-| `action`      | string                                                   | —              | Form action URL                                  |
-| `suggestions` | `Array<{ title: string, text?: string, href?: string }>` | `[]`           | Autocomplete suggestions displayed in a dropdown |
+| Prop (React)  | Attribute (Elements) | Type                                                     | Default      | Description                                   |
+| ------------- | -------------------- | -------------------------------------------------------- | ------------ | --------------------------------------------- |
+| `id`          | `id`                 | string                                                   | **required** | Unique id                                     |
+| `name`        | `name`               | string                                                   | —            | Form field name                               |
+| `label`       | `label`              | string                                                   | —            | Label                                         |
+| `appearance`  | `appearance`         | `"local"` \| `"local-with-button"` \| `"global"`         | `"local"`    | Look                                          |
+| `value`       | `value`              | string                                                   | —            | Value                                         |
+| `suggestions` | `suggestions`        | `Array<{ title?: string, text?: string, href?: string, nonInteractive?: boolean }>` | `[]` | Suggestions in a dropdown. With `href` a suggestion is a link; `nonInteractive` makes a plain row such as "Ingen resultater". React also takes JSX in `title` and `text`, and an `onClick` per suggestion |
+| `action`      | `action`             | string                                                   | —            | Form action URL                               |
+| `method`      | `method`             | `"get"` \| `"post"` \| `"dialog"`                        | —            | Form method                                   |
+| `inputSize`   | `input-size`         | `"xsmall"` \| `"small"` \| `"medium"`                    | `"medium"`   | Field height                                  |
+| `fullwidth`   | `fullwidth`          | boolean                                                  | `false`      | Full width                                    |
+| `disabled`    | `disabled`           | boolean                                                  | `false`      | Disables the field                            |
 
-In Elements the attributes carry the same names, except `inputSize` which is `input-size`. Elements additionally has a `method` attribute for the form method. Pass `suggestions` as a JavaScript property.
+Deprecated: `placeholder` → `strings={{ searchinput: { placeholder } }}` ([strings.md](strings.md)).
 
 ## Events
 
-| Event (React)       | Event (Elements)        | Description                                    |
-| ------------------- | ----------------------- | ---------------------------------------------- |
-| `onChange`          | —                       | Fires when the search value changes            |
-| `onSearch`          | `pkt-search`            | Fires when the user submits the search (Enter) |
-| `onSuggestionClick` | `pkt-suggestion-click`  | Fires when a suggestion is clicked             |
+The Elements events have a `pkt-` prefix, unlike most Punkt events.
 
-Note the `pkt-` prefix on the Elements events here — most Punkt elements emit unprefixed names.
+| Event (React)       | Event (Elements)       | Description                                                                       |
+| ------------------- | ---------------------- | --------------------------------------------------------------------------------- |
+| `onChange`          | —                      | React: the text changed (a `ChangeEvent`)                                         |
+| `onSearch`          | `pkt-search`           | The user submitted. React: the value. Elements: `detail.value`                    |
+| `onSuggestionClick` | `pkt-suggestion-click` | A suggestion was clicked. React: its index. Elements: `detail.index`, `detail.suggestion` |
 
-## Examples
-
-### React
+## Example
 
 ```jsx
-import { PktSearchInput } from '@oslokommune/punkt-react'
-
-{
-  /* Basic local search */
-}
-;<PktSearchInput
-  name="search"
-  id="search"
-  placeholder="Search..."
-  onSearch={(value) => handleSearch(value)}
+<PktSearchInput
+  id="city-search"
+  name="q"
+  label="Søk etter bydel"
+  suggestions={matches.map((m) => ({ title: m.name, href: `/bydeler/${m.slug}` }))}
+  onChange={(e) => setQuery(e.target.value)}
+  onSearch={(value) => search(value)}
 />
+```
 
-{
-  /* With search button */
-}
-;<PktSearchInput
-  name="search"
-  id="search-btn"
-  appearance="local-with-button"
-  placeholder="Search..."
-  onSearch={(value) => handleSearch(value)}
-/>
-
-{
-  /* With suggestions */
-}
-;<PktSearchInput
-  name="search"
-  id="search-suggest"
-  placeholder="Search cities..."
-  suggestions={[
-    { title: 'Oslo', text: 'Capital of Norway' },
-    { title: 'Bergen', text: 'Western capital' },
-    { title: 'Trondheim', text: 'Technology hub' },
-  ]}
-  onChange={(value) => updateSuggestions(value)}
-  onSuggestionClick={(suggestion) => navigate(suggestion.href)}
-/>
-
-{
-  /* Global search */
-}
-;<PktSearchInput
-  name="global-search"
-  id="global-search"
-  appearance="global"
-  placeholder="Search the site..."
-  fullwidth
-/>
+```html
+<pkt-searchinput id="site-search" appearance="global" fullwidth></pkt-searchinput>
+<script>
+  document.querySelector('#site-search').addEventListener('pkt-search', (e) => search(e.detail.value))
+</script>
 ```

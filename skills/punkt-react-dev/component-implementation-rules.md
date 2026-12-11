@@ -1,150 +1,96 @@
 # Component Implementation Rules
 
-## Naming
+How a Punkt React component is written. The root `.claude/CLAUDE.md` has the repo-wide naming rules and path aliases. Rules shared with Elements are in [cross-framework.md](../punkt-elements-dev/cross-framework.md).
 
-- **Component name**: `Pkt` prefix + PascalCase. Example: `PktButton`, `PktAccordion`.
-- **Interface name**: `IPkt` prefix + ComponentName. Example: `IPktButton`.
-- **Shared type name**: `T` prefix. Example: `TAccordionSkin`.
-- **File name**: PascalCase matching component. Example: `Button.tsx`, `AccordionItem.tsx`.
-- **Directory name**: kebab-case. Example: `button/`, `accordion/`.
-- **CSS class prefix**: `pkt-` + kebab-case. Example: `pkt-btn`, `pkt-accordion-item`.
+## Contents
 
-## Component Template (Pure React)
+- Files and exports
+- Component template
+- Required patterns
+- 'use client' and Server Components
+- Server rendering
+- Form fields
+- Forbidden
+
+## Files and exports
+
+```text
+src/components/{dir}/
+  {Name}.tsx          component and its IPkt{Name} interface
+  {Name}.test.tsx
+  types.ts            optional: larger type definitions
+  {Part}.tsx          optional: compound component parts
+```
+
+- Export the component from `src/components/index.ts`, and its interface as a type from `src/components/interfaces.ts`. `src/index.ts` re-exports `./components`.
+- The package is pure React. It has no runtime dependency on `lit`, `@lit/react` or `@oslokommune/punkt-elements`. Never wrap a web component: code or tutorials that use `createComponent` don't apply here.
+
+## Component template
 
 ```tsx
-import { type HTMLAttributes, type ReactNode, type Ref } from 'react'
+import classNames from 'classnames'
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
+import { EXAMPLE_DEFAULTS, type IPktExampleBase } from 'shared-types'
 
-export interface IPktComponentName extends HTMLAttributes<HTMLDivElement> {
-  ref?: Ref<HTMLDivElement>
-  size?: 'small' | 'medium' | 'large'
-  skin?: 'primary' | 'secondary'
-  className?: string
+export interface IPktExample extends IPktExampleBase, HTMLAttributes<HTMLDivElement> {
   children?: ReactNode
 }
 
-export const PktComponentName = ({
-  children,
-  className,
-  ref,
-  size = 'medium',
-  skin = 'primary',
-  ...props
-}: IPktComponentName) => {
-  const classes = [
-    'pkt-component-name',
-    size && `pkt-component-name--${size}`,
-    skin && `pkt-component-name--${skin}`,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+export const PktExample = forwardRef<HTMLDivElement, IPktExample>(
+  ({ size = EXAMPLE_DEFAULTS.size, skin = EXAMPLE_DEFAULTS.skin, className, children, ...props }, ref) => {
+    const classes = classNames('pkt-example', size && `pkt-example--${size}`, skin && `pkt-example--${skin}`, className)
 
-  return (
-    <div {...props} className={classes} ref={ref}>
-      {children}
-    </div>
-  )
-}
+    return (
+      <div {...props} ref={ref} className={classes}>
+        {children}
+      </div>
+    )
+  },
+)
+
+PktExample.displayName = 'PktExample'
 ```
 
-## Required Patterns
+`EXAMPLE_DEFAULTS` and `IPktExampleBase` stand for the component's own exports in `shared-types/{name}.ts` ([shared types](../punkt-elements-dev/cross-framework.md#shared-types-and-defaults)).
 
-1. **`'use client'`** at the top of every file that uses hooks, context, event handlers or browser
-   APIs. Leave it out of components that only render markup (the table parts, Heading, Link,
-   Stepper): in Next.js App Router they then render as Server Components. Keep it on a component
-   that reads a `window.pkt*` global and passes the value on as a prop (`PktButton`); as a Server
-   Component the value would be fixed at server render and ignore an override set in the browser.
-   Never use `export *` in a `'use client'` file, since Next.js rejects it.
-   `src/components/server-components.test.ts` guards this, see [testing](testing.md).
-2. **`ref` as a regular prop** — prefer accepting `ref?: Ref<HTMLElement>` in the interface and destructuring it like any other prop (the React 19 pattern, supported from React 18.3.1+). However, `forwardRef` is allowed when `useImperativeHandle` is needed to expose an imperative handle (e.g., `PktCalendarHandle`), since React 18 strips `ref` from props before the component receives it when a custom handle type is involved. Add `displayName` when using `forwardRef`.
-3. **`className` prop** — always include `className?: string` in the interface and append it to the class array so consumers can add custom classes.
-4. **Extend native HTML attributes** in the interface (e.g., `ButtonHTMLAttributes<HTMLButtonElement>`).
-4. **Spread `...props`** onto the root element to pass through native HTML attributes.
-5. **Default prop values** via destructuring defaults, not `defaultProps`.
-6. **Array-based class composition**:
-   ```tsx
-   const classes = [
-     'pkt-block',
-     modifier && `pkt-block--${modifier}`,
-     className,
-   ].filter(Boolean).join(' ')
-   ```
-   For complex components, `classnames` library is also available.
+## Required patterns
 
-## Form field accessibility
+1. **`forwardRef` and `displayName`.** The package supports React 18 (`peerDependencies` `>=18.3.1 <20`), where `ref` is not passed to function components as a prop. That is why `@eslint-react/no-forward-ref` is off. Add `useImperativeHandle` only when the component exposes a handle (`PktCalendarHandle`).
+2. **The interface extends the shared base and the root element's native attributes.** `Omit` the keys that clash: `IPktButton extends IPktButtonBase, Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'disabled' | 'color'>`.
+3. **Defaults come from `{NAME}_DEFAULTS` in the destructuring.** No literals and no `defaultProps`.
+4. **`className` goes last in the class list, and `...props` is spread onto the root element.**
+5. **Compose classes with `classnames` (bundled) or an array with `.filter(Boolean).join(' ')`.** Follow the file you are in.
+6. **Use named imports from `react`.** ESLint warns on `import React` and `import * as React`.
 
-`aria-describedby` must sit on the control itself — on a `<label>` or a wrapping element it does
-not reach the field. Build the ids with `describedByIds` from `shared-utils/forms/described-by`,
-using the same base you pass as the wrapper's `forId`:
+## 'use client' and Server Components
 
-```tsx
-const describedBy = describedByIds({
-  id: inputId,
-  hasHelptext: !!helptext,
-  hasErrorMessage: hasError && !!errorMessage,
-  hasCounter: showCounter,
-  ariaDescribedby,
-})
-```
-
-The error message is linked here too, not with `aria-errormessage`, which screen readers support
-unevenly (#3855). Keep `aria-invalid` on the control. `hasErrorMessage` needs both `hasError` and
-`errorMessage`, because the wrapper only renders `{forId}-error` when both are set.
-
-`PktInputWrapper` emits `aria-describedby` itself only when `hasFieldset` is set, where it
-describes the group with the helptext and, when `hasError` and `errorMessage` are set, the error
-message (`{forId}-error`). Otherwise the component alone is responsible for its control, and
-forgetting it fails silently — the helptext still renders and looks correct.
-
-With `hasFieldset` and `useWrapper={false}`, the wrapper renders a visually hidden `<legend>`, not
-a `<label>`: a label cannot name a fieldset.
-
-Composite controls need it on every focusable part: `PktTimepicker` puts the same value on both
-spinbuttons, and `PktCombobox` puts it on the `role="combobox"` element in both the select-only
-(a `div`) and text-input (an `input`) modes.
-
-Keep the prop surface identical to Elements. `ariaDescribedby` was missing from `IPktCombobox`
-long after Elements had inherited it from `PktInputElement`, so the prop silently did nothing in
-React — worth checking against the Elements class when you touch a form component.
+- Put `'use client'` at the top of every module that uses hooks, context, event handlers or browser APIs.
+- Leave it out of components that only render markup (the table parts, `PktHeading`, `PktLink`, `PktStepper`). In the Next.js App Router they then render as Server Components.
+- Keep it on a component that reads a `window.pkt*` global and passes the value on as a prop (`PktButton`). As a Server Component, the value would be fixed at server render and ignore an override set in the browser.
+- Never use `export *` in a `'use client'` file, because Next.js rejects it.
+- `src/components/server-components.test.ts` guards all of this ([testing.md](testing.md#server-component-guard)).
 
 ## Server rendering
 
-Components must render with `renderToString` in Node, where `window`, `document` and DOM classes
-like `HTMLInputElement` do not exist. The build has no SSR shim, so nothing papers over a stray
-`window` read. `src/components/ssr.test.tsx` renders every exported component this way.
+Components must render with `renderToString` in Node, where `window`, `document` and DOM classes like `HTMLInputElement` don't exist. Nothing shims them. `src/components/ssr.test.tsx` and `hydration.test.tsx` render every exported component this way.
 
-- Use browser globals in effects and event handlers, not during render. Default parameters,
-  `useState` initializers and `useMemo` all run during render.
-- When a render-time read is unavoidable, guard it and fall back to the value the browser gets by
-  default, so server and client markup match:
+- **Use browser globals in effects and event handlers, not during render.** Default parameters, `useState` initializers and `useMemo` all run during render.
+- **When a render-time read is unavoidable, guard it** and fall back to the value the browser gets by default, so server and client markup match: `typeof window !== 'undefined' ? window.pktAnimationPath : ANIMATION_DEFAULT_PATH`. Falling back to `undefined` or `0` changes the server markup and causes hydration mismatches.
+- **A value the server can't know** (viewport or element width) uses the server value during hydration too, then switches. `useSyncExternalStore(subscribeNever, () => false, () => true)` is `true` on the server and while hydrating, and React renders again with `false` right after. Model: `useElementWidth`.
+- **Module-level code** is only for `window.pkt*` defaults, behind `typeof window !== 'undefined'`, in the module that reads the value. The ESM build is one file per module with `sideEffects: false`, so bundlers drop modules nobody imports, module-level code included.
+- **Declare each `window.pkt*` global** (`declare global { interface Window { … } }`) in the module that uses it, never only in a test file. Test files are left out of the type declarations, so the build's type output breaks.
+- **Generated ids come from `useGeneratedId(idProp)`.** Never create random values (`uuidish()`, `Math.random()`, `Date.now()`) during render. The server and the client get different values, and React doesn't patch mismatched attributes when hydrating.
+- **Look up a DOM API needed in a callback when the callback runs** (`setNativeInputValue` in `src/utils/nativeInputValue.ts`).
 
-  ```tsx
-  loadingAnimationPath = typeof window !== 'undefined' ? window.pktAnimationPath : ANIMATION_DEFAULT_PATH
-  ```
+## Form fields
 
-  Falling back to `undefined` or `0` changes the server markup and causes hydration mismatches.
-- A value the server cannot know (viewport or element width) must also use the server value
-  during hydration, then switch. `useSyncExternalStore(subscribeNever, () => false, () => true)`
-  is `true` on the server and while hydrating, and React renders again with `false` right after.
-  See `useElementWidth`.
-- Module-level writes to `window.pkt*` globals go behind `typeof window !== 'undefined'`.
-- Declare each `window.pkt*` global (`declare global { interface Window { … } }`) in the module
-  that uses it, never only in a test file. Test files are left out of the type declarations, so a
-  global declared only there breaks the build's type output.
-- Module-level code is only for those defaults, and sits in the module that reads the value. The
-  ESM build is one file per module with `sideEffects: false`, so bundlers drop every module nobody
-  imports, module-level code included.
-- Generated ids come from `useGeneratedId(idProp)`. Never create random values (`uuidish()`,
-  `Math.random()`, `Date.now()`) during render: the server and the client get different values,
-  and React does not patch mismatched attributes when hydrating.
-- A DOM API needed inside a callback is looked up when the callback runs. Example:
-  `setNativeInputValue` in `src/utils/nativeInputValue.ts`.
+The `aria-describedby`, error message, input wrapper and form owner rules are in [cross-framework.md](../punkt-elements-dev/cross-framework.md#form-fields-aria-describedby-and-the-input-wrapper). In React:
 
-## Forbidden Patterns
+- Pass the consumer's `ariaDescribedby` to `describedByIds()`, so it is kept.
+- Compare the props with the Elements class (`PktInputElement` and the component) when you touch a React form component. A prop Elements has but React lacks does nothing in React, and nothing fails.
 
-- **Avoid `forwardRef` for simple ref forwarding** — use `ref` as a regular prop instead (see template above). `forwardRef` is acceptable when `useImperativeHandle` requires a custom handle type.
-- **No `displayName`** — unless using `forwardRef`, where it should be set for dev tools clarity.
-- **No inline styles** — all styling via BEM classes from `@oslokommune/punkt-css`.
-- **No CSS/SCSS files in component directories** — styles live in `packages/css/`.
-- **No `import React from 'react'`** or `import * as React` — use named imports only (`import { useState, useEffect } from 'react'`). This is enforced by ESLint.
-- **No `console.log`** or `alert()` — enforced by ESLint (`no-console: 'error'`, `no-alert: 'error'`).
+## Forbidden
+
+- Inline styles and CSS or SCSS files in component directories. Styling goes in `packages/css/src/scss/` (punkt-css-dev skill).
+- Default values written as literals ([shared types](../punkt-elements-dev/cross-framework.md#shared-types-and-defaults)).
+- Norwegian string literals ([UI strings](../punkt-elements-dev/cross-framework.md#ui-strings)).

@@ -1,110 +1,26 @@
 # Switch
 
-Switch lets the user toggle a setting on or off. It is visually a toggle slider, but is implemented as a **Checkbox with the `isSwitch` prop** set to `true`. Use it for binary settings that take effect immediately.
+An on/off toggle for a setting that takes effect at once. It is not its own component: it is [Checkbox](checkbox.md) with `isSwitch`, so every Checkbox prop, event and form behaviour applies. Switches can also sit in a [Checkbox Group](checkbox-group.md). When to use a switch instead of a checkbox or radio buttons: [choosing-inputs.md](../punkt-form-design/choosing-inputs.md).
 
-## Availability
+**React:** `PktCheckbox isSwitch` · **Elements:** `<pkt-checkbox isSwitch>` (from `pkt-checkbox.js`) · **Dark mode:** yes
 
-| Package        | Available | Tag / Import                                                                                     |
-| -------------- | --------- | ------------------------------------------------------------------------------------------------ |
-| React          | Yes       | `<PktCheckbox isSwitch>` — `import { PktCheckbox } from '@oslokommune/punkt-react'`              |
-| Elements       | Yes       | `<pkt-checkbox isSwitch>` — `import '@oslokommune/punkt-elements/dist/pkt-checkbox.js'`          |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-checkbox.js" type="module">` |
+The props you usually need: `isSwitch`, `id` (required in React), `label`, `name`, `checked` or `defaultChecked`, `labelPosition` (`"right"` default, or `"left"`), `disabled`, and `onChange` / `change`. The label and the whole switch column are clickable, and `checkHelptext` is the accessible description.
 
-Dark mode: Yes
-
-## Implementation
-
-Switch is not a separate component — it is the Checkbox component with `isSwitch` set to `true`. All Checkbox props and events apply. See the [Checkbox](./checkbox.md) documentation for the full props reference.
-
-## Usage guidelines
-
-**Use switch when:**
-
-- The user is toggling a binary setting on or off (e.g. notifications, dark mode)
-- The change should take effect immediately without submitting a form
-
-**Avoid switch when:**
-
-- The user needs to confirm their choice before it takes effect — use Checkbox instead
-- There are multiple related options — use [Checkbox Group](checkbox-group.md) instead. Switches can also be part of a Checkbox Group
-- The choice is between two distinct options (not on/off) — use Radio Button instead
-
-## Key props
-
-| Prop (React)     | Attribute (Elements) | Type                  | Default        | Description                                    |
-| ---------------- | -------------------- | --------------------- | -------------- | ---------------------------------------------- |
-| `isSwitch`       | `isSwitch`           | boolean               | `false`        | **Set to `true`** to render as a switch toggle |
-| `label`          | `label`              | string                | —              | Text label for the switch                      |
-| `name`           | `name`               | string                | **(required)** | Form field name                                |
-| `id`             | `id`                 | string                | **(required)** | Unique identifier                              |
-| `checked`        | `checked`            | boolean               | `false`        | Controlled on/off state                        |
-| `defaultChecked` | `defaultChecked`     | boolean               | `false`        | Initially on (uncontrolled)                    |
-| `disabled`       | `disabled`           | boolean               | `false`        | Disables the switch                            |
-| `labelPosition`  | `labelPosition`      | `"right"` \| `"left"` | `"right"`      | Position of the label                          |
-
-## Events
-
-| Event (React) | Event (Elements) | Description                      |
-| ------------- | ---------------- | -------------------------------- |
-| `onChange`    | `change`         | Fires when the switch is toggled |
-
-## Accessibility
-
-- `checkHelptext` is exposed as the accessible description (`aria-describedby`), so the accessible name is the label and its tags only
-- The label and the full switch column are clickable, including the empty strip above and below the switch when the label is taller
-
-## Examples
-
-### React
+## Example
 
 ```jsx
 import { PktCheckbox } from '@oslokommune/punkt-react'
 
-{
-  /* Basic switch */
-}
-;<PktCheckbox isSwitch label="Enable notifications" name="notifications" id="notifications" />
-
-{
-  /* Controlled switch */
-}
-;<PktCheckbox
+<PktCheckbox
   isSwitch
-  label="Dark mode"
-  name="dark-mode"
-  id="dark-mode"
-  checked={isDarkMode}
-  onChange={(e) => setIsDarkMode(e.target.checked)}
-/>
-
-{
-  /* Label on the left */
-}
-;<PktCheckbox
-  isSwitch
-  label="Auto-save"
-  name="autosave"
-  id="autosave"
-  labelPosition="left"
-  defaultChecked
+  id="notifications"
+  name="notifications"
+  label="Varsle meg på e-post"
+  checked={notify}
+  onChange={(e) => setNotify(e.target.checked)}
 />
 ```
 
-### Elements
-
 ```html
-<pkt-checkbox
-  isSwitch
-  label="Enable notifications"
-  name="notifications"
-  id="notifications"
-></pkt-checkbox>
-
-<pkt-checkbox
-  isSwitch
-  label="Dark mode"
-  name="dark-mode"
-  id="dark-mode"
-  labelPosition="left"
-></pkt-checkbox>
+<pkt-checkbox isSwitch id="autosave" name="autosave" label="Lagre automatisk" labelPosition="left" defaultChecked></pkt-checkbox>
 ```

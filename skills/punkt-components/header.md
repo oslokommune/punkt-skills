@@ -1,306 +1,152 @@
 # Header
 
-Header shows the sender and helps the user navigate a solution or website. It provides recognition and predictability, helping the user understand where they are and what they can do. The header should be consistent across all pages in the same context.
+Shows the sender and the main navigation, the same on every page of a solution. One component, two variants chosen with `type`: the **service header** (`"service"`, default) for logged-in services and internal tools, and the **global header** (`"global"`) for open pages tied to oslo.kommune.no. Don't mix them: no global navigation next to local navigation, and no global search in logged-in services.
 
-Both variants are rendered by the same component and selected with the `type` prop: `type="service"` (default) or `type="global"`. Most of this page describes the **service header**; see [Global header](#global-header) for the kommune-wide variant.
+**React:** `PktHeader` · **Elements:** `<pkt-header>` · **Dark mode:** yes
 
-## Availability
+## Contents
 
-| Package        | Available | Tag / Import                                                                                   |
-| -------------- | --------- | ---------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktHeader>` — `import { PktHeader } from '@oslokommune/punkt-react'`                         |
-| Elements       | Yes       | `<pkt-header>` — `import '@oslokommune/punkt-elements/dist/pkt-header.js'`                     |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-header.js" type="module">` |
+- Service header
+- Global header
 
-Dark mode: Yes
-
-## Variants
-
-| Type           | Use                                                                                              |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| Global header  | For open sites tied to oslo.kommune.no — includes global navigation and global search            |
-| Service header | For logged-in solutions and internal tools — shows logo, service name, navigation, and user menu |
-
-## Usage guidelines
-
-**Use service header when:**
-
-- The solution is an internal tool or a logged-in service
-- The user needs to see who they are logged in as
-- The solution has local navigation or limited functionality
-- The service is not part of oslo.kommune.no
-
-**Use global header when:**
-
-- The solution is part of open public websites
-- Content is published and available without login
-- The user expects global navigation and global search
-
-**Do not mix** global and service header. Don't combine global navigation with local service navigation, and don't use global search in logged-in services.
-
-## Props / Attributes
-
-| Prop (React)              | Attribute (Elements)        | Type                                                                       | Default       | Description                                                                                  |
-| ------------------------- | --------------------------- | -------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- |
-| `hideLogo`                | `hide-logo`                 | boolean                                                                    | `false`       | Hide the Oslo logo                                                                           |
-| `logoLink`                | `logo-link`                 | string                                                                     | `https://www.oslo.kommune.no` | URL for the logo. Set it to an empty string to render the logo without a link                |
-| `logoClick`               | —                           | function (React only)                                                      | —             | Callback when logo is clicked (React). For Elements, listen to `logo-click` event            |
-| `serviceName`             | `service-name`              | string                                                                     | —             | Service name displayed in the header                                                         |
-| `serviceLink`             | `service-link`              | string                                                                     | —             | URL for the service name                                                                     |
-| `serviceClick`            | —                           | function (React only)                                                      | —             | Callback when service name is clicked (React). For Elements, listen to `service-click` event |
-| `compact`                 | `compact`                   | boolean                                                                    | `false`       | Use compact header height                                                                    |
-| `type`                    | `type`                      | `"service"` \| `"global"`                                                  | `"service"`   | Which header variant to render                                                               |
-| `position`                | `position`                  | `"fixed"` \| `"sticky"` \| `"relative"`                                    | `"fixed"`     | Header positioning                                                                           |
-| `scrollBehavior`          | `scroll-behavior`           | `"hide"` \| `"none"`                                                       | `"hide"`      | `"hide"` hides header on scroll down, `"none"` keeps it visible                              |
-| `user`                    | `user`                      | `{ name: string, lastLoggedIn?: string \| Date }`                          | —             | Logged-in user info                                                                          |
-| `userMenu`                | `user-menu`                 | `Array<{ title: string, iconName?: string, target?: string \| function }>` | —             | Menu items shown when user button is clicked                                                 |
-| `representing`            | `representing`              | `{ name: string, orgNumber?: string \| number }`                           | —             | Organization being represented                                                               |
-| `canChangeRepresentation` | `can-change-representation` | boolean                                                                    | `false`       | Show "Change organization" button                                                            |
-| `logOutButtonPlacement`   | `log-out-button-placement`  | `"userMenu"` \| `"header"` \| `"both"` \| `"none"`                         | `"none"`      | Where to show the logout button                                                              |
-| —                         | `has-log-out`               | boolean                                                                    | `false`       | Elements only. Must be set for the logout button to render. In React, set `logOut` instead   |
-| `showSearch`              | `show-search`               | boolean                                                                    | `false`       | Show search field in the header. `true` by default for the global header                     |
-| `strings`                 | `strings`                   | `TPktStringsOverride<'header'>`                                            | —             | Override the header texts (`search`, `menu`, …) for this instance. Use `setPktStrings()` app-wide |
-| `searchPlaceholder`       | `search-placeholder`        | string                                                                     | `"Søk"`       | **Deprecated.** Use `strings={{ header: { search } }}` or `setPktStrings()` instead          |
-| `searchValue`             | `search-value`              | string                                                                     | —             | Controlled value for the search field                                                        |
-| `mobileBreakpoint`        | `mobile-breakpoint`         | number                                                                     | `768`         | Custom breakpoint for mobile appearance (pixels)                                             |
-| `tabletBreakpoint`        | `tablet-breakpoint`         | number                                                                     | `1280`        | Custom breakpoint for tablet appearance (pixels)                                             |
-| `openedMenu`              | `opened-menu`               | `"none"` \| `"slot"` \| `"search"` \| `"user"`                             | `"none"`      | Which menu is open on load                                                                   |
-| `slotMenuVariant`         | `slot-menu-variant`         | `"icon-only"` \| `"icon-right"`                                            | `"icon-only"` | Menu button variant on tablet/mobile                                                         |
-| `slotMenuText`            | `slot-menu-text`            | string                                                                     | `"Meny"`      | Menu button text on tablet/mobile. Falls back to `header.menu` in the string catalogue       |
-
-## Events
-
-| Event (React)          | Event (Elements)        | Description                                                      |
-| ---------------------- | ----------------------- | ---------------------------------------------------------------- |
-| `changeRepresentation` | `change-representation` | User changes the represented organization                        |
-| `logOut`               | `log-out`               | User clicks the logout button                                    |
-| `onSearch`             | `search`                | User submits search (presses Enter in search field)              |
-| `onSearchChange`       | `search-change`         | User changes the search text                                     |
-| —                      | `logo-click`            | User clicks the logo (Elements only — use `logoClick` prop in React)         |
-| —                      | `service-click`         | User clicks the service name (Elements only — use `serviceClick` prop in React) |
-
-## Navigation slot
-
-The header supports slotted navigation content (links, buttons) displayed in the header bar on desktop and in a collapsible menu on tablet/mobile.
-
-### React
-
-Pass navigation as children:
-
-```jsx
-<PktHeader serviceName="My Service" logoLink="/">
-  <PktLink href="/dashboard">Dashboard</PktLink>
-  <PktLink href="/settings">Settings</PktLink>
-</PktHeader>
-```
-
-### Elements
-
-Use the default slot:
-
-```html
-<pkt-header service-name="My Service" logo-link="/">
-  <pkt-link href="/dashboard">Dashboard</pkt-link>
-  <pkt-link href="/settings">Settings</pkt-link>
-</pkt-header>
-```
-
-## Accessibility
-
-- The header must be consistent across all pages in the same context
-- Keyboard: all interactive elements are focusable and activatable
-- The user menu and navigation must be navigable with Tab and activatable with Enter/Space
-- On mobile, the menu collapses into a hamburger menu accessible via keyboard
-- Test the header at different screen sizes
-
-## Examples
-
-### React
-
-```jsx
-import { PktHeader } from '@oslokommune/punkt-react'
-
-{
-  /* Basic service header */
-}
-;<PktHeader serviceName="My Service" logoLink="/" serviceLink="/" />
-
-{
-  /* With logged-in user and menu */
-}
-;<PktHeader
-  serviceName="My Service"
-  logoLink="/"
-  user={{ name: 'Ola Nordmann', lastLoggedIn: '2024-01-15T10:30:00' }}
-  userMenu={[
-    { title: 'My profile', iconName: 'user', target: '/profile' },
-    { title: 'Settings', iconName: 'settings', target: '/settings' },
-  ]}
-  logOutButtonPlacement="userMenu"
-  logOut={() => handleLogout()}
->
-  <PktLink href="/dashboard">Dashboard</PktLink>
-  <PktLink href="/reports">Reports</PktLink>
-</PktHeader>
-
-{
-  /* With organization representation */
-}
-;<PktHeader
-  serviceName="Admin Portal"
-  logoLink="/"
-  user={{ name: 'Kari Hansen' }}
-  representing={{ name: 'Oslo Bygg AS', orgNumber: '123456789' }}
-  canChangeRepresentation
-  changeRepresentation={() => showOrgPicker()}
-  logOutButtonPlacement="header"
-  logOut={() => handleLogout()}
-/>
-```
-
-### Elements
-
-```html
-<pkt-header
-  service-name="My Service"
-  logo-link="/"
-  service-link="/"
-  log-out-button-placement="header"
->
-  <pkt-link href="/dashboard">Dashboard</pkt-link>
-  <pkt-link href="/reports">Reports</pkt-link>
-</pkt-header>
-
-<script>
-  const header = document.querySelector('pkt-header')
-  header.user = { name: 'Ola Nordmann' }
-  header.userMenu = [{ title: 'My profile', iconName: 'user', target: '/profile' }]
-  header.addEventListener('log-out', () => handleLogout())
-</script>
-```
-
-## Global header
-
-The kommune-wide header for open public sites. Its navigation, search and contact link come from a shared header/footer payload published by oslo.kommune.no, so the menu stays in sync without the consuming site maintaining it.
-
-Select it with `type="global"`:
-
-```jsx
-<PktHeader type="global" />
-```
-
-```html
-<pkt-header type="global"></pkt-header>
-```
-
-You can also import the variant directly as `PktHeaderGlobal` / `<pkt-header-global>`. Going through `PktHeader` is preferred — it keeps the choice of variant a one-word change.
-
-### Data source
-
-The payload is fetched automatically from `https://cdn.web.oslo.kommune.no/header-footer/header-footer.json`. Override with `dataUrl`, or skip the fetch entirely by passing an already-fetched payload as `data` (useful for SSR and tests).
-
-A global header and a global footer on the same page share one cached request, so you do not need to hoist the fetch yourself.
+## Service header
 
 ### Props / Attributes
 
-The global header takes its own prop set — `serviceName`, `serviceLink`, `compact`, `openedMenu`, `searchValue`, `slotMenuVariant` and `slotMenuText` are **not** supported.
+| Prop (React)              | Attribute (Elements)        | Type                                               | Default                       | Description                                                       |
+| ------------------------- | --------------------------- | -------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------- |
+| `type`                    | `type`                      | `"service"` \| `"global"`                          | `"service"`                   | Variant                                                           |
+| `serviceName`             | `service-name`              | string                                             | —                             | Service name                                                      |
+| `serviceLink`             | `service-link`              | string                                             | —                             | URL of the service name                                           |
+| `logoLink`                | `logo-link`                 | string                                             | `https://www.oslo.kommune.no` | URL of the logo. An empty string renders the logo without a link  |
+| `hideLogo`                | `hide-logo`                 | boolean                                            | `false`                       | Hides the Oslo logo                                               |
+| `compact`                 | `compact`                   | boolean                                            | `false`                       | Lower header                                                      |
+| `position`                | `position`                  | `"fixed"` \| `"sticky"` \| `"relative"`            | `"fixed"`                     | Positioning                                                       |
+| `scrollBehavior`          | `scroll-behavior`           | `"hide"` \| `"none"`                               | `"hide"`                      | `"hide"` hides the header when scrolling down                     |
+| `user`                    | `user`                      | `{ name: string, lastLoggedIn?: string \| Date }`  | —                             | Logged-in user                                                    |
+| `userMenu`                | `user-menu`                 | `Array<{ title: string, iconName?: string, target?: string \| function }>` | — | Items in the user menu                                        |
+| `representing`            | `representing`              | `{ name: string, orgNumber?: string \| number }`   | —                             | Organisation the user acts for                                    |
+| `canChangeRepresentation` | `can-change-representation` | boolean                                            | `false`                       | Shows a "change organisation" button                              |
+| `logOutButtonPlacement`   | `log-out-button-placement`  | `"userMenu"` \| `"header"` \| `"both"` \| `"none"` | `"none"`                      | Where the log-out button shows                                    |
+| —                         | `has-log-out`               | boolean                                            | `false`                       | Elements only: needed for the log-out button. React: pass `logOut` |
+| `showSearch`              | `show-search`               | boolean                                            | `false`                       | Search field in the header                                        |
+| `searchValue`             | `search-value`              | string                                             | —                             | Controlled search text                                            |
+| `openedMenu`              | `opened-menu`               | `"none"` \| `"slot"` \| `"search"` \| `"user"`     | `"none"`                      | Menu open on load                                                 |
+| `slotMenuVariant`         | `slot-menu-variant`         | `"icon-only"` \| `"icon-right"`                    | `"icon-only"`                 | Menu button on tablet and mobile                                  |
+| `slotMenuText`            | `slot-menu-text`            | string                                             | `header.menu` string          | Menu button text on tablet and mobile                             |
+| `mobileBreakpoint`        | `mobile-breakpoint`         | number                                             | `768`                         | Mobile layout below this width (px)                               |
+| `tabletBreakpoint`        | `tablet-breakpoint`         | number                                             | `1280`                        | Tablet layout below this width (px)                               |
+| `strings`                 | `strings`                   | `{ header?: { … } }`                               | —                             | Header texts ([strings.md](strings.md))                           |
+| `logoClick`               | —                           | function                                           | —                             | React only: the logo was clicked                                  |
+| `serviceClick`            | —                           | function                                           | —                             | React only: the service name was clicked                          |
 
-| Prop (React)              | Attribute (Elements)        | Type                                               | Default              | Description                                                                 |
-| ------------------------- | --------------------------- | -------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
-| `dataUrl`                 | `data-url`                  | string                                             | Oslo kommune CDN     | Endpoint to fetch the header/footer payload from                            |
-| `data`                    | `.data` (property)          | `THeaderFooterApi`                                 | —                    | Pre-fetched payload. When set, no fetch is made                             |
-| `locale`                  | `locale`                    | `"nb-NO"` \| `"en-GB"` \| string                   | `"nb-NO"`            | Which locale to select from the payload                                     |
-| `logoLink`                | `logo-link`                 | string                                             | `https://www.oslo.kommune.no` | URL for the logo. Set it to an empty string to render the logo without a link |
-| `logoPath`                | `logo-path`                 | string                                             | —                    | Override the CDN path for logo assets                                       |
-| `showSearch`              | `show-search`               | boolean                                            | `true`               | Show the search field                                                       |
-| `strings`                 | `strings`                   | `TPktStringsOverride<'header'>`                    | —                    | Override the header texts. An override of `header.menu` or `header.search` wins over the payload's texts (menu button, search label and placeholder) |
-| `searchPlaceholder`       | `search-placeholder`        | string                                             | From payload         | **Deprecated.** Use `strings={{ header: { search } }}` or `setPktStrings()`. Without an override, the payload's placeholder is used |
-| `showContact`             | `show-contact`              | boolean                                            | `true`               | Show the contact link from the payload                                      |
-| `user`                    | `user`                      | `{ name: string, lastLoggedIn?: string \| Date }`  | —                    | Logged-in user. When set, the user menu is shown                            |
-| `userMenu`                | `user-menu`                 | `Array<{ title, iconName?, target? }>`             | —                    | User menu items                                                             |
-| `representing`            | `representing`              | `{ name: string, orgNumber?: string \| number }`   | —                    | Organization being represented                                              |
-| `canChangeRepresentation` | `can-change-representation` | boolean                                            | `false`              | Show "Change organization" button                                           |
-| `logOutButtonPlacement`   | `log-out-button-placement`  | `"userMenu"` \| `"header"` \| `"both"` \| `"none"` | `"none"`             | Where to show the logout button                                             |
-| —                         | `has-log-out`               | boolean                                            | `false`              | Elements only. Must be set for the logout button to render                  |
-| `position`                | `position`                  | `"fixed"` \| `"sticky"` \| `"relative"`            | `"fixed"`            | Header positioning                                                          |
-| `scrollBehavior`          | `scroll-behavior`           | `"hide"` \| `"none"`                               | `"hide"`             | `"hide"` hides the header on scroll down                                    |
-| `mobileBreakpoint`        | `mobile-breakpoint`         | number                                             | `768`                | Breakpoint for mobile layout (pixels)                                       |
-| `tabletBreakpoint`        | `tablet-breakpoint`         | number                                             | `1024`               | Breakpoint for tablet layout (pixels)                                       |
-
-Note the breakpoint defaults differ from the service header, where `tabletBreakpoint` is `1280`.
+Deprecated: `searchPlaceholder` → `strings={{ header: { search } }}`; `userOptions` and `userMenuFooter` → `userMenu`.
 
 ### Events
 
-| Event (React)          | Event (Elements)        | Description                                             |
-| ---------------------- | ----------------------- | ------------------------------------------------------- |
-| `onSearch`             | `search`                | User submits a search. When set, navigation is left to you |
-| `logOut`               | `log-out`               | User clicks the logout button                           |
-| `changeRepresentation` | `change-representation` | User clicks "Change organization"                       |
-| `logoClick`            | `logo-click`            | User clicks the logo                                    |
-| `onDataLoaded`         | `data-loaded`           | Payload was fetched, or `data` was supplied. React gets the payload as argument, Elements in `detail.data` |
-| `onDataError`          | `data-error`            | Fetching the payload failed. React gets the error as argument, Elements in `detail.error` |
+| Event (React)          | Event (Elements)        | Description                                      |
+| ---------------------- | ----------------------- | ------------------------------------------------ |
+| `logOut`               | `log-out`               | The log-out button was clicked                   |
+| `changeRepresentation` | `change-representation` | The user wants to change organisation            |
+| `onSearch`             | `search`                | The user submitted a search. Elements: `detail.query` |
+| `onSearchChange`       | `search-change`         | The search text changed. Elements: `detail.query` |
+| `logoClick` (prop)     | `logo-click`            | The logo was clicked                             |
+| `serviceClick` (prop)  | `service-click`         | The service name was clicked                     |
 
-There is no navigation slot — the menu is built from the payload, so `children` are not used.
+### Navigation slot
 
-### Content Security Policy
-
-The global header needs more than the standard Punkt CSP, because it fetches menu data from a **different** domain than the rest of Punkt — `cdn.web.oslo.kommune.no`, not `punkt-cdn.oslo.kommune.no`:
-
-```
-connect-src 'self' https://punkt-cdn.oslo.kommune.no/ https://cdn.ikoner.oslo.kommune.no/ https://cdn.web.oslo.kommune.no/;
-```
-
-If you set your own `dataUrl`, allow that URL instead. The global footer uses the same endpoint, so this one permission covers both.
-
-The search field submits a plain `GET` form to the search target from the payload. If you use the `form-action` directive, allow it too:
-
-```
-form-action 'self' https://www.oslo.kommune.no/;
-```
-
-Two ways out if you cannot allow the endpoint: fetch the payload server-side and pass it as `data`, in which case the browser never contacts the endpoint at all, or use the service header instead.
+Links and buttons passed as children (React) or in the default slot (Elements) show in the header bar on desktop and in a collapsible menu on tablet and mobile.
 
 ### Examples
 
 ```jsx
-import { PktHeader } from '@oslokommune/punkt-react'
+import { PktHeader, PktLink } from '@oslokommune/punkt-react'
 
-{
-  /* Anonymous public site — menu and search come from the payload */
-}
-;<PktHeader type="global" logoLink="/" />
-
-{
-  /* Logged-in user, own search handling, English payload */
-}
-;<PktHeader
-  type="global"
-  logoLink="/"
-  locale="en-GB"
-  user={{ name: 'Ola Nordmann' }}
-  userMenu={[{ title: 'My profile', iconName: 'user', target: '/profile' }]}
+<PktHeader
+  serviceName="Min side"
+  serviceLink="/"
+  user={{ name: 'Kari Nordmann', lastLoggedIn: '2026-01-15T10:30:00' }}
+  userMenu={[{ title: 'Min profil', iconName: 'user', target: '/profil' }]}
+  representing={{ name: 'Oslo Bygg AS', orgNumber: '123456789' }}
+  canChangeRepresentation
+  changeRepresentation={() => showOrgPicker()}
   logOutButtonPlacement="userMenu"
   logOut={() => handleLogout()}
-  onSearch={(query) => router.push(`/search?q=${query}`)}
+>
+  <PktLink href="/saker">Mine saker</PktLink>
+  <PktLink href="/innstillinger">Innstillinger</PktLink>
+</PktHeader>
+```
+
+`user`, `userMenu` and `representing` are objects, so in Elements set them as properties:
+
+```html
+<pkt-header service-name="Min side" service-link="/" log-out-button-placement="header" has-log-out>
+  <pkt-link href="/saker">Mine saker</pkt-link>
+</pkt-header>
+<script>
+  const header = document.querySelector('pkt-header')
+  header.user = { name: 'Kari Nordmann' }
+  header.addEventListener('log-out', () => handleLogout())
+</script>
+```
+
+Both variants render a spacer that takes the header's height, so a fixed header doesn't cover the content and you don't need to change `position` inside a layout such as `.pkt-layout`.
+
+## Global header
+
+The kommune-wide header for open public pages. Menu, search and contact link come from the shared header/footer payload published by oslo.kommune.no (`https://cdn.web.oslo.kommune.no/header-footer/header-footer.json`), so the menu stays current without you maintaining it. A global header and footer on the same page share one request. CSP: the domain must be in `connect-src`, and in `form-action` if you use that directive ([csp.md](csp.md)).
+
+`PktHeaderGlobal` / `<pkt-header-global>` also exist, but prefer `PktHeader type="global"`: switching variant stays a one-word change.
+
+### Props / Attributes
+
+`serviceName`, `serviceLink`, `compact`, `openedMenu`, `searchValue`, `slotMenuVariant` and `slotMenuText` are not supported, and there is no navigation slot: the menu comes from the payload. These props work as in the service header: `logoLink`, `user`, `userMenu`, `representing`, `canChangeRepresentation`, `logOutButtonPlacement`, `has-log-out`, `position`, `scrollBehavior`, `mobileBreakpoint`, `strings`. Differences and additions:
+
+| Prop (React)       | Attribute (Elements)    | Type                             | Default          | Description                                                       |
+| ------------------ | ----------------------- | -------------------------------- | ---------------- | ----------------------------------------------------------------- |
+| `data`             | `.data` (property only) | `THeaderFooterApi`               | —                | Payload fetched on the server. When set, nothing is fetched       |
+| `dataUrl`          | `data-url`              | string                           | Oslo kommune CDN | Endpoint for the payload                                          |
+| `locale`           | `locale`                | `"nb-NO"` \| `"en-GB"` \| string | `"nb-NO"`        | Locale to pick from the payload                                   |
+| `logoPath`         | `logo-path`             | string                           | —                | Own path for the logo files                                       |
+| `showSearch`       | `show-search`           | boolean                          | `true`           | Search field                                                      |
+| `showContact`      | `show-contact`          | boolean                          | `true`           | Contact link from the payload                                     |
+| `tabletBreakpoint` | `tablet-breakpoint`     | number                           | `1024`           | Tablet layout below this width (px); the service header uses 1280 |
+
+An override of `header.menu` or `header.search` in `strings` wins over the payload's texts.
+
+### Events
+
+| Event (React)          | Event (Elements)        | Description                                                         |
+| ---------------------- | ----------------------- | ------------------------------------------------------------------- |
+| `onSearch`             | `search`                | The user submitted a search. When set, navigation is up to you      |
+| `logOut`               | `log-out`               | The log-out button was clicked                                      |
+| `changeRepresentation` | `change-representation` | The user wants to change organisation                               |
+| `logoClick` (prop)     | `logo-click`            | The logo was clicked                                                |
+| `onDataLoaded`         | `data-loaded`           | The payload arrived. React gets it as argument, Elements in `detail.data` |
+| `onDataError`          | `data-error`            | Fetching failed. React gets the error, Elements `detail.error`      |
+
+### Examples
+
+```jsx
+<PktHeader type="global" />
+
+<PktHeader
+  type="global"
+  locale="en-GB"
+  user={{ name: 'Kari Nordmann' }}
+  logOutButtonPlacement="userMenu"
+  logOut={() => handleLogout()}
+  onSearch={(query) => router.push(`/sok?q=${encodeURIComponent(query)}`)}
   onDataError={(error) => reportError(error)}
 />
 ```
 
 ```html
-<pkt-header type="global" logo-link="/" log-out-button-placement="userMenu" has-log-out>
-</pkt-header>
-
+<pkt-header type="global" log-out-button-placement="userMenu" has-log-out></pkt-header>
 <script>
   const header = document.querySelector('pkt-header')
-  header.user = { name: 'Ola Nordmann' }
-  header.userMenu = [{ title: 'My profile', iconName: 'user', target: '/profile' }]
-  header.addEventListener('log-out', () => handleLogout())
-  header.addEventListener('search', (e) => (location.href = `/search?q=${e.detail.query}`))
+  header.user = { name: 'Kari Nordmann' }
+  header.addEventListener('search', (e) => (location.href = `/sok?q=${encodeURIComponent(e.detail.query)}`))
 </script>
 ```
-
-## Notes
-
-For Elements, complex props like `user`, `userMenu`, and `representing` can be passed as JavaScript properties, as JSON strings in HTML attributes (Lit will `JSON.parse` them internally), or directly as objects in frameworks like Vue that bind to properties.
-
-Header has a "placeholder" spacer element that ensures that even when fixed and hide on scroll it will take up space in a relative layout, so no need to set relative position even when placing in a layout flow, like in .pkt-layout css helper.

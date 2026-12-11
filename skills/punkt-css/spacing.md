@@ -1,38 +1,18 @@
 # Spacing
 
-## Utility class format
+The `size-*` spacing scale, the margin and padding classes built from it, and how to add your own values.
 
-`{type}{direction}-{size}` with optional `--{breakpoint}-up` for responsive spacing.
+## Contents
 
-### Type
+- The scale
+- Margin and padding classes
+- Responsive spacing classes
+- SCSS usage
+- Adding your own values
 
-| Prefix | Property |
-| ------ | -------- |
-| `m`    | margin   |
-| `p`    | padding  |
+## The scale
 
-There is no `gap` utility. The standalone `gap-size-*` classes were removed in Punkt 19 with
-no replacement: set `gap` in your own CSS, or use the grid class `pkt-grid--gap-size-16`.
-
-### Direction
-
-The suffixes are named after physical directions, but they all resolve to **logical** CSS properties, so spacing follows the writing direction automatically.
-
-| Suffix   | Property              | Sides in LTR   |
-| -------- | --------------------- | -------------- |
-| `t`      | `margin-block-start`  | top            |
-| `r`      | `margin-inline-end`   | right          |
-| `b`      | `margin-block-end`    | bottom         |
-| `l`      | `margin-inline-start` | left           |
-| `x`      | `margin-inline`       | left + right   |
-| `y`      | `margin-block`        | top + bottom   |
-| _(none)_ | `margin`              | all sides      |
-
-Padding utilities map the same way (`.pt-` → `padding-block-start`, and so on).
-
-### The scale
-
-These 19 values are the approved scale and mirror Figma exactly. Use these in new code.
+These 19 values mirror Figma. Use them for all spacing.
 
 | Token      | Value    | Pixels |
 | ---------- | -------- | ------ |
@@ -56,81 +36,39 @@ These 19 values are the approved scale and mirror Figma exactly. Use these in ne
 | `size-104` | 6.5rem   | 104px  |
 | `size-128` | 8rem     | 128px  |
 
-### Half-steps — supported, but undocumented
+Two half-steps also exist, `size-10` (10px) and `size-20` (20px). They are not in the docs and stay only because teams use them; pick a scale value in new code.
 
-These sit between the Figma steps. They are not part of the approved scale and are not shown in
-the documentation, but they are in heavy use across several teams and will stay. Use the nearest
-scale value in new code.
+## Margin and padding classes
 
-`size-10` (10px), `size-20` (20px)
+Format: `{type}{direction}-{size}`, for example `mb-size-24`. All use `!important`.
 
-### Removed in Punkt 19
+- **Type:** `m` (margin), `p` (padding)
+- **Direction:** `t`, `r`, `b`, `l`, `x` (inline), `y` (block), or none (all sides)
 
-These were never in Figma and had almost no usage. They no longer exist. A `map.get` for one
-of them returns `null`, which makes the declaration vanish without a build error.
-
-| Token      | Pixels | Replace with |
-| ---------- | ------ | ------------ |
-| `size-5`   | 5px    | `size-6`     |
-| `size-15`  | 15px   | `size-16`    |
-| `size-30`  | 30px   | `size-32`    |
-| `size-50`  | 50px   | `size-48`    |
-| `size-52`  | 52px   | `size-56`    |
-| `size-60`  | 60px   | `size-64`    |
-| `size-75`  | 75px   | `size-72`    |
-| `size-100` | 100px  | `size-104`   |
-
-To migrate a codebase that is still on Punkt 18 or 19, run
-`npx @oslokommune/punkt-migrate@20 . --dry-run` from the project root. The tool takes one path
-and scans everything under it, skipping `node_modules` and build output. A project on 18 is
-migrated through 19 in the same run.
-
-## Examples
+The direction letters are physical names, but the classes compile to logical properties (`mb-` is `margin-block-end`, `px-` is `padding-inline`), so spacing follows the writing direction.
 
 ```html
-<!-- Margin bottom 24px -->
-<p class="mb-size-24">Paragraph with bottom margin</p>
-
-<!-- Padding on all sides 16px -->
-<div class="p-size-16">Padded box</div>
-
-<!-- Horizontal padding 12px -->
-<div class="px-size-12">Left and right padding</div>
-
-<!-- Vertical margin 32px -->
-<section class="my-size-32">Section with top and bottom margin</section>
-
-<!-- Reset margin right to 0 -->
-<div class="mr-size-0">No right margin</div>
-
+<p class="mb-size-24">Paragraph with 24px bottom margin</p>
+<div class="p-size-16">16px padding on all sides</div>
+<section class="my-size-32">32px above and below</section>
 ```
 
-## Responsive spacing
+There is no `gap` class. Use the grid's `pkt-grid--gap-size-*` or set `gap` in your own CSS.
 
-These classes live in a separate file that is **not** included by `pkt` or `pkt-base`. Import
-`pkt-spacing-responsive` (or `pkt-spacing-responsive.layer` when using `@layer`) to get them:
+## Responsive spacing classes
 
-```scss
-@use '@oslokommune/punkt-css/dist/scss/pkt';
-@use '@oslokommune/punkt-css/dist/scss/pkt-spacing-responsive';
-```
-
-Add `--{breakpoint}-up` to apply spacing at a breakpoint and above:
+Add `--{breakpoint}-up` (`tablet`, `tablet-big`, `laptop`) to apply spacing from that width:
 
 ```html
-<!-- 16px bottom margin on mobile, 32px from tablet up -->
-<p class="mb-size-16 mb-size-32--tablet-up">Responsive margin</p>
-
-<!-- 12px horizontal padding on mobile, 24px from laptop up -->
-<div class="px-size-12 px-size-24--laptop-up">Responsive padding</div>
-
-<!-- No padding on mobile, 32px from tablet up -->
-<div class="p-size-0 p-size-32--tablet-up">Progressive padding</div>
+<p class="mb-size-16 mb-size-32--tablet-up">16px on mobile, 32px from tablet</p>
+<div class="px-size-12 px-size-24--laptop-up">…</div>
 ```
+
+**These classes need `pkt-spacing-responsive`,** which `pkt.min.css` does not include. See [Responsive spacing](getting-started.md#responsive-spacing) for the CDN, `@layer` and SCSS lines.
 
 ## SCSS usage
 
-> Requires SCSS embedding method.
+Requires the SCSS setup.
 
 ```scss
 @use 'sass:map';
@@ -142,12 +80,11 @@ Add `--{breakpoint}-up` to apply spacing at a breakpoint and above:
 }
 ```
 
+`map.get` on a key that isn't in `$spacing` returns `null`, and Sass drops the declaration without an error. Check the name if a spacing value seems to have no effect.
+
 ## Adding your own values
 
-Punkt generates the utility classes from `$spacing`, so adding an entry gives you the classes
-for it. Use this to bring back a removed value, or to add one Punkt never had. The config
-**must live in its own file**, for the same reason as for breakpoints: Sass runs every `@use`
-before the rest of a file.
+Punkt generates the classes from `$spacing`, so adding an entry gives you its classes. The config **must be in its own file**: Sass runs every `@use` before the rest of a file, so a merge next to `@use 'pkt'` runs after Punkt has generated its classes, with no error and no effect.
 
 ```scss
 // punkt-config.scss
@@ -163,5 +100,4 @@ v.$spacing: map.merge(v.$spacing, ('size-52': 3.25rem, 'size-200': 12.5rem));
 @use '@oslokommune/punkt-css/dist/scss/pkt';
 ```
 
-`map.merge` keeps Punkt's own entries, so components cannot lose a value they depend on. The
-order of `$spacing` decides which class wins when two of the same type sit on one element.
+`map.merge` keeps Punkt's own entries, so components keep every value they depend on. The order of `$spacing` decides which class wins when two of the same type sit on one element. The same pattern works for `$breakpoints`.

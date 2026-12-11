@@ -1,120 +1,37 @@
 # Consent
 
-Consent (cookie banner) lets the user give consent to cookies and other data collection. It informs the user about how their data is used and gives them the option to accept or decline cookies. On first page load, the modal opens automatically if the user hasn't previously given consent.
+Oslo kommune's cookie banner. It opens automatically on the first visit when the user hasn't given consent, and renders a trigger that reopens the settings later (put it somewhere easy to find, such as the footer). You can also use [Oslo kommune's cookie banner](https://github.com/oslokommune/ukeweb_cookie_banner) directly.
 
-You can also use Oslo municipality's cookie banner directly without this component — see [Oslo kommune cookie banner on GitHub](https://github.com/oslokommune/ukeweb_cookie_banner).
+**React:** `PktConsent` · **Elements:** `<pkt-consent>` · **Dark mode:** yes
 
-## Availability
-
-| Package        | Available | Tag / Import                                                                                    |
-| -------------- | --------- | ----------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktConsent>` — `import { PktConsent } from '@oslokommune/punkt-react'`                        |
-| Elements       | Yes       | `<pkt-consent>` — `import '@oslokommune/punkt-elements/dist/pkt-consent.js'`                    |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-consent.js" type="module">` |
-
-Dark mode: Yes
-
-## Variants
-
-The consent modal itself is always the same, but the trigger to reopen settings can vary:
-
-| Trigger type | Description                       |
-| ------------ | --------------------------------- |
-| `button`     | Opens consent settings via button |
-| `link`       | Opens consent settings via link   |
-| `icon`       | Opens consent settings via icon   |
-
-## Usage guidelines
-
-**Use consent when:**
-
-- You need to collect or update consent for cookies and tracking
-- You must give the user clear information about how data is used
-
-**Avoid consent when:**
-
-- You don't handle data or tracking that requires consent
-- You want to inform about something other than cookies and privacy — use Modal instead
-
-**Content guidelines:**
-
-- Use clear language explaining what the user is consenting to
-- Always provide the option to decline or change consent later
-- Make the settings trigger easily accessible (e.g. in the footer)
+Consent loads a script and a stylesheet from `cdn.web.oslo.kommune.no`, also when it comes through the footer's `includeConsent`: add that domain to `script-src` and `style-src` ([csp.md](csp.md)).
 
 ## Props / Attributes
 
-| Prop (React)        | Attribute (Elements) | Type                               | Default                                   | Description                                                            |
-| ------------------- | -------------------- | ---------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
-| `triggerType`       | `triggerType`        | `"button"` \| `"link"` \| `"icon"` | `"button"`                                | Type of element used to reopen consent settings                        |
-| `triggerText`       | `triggerText`        | string                             | `"Innstillinger for informasjonskapsler"` | Text displayed on the trigger element. Default follows `i18nLanguage`  |
-| `i18nLanguage`      | `i18nLanguage`       | `"nb"` \| `"en"`                   | `"nb"`                                    | Language of the consent dialog and the default trigger text            |
-| `googleAnalyticsId` | `googleAnalyticsId`  | string                             | —                                         | Google Analytics or Google Tag Manager ID                              |
-| `hotjarId`          | `hotjarId`           | string                             | —                                         | Hotjar ID                                                              |
-| `devMode`           | `devMode`            | boolean                            | `false`                                   | Enables dev mode for testing consent settings                          |
-| `cookieDomain`      | `cookieDomain`       | string                             | —                                         | Domain for cookies                                                     |
-| `cookieSecure`      | `cookieSecure`       | string                             | —                                         | Set cookies as secure (HTTPS only)                                     |
-| `cookieExpiryDays`  | `cookieExpiryDays`   | string                             | —                                         | Number of days before cookies expire                                   |
-
-`triggerType` also accepts `"footerlink"`, which PktFooter and PktFooterSimple use internally for the footer's cookie-settings link.
+| Prop (React)        | Attribute (Elements) | Type                               | Default                                   | Description                                              |
+| ------------------- | -------------------- | ---------------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| `triggerType`       | `triggerType`        | `"button"` \| `"link"` \| `"icon"` | `"button"`                                | Element that reopens the settings. Footer uses `"footerlink"` internally |
+| `triggerText`       | `triggerText`        | string                             | `"Innstillinger for informasjonskapsler"` | Trigger text. The default follows `i18nLanguage`         |
+| `i18nLanguage`      | `i18nLanguage`       | `"nb"` \| `"en"`                   | `"nb"`                                    | Language of the dialog and the default trigger text      |
+| `googleAnalyticsId` | `googleAnalyticsId`  | string                             | —                                         | Google Analytics or Google Tag Manager id                |
+| `hotjarId`          | `hotjarId`           | string                             | —                                         | Hotjar id                                                |
+| `cookieDomain`      | `cookieDomain`       | string                             | —                                         | Cookie domain                                            |
+| `cookieSecure`      | `cookieSecure`       | string                             | —                                         | Set cookies as secure (HTTPS only)                       |
+| `cookieExpiryDays`  | `cookieExpiryDays`   | string                             | —                                         | Days before the cookies expire                           |
+| `devMode`           | `devMode`            | boolean                            | `false`                                   | Dev mode for testing the consent settings                |
 
 ## Events
 
-| Event (React)     | Event (Elements) | Description                                  |
-| ----------------- | ---------------- | -------------------------------------------- |
-| `onToggleConsent` | `toggle-consent` | Fires when the user saves or updates consent |
+| Event (React)     | Event (Elements) | Description                           |
+| ----------------- | ---------------- | ------------------------------------- |
+| `onToggleConsent` | `toggle-consent` | The user saved or changed the consent |
 
-## Content Security Policy
-
-Consent loads a script and a stylesheet from `https://cdn.web.oslo.kommune.no/` — a **different** domain from the `punkt-cdn.oslo.kommune.no` the rest of Punkt uses, so the standard Punkt directives are not enough:
-
-```
-script-src 'self' https://cdn.web.oslo.kommune.no/;
-style-src 'self' https://cdn.web.oslo.kommune.no/;
-```
-
-This applies equally when Consent is rendered through the footer's `includeConsent` prop.
-
-## Accessibility
-
-- The button/link to change or decline consent must be clearly visible and accessible
-- Use plain language so the content is easy to understand
-- On mobile the consent opens as a full-screen modal
-
-## Examples
-
-### React
+## Example
 
 ```jsx
-import { PktConsent } from '@oslokommune/punkt-react'
-
-{
-  /* Basic consent with Google Analytics */
-}
-;<PktConsent
-  googleAnalyticsId="G-XXXXXXXXXX"
-  triggerType="link"
-  triggerText="Cookie settings"
-  onToggleConsent={(e) => console.log('Consent updated', e)}
-/>
-
-{
-  /* In footer with button trigger */
-}
-;<PktConsent
-  googleAnalyticsId="G-XXXXXXXXXX"
-  hotjarId="1234567"
-  triggerType="button"
-  triggerText="Manage cookies"
-/>
+<PktConsent googleAnalyticsId="G-XXXXXXXXXX" triggerType="link" onToggleConsent={(e) => applyConsent(e.detail)} />
 ```
 
-### Elements
-
 ```html
-<pkt-consent
-  googleAnalyticsId="G-XXXXXXXXXX"
-  triggerType="link"
-  triggerText="Cookie settings"
-></pkt-consent>
+<pkt-consent googleAnalyticsId="G-XXXXXXXXXX" triggerType="link"></pkt-consent>
 ```

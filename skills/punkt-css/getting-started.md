@@ -1,57 +1,53 @@
 # Getting Started
 
-## Setup Methods
+Loading Punkt CSS from the CDN or npm, overriding it with `@layer`, and the CSP it needs.
 
-### CDN (recommended for quick start)
+## Contents
 
-Add the stylesheet to your HTML `<head>`. Fonts are served from the CDN automatically.
+- Setup
+- Overriding Punkt with `@layer`
+- Responsive spacing
+- What is in the stylesheet
+- Using SCSS abstracts
+- Content Security Policy (CSP)
+
+## Setup
+
+### CDN
 
 ```html
 <link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt.min.css" rel="stylesheet" />
 ```
 
-This includes everything: normalise, base styles, element styles, and component styles.
+This is all of Punkt: normalise, base styles, element styles and component styles. Fonts load from the CDN automatically.
 
-To override Punkt from your own CSS without fighting specificity, use `pkt.layer.min.css` instead — see [Using CSS `@layer`](#using-css-layer).
+### SCSS
 
-### SCSS (embedded)
-
-For projects with a Sass build step. This gives access to SCSS variables, mixins, and functions.
-
-**Install:**
+For projects with a Sass build step. Gives access to Punkt's SCSS variables, mixins and functions.
 
 ```sh
 npm add @oslokommune/punkt-css @oslokommune/punkt-assets
 npm add -D sass
 ```
 
-**Import in your main SCSS file:**
-
 ```scss
-/* Override font path to point to the punkt-assets package */
 @use '@oslokommune/punkt-css/dist/scss/abstracts/variables' with (
   $font-path: '@oslokommune/punkt-assets/dist'
 );
-
-/* Import all Punkt styles */
 @use '@oslokommune/punkt-css/dist/scss/pkt';
 ```
 
-The `$font-path` override is required so the font-face declarations resolve to the correct package. It must come before anything else loads Punkt: if another file has already loaded `abstracts` or `pkt`, Sass stops with "This module was already loaded, so it can't be configured using "with"".
+The `$font-path` override points the font files at the assets package. It must come before anything else loads Punkt: if another file has already loaded `abstracts` or `pkt`, Sass stops with "This module was already loaded, so it can't be configured using "with"".
 
-## Using CSS `@layer`
+## Overriding Punkt with `@layer`
 
-Put Punkt in a CSS cascade layer and your own styles win without you having to make your selectors more specific. This is the recommended way to override Punkt.
+Put Punkt in a cascade layer and your own styles win without raising their specificity. This is the recommended way to override Punkt.
 
-### CDN
-
-The simplest option is the pre-wrapped stylesheet, which is all of Punkt already inside `@layer punkt`:
+CDN, with all of Punkt already inside `@layer punkt`:
 
 ```html
 <link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt.layer.min.css" rel="stylesheet" />
 ```
-
-Then write your own styles in a later layer:
 
 ```css
 @layer punkt, app;
@@ -63,9 +59,15 @@ Then write your own styles in a later layer:
 }
 ```
 
-Declaring `@layer punkt, app;` up front fixes the order regardless of which stylesheet the browser parses first. Without it, order depends on which layer the browser sees first, so a stylesheet loaded before the Punkt `<link>` would lose.
+Declare `@layer punkt, app;` up front so the order holds whichever stylesheet the browser parses first.
 
-You can also import the regular file into a layer yourself, which is what you need if you only want parts of Punkt:
+SCSS: use `pkt.layer` instead of `pkt`, with the same `$font-path` line as above:
+
+```scss
+@use '@oslokommune/punkt-css/dist/scss/pkt.layer';
+```
+
+To load only parts of Punkt, import the regular files into the layer yourself, in this order:
 
 ```css
 @layer punkt, app;
@@ -76,68 +78,57 @@ You can also import the regular file into a layer yourself, which is what you ne
 @import url('https://punkt-cdn.oslo.kommune.no/20/css/pkt-components.min.css') layer(punkt);
 ```
 
-Keep that file order — it matches the order inside `pkt.min.css`.
+Put all of Punkt in one layer. Split across layers, or partly unlayered, Punkt's own files start competing: the link styles in `pkt-base` could beat the button styles in `pkt-components`.
 
-### SCSS
+## Responsive spacing
 
-Use `pkt.layer` instead of `pkt`. Everything else stays the same:
+Margin and padding classes with a breakpoint suffix (`mb-size-32--tablet-up`) are **not** in `pkt.min.css` or `pkt-base`. Load them after Punkt:
 
-```scss
-/* Override font path to point to the punkt-assets package */
-@use '@oslokommune/punkt-css/dist/scss/abstracts/variables' with (
-  $font-path: '@oslokommune/punkt-assets/dist'
-);
-
-/* Punkt styles, wrapped in @layer punkt */
-@use '@oslokommune/punkt-css/dist/scss/pkt.layer';
-
-@layer app {
-  .my-component {
-    color: red;
-  }
-}
+```html
+<link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt.min.css" rel="stylesheet" />
+<link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt-spacing-responsive.min.css" rel="stylesheet" />
 ```
 
-### Cascade rules to know
+With `@layer`, use the layered file next to `pkt.layer.min.css`:
 
-- **The last layer wins.** In `@layer punkt, app;`, `app` beats `punkt` no matter how specific Punkt's selectors are.
-- **Unlayered styles beat every layer.** Any CSS you write outside a layer wins over all layered styles, including your own `app` layer.
-- **Put all of Punkt in one layer.** If you split Punkt across several layers, or leave some files unlayered, Punkt's own styles start competing with each other — the link styles in `pkt-base` could beat the button styles in `pkt-components`.
+```html
+<link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt.layer.min.css" rel="stylesheet" />
+<link href="https://punkt-cdn.oslo.kommune.no/20/css/pkt-spacing-responsive.layer.min.css" rel="stylesheet" />
+```
 
-## What pkt.css includes
+or, when importing files into the layer yourself:
 
-The full stylesheet is composed of four parts, loaded in order:
+```css
+@import url('https://punkt-cdn.oslo.kommune.no/20/css/pkt-spacing-responsive.min.css') layer(punkt);
+```
 
-1. **Normalise** — CSS reset (box-sizing, form normalization, reduced motion support)
-2. **Base** — Fonts, colors, typography classes, spacing utilities, containers, grid, layouts, visibility, accessibility helpers
-3. **Elements** — Styled HTML elements (buttons, inputs, checkboxes, selects, tables, etc.)
-4. **Components** — Complex UI components (accordion, alert, header, footer, modal, tabs, etc.)
+SCSS: add `@use '@oslokommune/punkt-css/dist/scss/pkt-spacing-responsive';` (or `pkt-spacing-responsive.layer`) after `pkt`.
 
-These are ordering groups inside the stylesheet, not CSS `@layer` layers — see [Using CSS `@layer`](#using-css-layer) for those.
+## What is in the stylesheet
 
-## Modular CSS
+`pkt.min.css` is four groups, in this order: normalise (reset), base (fonts, colour tokens, typography, spacing utilities, containers, grid, layouts, visibility, accessibility helpers), elements (buttons, inputs, checkboxes, tables and other HTML controls) and components. These are groups, not CSS layers.
 
-If you don't need all of Punkt, these entry points ship as their own stylesheets:
+Entry points that ship as their own stylesheets:
 
 | File | Contents |
 |---|---|
-| `pkt-tokens.min.css` | Color variables, dark mode, `@font-face` |
-| `pkt-utilities.min.css` | Spacing, color and visibility helper classes |
-| `pkt-grid.min.css` | Containers, grid and layouts |
+| `pkt-tokens.min.css` | Colour custom properties, dark mode, `@font-face` |
+| `pkt-utilities.min.css` | Spacing, colour and visibility helper classes. Needs `pkt-tokens` first |
+| `pkt-grid.min.css` | Containers, grid, responsive span and gap classes (`pkt-cell--span6-tablet-up`) and layouts. Needs `pkt-tokens` first |
+| `pkt-spacing-responsive.min.css` | Responsive margin and padding classes (see above) |
 | `pkt-normalise.min.css` | Reset only |
 | `pkt-base.min.css` | Base styles only |
 | `pkt-elements.min.css` | Styled HTML elements only |
 | `pkt-components.min.css` | Components only |
 
-`pkt-utilities` and `pkt-grid` both build on the custom properties in `pkt-tokens`, so load `pkt-tokens` first.
-
-Per-component files also exist (`components/alert.min.css`, `elements/button.min.css`), but they are less commonly used — reach for the grouped entries above first.
+Only `pkt` and `pkt-spacing-responsive` have a `.layer.min.css` twin wrapped in `@layer punkt`. Per-component files (`components/alert.min.css`, `elements/button.min.css`) also exist; prefer the grouped entries.
 
 ## Using SCSS abstracts
 
-When using the SCSS method, you can import abstracts (variables, mixins, functions) in your own stylesheets without pulling in any CSS output:
+With the SCSS setup you can use Punkt's variables and mixins in your own files without emitting any CSS:
 
 ```scss
+@use 'sass:map';
 @use '@oslokommune/punkt-css/dist/scss/abstracts/variables';
 @use '@oslokommune/punkt-css/dist/scss/abstracts/mixins/breakpoints' as *;
 @use '@oslokommune/punkt-css/dist/scss/abstracts/mixins/typography' as *;
@@ -151,13 +142,11 @@ When using the SCSS method, you can import abstracts (variables, mixins, functio
 }
 ```
 
-> **Note:** All SCSS features (mixins, variables, functions) require the SCSS embedding method. They are not available when using the CDN.
+SCSS variables, mixins and functions are not available from the CDN.
 
 ## Content Security Policy (CSP)
 
-Punkt loads fonts and other resources from `https://punkt-cdn.oslo.kommune.no/`, and the icons in Punkt's components from `https://cdn.ikoner.oslo.kommune.no/`. If the application uses a Content Security Policy, the CSP must allow both origins.
-
-**Required CSP directives:**
+Punkt loads fonts, styles and scripts from `https://punkt-cdn.oslo.kommune.no/`, and the icons in its components from `https://cdn.ikoner.oslo.kommune.no/` with `fetch`. A site with a CSP must allow both:
 
 ```
 Content-Security-Policy:
@@ -169,14 +158,4 @@ Content-Security-Policy:
   connect-src 'self' https://punkt-cdn.oslo.kommune.no/ https://cdn.ikoner.oslo.kommune.no/;
 ```
 
-**Why `'unsafe-inline'` in `style-src`?** Because of the intricacies of SVG styling and certain web component features, Punkt requires `'unsafe-inline'` in the `style-src` directive. Without it, some styles will be blocked by the browser. CSP nonces can be used as an alternative but require server-side configuration.
-
-| Directive | Covers |
-|---|---|
-| `font-src` | Fonts (`.woff`, `.woff2`) |
-| `img-src` | Images and SVG icons |
-| `script-src` | JavaScript files (Elements components from CDN) |
-| `style-src` | CSS stylesheets and inline styles |
-| `connect-src` | Fetch/XHR requests (e.g. dynamic SVG icon loading) |
-
-> **Important:** Always instruct users to configure CSP when setting up Punkt in a project. Missing CSP configuration is a common cause of broken fonts, missing icons, and invisible components.
+`style-src` needs `'unsafe-inline'` because of SVG styling and some web component features; nonces work instead but need server-side support. Always tell users to configure CSP when setting up Punkt: a missing entry is a common cause of broken fonts, empty icons and invisible components.

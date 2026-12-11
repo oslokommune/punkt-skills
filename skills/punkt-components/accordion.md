@@ -1,178 +1,93 @@
 # Accordion
 
-Accordion (also called expandable or collapsible panel) groups content that can be opened and closed. It helps users get an overview and focus on one thing at a time. Suitable when you have a lot of information but don't want to overwhelm the user.
+Rows that open and close, so users can scan a lot of information and open only what they need. Titles must say what is behind each row. Don't use it when everything must be read together.
 
-## Availability
+**React:** `PktAccordion` + `PktAccordionItem` · **Elements:** `<pkt-accordion>` + `<pkt-accordion-item>` · **Dark mode:** yes, except the `beige` and `blue` skins
 
-| Package        | Available | Tag / Import                                                                                                          |
-| -------------- | --------- | --------------------------------------------------------------------------------------------------------------------- |
-| React          | Yes       | `<PktAccordion>` + `<PktAccordionItem>` — `import { PktAccordion, PktAccordionItem } from '@oslokommune/punkt-react'` |
-| Elements       | Yes       | `<pkt-accordion>` + `<pkt-accordion-item>` — `import '@oslokommune/punkt-elements/dist/pkt-accordion.js'`             |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-accordion.js" type="module">`                         |
+## Contents
 
-Dark mode: Yes
+- Skins and indicator
+- Props / Attributes
+- Events
+- Slots
+- One row open at a time
+- Examples
 
-## Variants
+## Skins and indicator
 
-### Types
+| Skin                   | Description                          |
+| ---------------------- | ------------------------------------ |
+| `borderless` (default) | Plain background                     |
+| `outlined`             | Border on the rows                   |
+| `gray`                 | Alternating gray rows                |
+| `beige`                | Alternating beige rows, light only   |
+| `blue`                 | Alternating blue rows, light only    |
+| `plus-minus`           | Shows plus and minus as the icon     |
 
-| Type              | Description                                                      |
-| ----------------- | ---------------------------------------------------------------- |
-| Standard          | Multiple rows can be open simultaneously                         |
-| Single (one open) | Only one panel open at a time — useful for step-by-step guidance |
+`beige` and `blue` have no dark variant: React and Elements set `data-mode="light"` on each row, so it keeps its light colours in dark mode. With plain CSS, add `data-mode="light"` to each `.pkt-accordion-item` yourself.
 
-Single mode requires manual state management (see examples below).
-
-### Sizes
-
-| Size    | Description                                                     |
-| ------- | --------------------------------------------------------------- |
-| Default | Standard size, better readability                               |
-| Compact | Saves space, good when accordion sits among many other elements |
-
-Set compact mode with the `compact` prop/attribute (boolean).
-
-### Skins
-
-| Skin                   | Description                       |
-| ---------------------- | --------------------------------- |
-| `borderless` (default) | Simple background color and style |
-| `outlined`             | Border on the rows                |
-| `gray`                 | Alternating gray rows             |
-| `beige`                | Alternating beige rows            |
-| `blue`                 | Alternating blue rows             |
-
-`borderless`, `outlined` and `gray` follow dark mode. `beige` and `blue` have no dark variant: in
-dark mode every row keeps its light-mode colors, including the white rows and the text. React and
-Elements do this by setting `data-mode="light"` on each row. With plain CSS, add
-`data-mode="light"` to each `.pkt-accordion-item` yourself.
-
-### Indicator
-
-The icon in each row shows whether it is open or closed. The default is a chevron that turns when
-the row opens. `indicator="plus-minus"` shows a plus when closed and a minus when open, in any skin
-and size. Set it on `PktAccordion` / `<pkt-accordion>` to apply it to every item, or on a single
-item to override. The `plus-minus` skin always shows plus and minus.
-
-With plain CSS, put both icons in the summary instead of the chevron:
+The icon is a chevron that turns when the row opens. `indicator="plus-minus"` shows plus when closed and minus when open, in any skin. Set it on the accordion for every item, or on one item to override. With plain CSS, put both icons in the summary instead of the chevron:
 
 ```html
 <summary class="pkt-accordion-item__title">
   Title
-  <pkt-icon
-    name="plus-sign"
-    class="pkt-accordion-item__icon pkt-accordion-item__icon--plus"
-    aria-hidden="true"
-  ></pkt-icon>
-  <pkt-icon
-    name="minus-sign"
-    class="pkt-accordion-item__icon pkt-accordion-item__icon--minus"
-    aria-hidden="true"
-  ></pkt-icon>
+  <pkt-icon name="plus-sign" class="pkt-accordion-item__icon pkt-accordion-item__icon--plus" aria-hidden="true"></pkt-icon>
+  <pkt-icon name="minus-sign" class="pkt-accordion-item__icon pkt-accordion-item__icon--minus" aria-hidden="true"></pkt-icon>
 </summary>
 ```
-
-## Usage guidelines
-
-**Use accordion when:**
-
-- You want to present a lot of information without overwhelming the user
-- The user doesn't need to read everything to understand the whole picture
-- You have related topics that can be grouped together
-
-**Avoid accordion when:**
-
-- All content must be read together to understand the whole
-- You need more complex interactivity — use Modal or Tabs instead
-
-**Content guidelines:**
-
-- Titles must be short, descriptive, and cover a single topic — the user should understand what's behind each row without opening it
-- Content should be 1–2 short sentences maximum; if longer, consider a separate page
-- All items in an accordion should be logically related
 
 ## Props / Attributes
 
 ### PktAccordion
 
-| Prop (React)     | Attribute (Elements) | Type                                                                | Default        | Description                                  |
-| ---------------- | -------------------- | ------------------------------------------------------------------- | -------------- | -------------------------------------------- |
-| `skin`           | `skin`               | `"borderless"` \| `"outlined"` \| `"gray"` \| `"beige"` \| `"blue"` | `"borderless"` | Visual style                                 |
-| `compact`        | `compact`            | boolean                                                             | `false`        | Compact mode with less padding               |
-| `indicator`      | `indicator`          | `"chevron"` \| `"plus-minus"`                                       | —              | Open/closed icon; chevron when unset         |
-| `ariaLabelledBy` | `ariaLabelledBy`     | string                                                              | —              | ID of the element that labels this accordion |
-| `name`           | `name`               | string                                                              | —              | Group name for the accordion                 |
+| Prop (React)     | Attribute (Elements) | Type                                                                                 | Default        | Description                                      |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------------ | -------------- | ------------------------------------------------ |
+| `skin`           | `skin`               | `"borderless"` \| `"outlined"` \| `"gray"` \| `"beige"` \| `"blue"` \| `"plus-minus"` | `"borderless"` | Visual style                                     |
+| `compact`        | `compact`            | boolean                                                                              | `false`        | Less padding, for accordions among many elements |
+| `indicator`      | `indicator`          | `"chevron"` \| `"plus-minus"`                                                        | —              | Open/closed icon; chevron when unset             |
+| `ariaLabelledBy` | `aria-labelledby`    | string                                                                               | —              | `id` of the heading that names the accordion     |
+| `name`           | `name`               | string                                                                               | —              | Group name passed to the items                   |
 
 ### PktAccordionItem
 
-| Prop (React)  | Attribute (Elements) | Type                          | Default        | Description                                      |
-| ------------- | -------------------- | ----------------------------- | -------------- | ------------------------------------------------ |
-| `title`       | `title`              | string                        | —              | Title displayed in the row summary               |
-| `id`          | `id`                 | string                        | **(required)** | Unique ID for this item                          |
-| `defaultOpen` | `defaultOpen`        | boolean                       | `false`        | Item is open when the page loads                 |
-| `isOpen`      | `isOpen`             | boolean                       | —              | Controlled open state (overrides internal state) |
-| `name`        | `name`               | string                        | —              | Group name for grouping items together           |
-| `indicator`   | `indicator`          | `"chevron"` \| `"plus-minus"` | —              | Overrides the accordion's `indicator`            |
+| Prop (React)  | Attribute (Elements) | Type                          | Default      | Description                                      |
+| ------------- | -------------------- | ----------------------------- | ------------ | ------------------------------------------------ |
+| `id`          | `id`                 | string                        | **required** | Unique id                                        |
+| `title`       | `title`              | string (React: also JSX)      | **required** | Title in the row summary                         |
+| `defaultOpen` | `defaultOpen`        | boolean                       | `false`      | Open on first render                             |
+| `isOpen`      | `isOpen`             | boolean                       | —            | Controlled open state                            |
+| `name`        | `name`               | string                        | —            | Group name; inherited from the accordion         |
+| `indicator`   | `indicator`          | `"chevron"` \| `"plus-minus"` | —            | Overrides the accordion's `indicator`            |
 
-### Events
+## Events
 
-#### PktAccordionItem
-
-| Event (React) | Event (Elements) | Description                            |
-| ------------- | ---------------- | -------------------------------------- |
-| `onClick`     | `click`          | Fires when the item summary is clicked |
+| Event (React) | Event (Elements) | Description                                    |
+| ------------- | ---------------- | ---------------------------------------------- |
+| `onClick`     | `click`          | The item summary was clicked                   |
+| `onToggle`    | —                | React only: the item opened or closed          |
 
 ## Slots
 
-| Component        | Slot    | Description                             |
-| ---------------- | ------- | --------------------------------------- |
-| PktAccordion     | default | AccordionItem children                  |
-| PktAccordionItem | default | Content shown when the item is expanded |
+| Component        | Slot    | Description                          |
+| ---------------- | ------- | ------------------------------------ |
+| PktAccordion     | default | Accordion items                      |
+| PktAccordionItem | default | Content shown when the item is open  |
 
-## Accessibility
+## One row open at a time
 
-- Built on semantic `<details>` and `<summary>` HTML elements
-- Keyboard: navigate between rows with Tab / Shift+Tab, open/close with Enter or Space
-- Clear visual focus indicator and open/closed state
-- Use `ariaLabelledBy` to connect the accordion to a heading that describes the group
-
-## Examples
-
-### React — standard (multiple open)
+Items with the same `name` are rendered as `<details name>`, which browsers that support it treat as exclusive: opening one closes the others. Older browsers ignore it. To guarantee one open row everywhere, control `isOpen` from your own state. In Elements, also call `preventDefault()` in the click handler, so the native toggle doesn't fight the controlled state:
 
 ```jsx
-import { PktAccordion, PktAccordionItem } from '@oslokommune/punkt-react'
-;<PktAccordion skin="borderless">
-  <PktAccordionItem id="item-1" title="What is Punkt?">
-    Punkt is Oslo municipality's design system.
-  </PktAccordionItem>
-  <PktAccordionItem id="item-2" title="How do I get started?">
-    Install the packages from NPM and follow the documentation.
-  </PktAccordionItem>
-</PktAccordion>
-```
+const [openId, setOpenId] = useState('')
 
-### React — single open (controlled)
-
-```jsx
-const [openedItem, setOpenedItem] = useState('')
-
-const toggleItem = (e, id) => {
-  if (openedItem === id) {
-    setOpenedItem('')
-  } else {
-    setOpenedItem(id)
-  }
-}
-
-;<PktAccordion compact skin="borderless">
+<PktAccordion compact>
   {items.map((item) => (
     <PktAccordionItem
       key={item.id}
       id={item.id}
       title={item.title}
-      isOpen={openedItem === item.id}
-      onClick={(e) => toggleItem(e, item.id)}
+      isOpen={openId === item.id}
+      onClick={() => setOpenId(openId === item.id ? '' : item.id)}
     >
       {item.content}
     </PktAccordionItem>
@@ -180,52 +95,42 @@ const toggleItem = (e, id) => {
 </PktAccordion>
 ```
 
-Note: In React, the component internally calls `e.preventDefault()` to prevent the native `<details>` toggle from conflicting with controlled state.
+```ts
+// Lit
+html`<pkt-accordion>
+  ${this.items.map(
+    (item) => html`<pkt-accordion-item
+      id=${item.id}
+      title=${item.title}
+      .isOpen=${this.openId === item.id}
+      @click=${(e: MouseEvent) => {
+        e.preventDefault()
+        this.openId = this.openId === item.id ? '' : item.id
+      }}
+    >
+      <p>${item.content}</p>
+    </pkt-accordion-item>`,
+  )}
+</pkt-accordion>`
+```
 
-### Elements — standard
+## Examples
+
+```jsx
+<PktAccordion skin="outlined" ariaLabelledBy="faq-heading">
+  <PktAccordionItem id="faq-1" title="Hvem kan søke?">
+    Alle som bor i Oslo kommune.
+  </PktAccordionItem>
+  <PktAccordionItem id="faq-2" title="Hva koster det?">
+    Det er gratis å søke.
+  </PktAccordionItem>
+</PktAccordion>
+```
 
 ```html
-<pkt-accordion skin="blue">
-  <pkt-accordion-item id="item-1" title="What is Punkt?">
-    <p>Punkt is Oslo municipality's design system.</p>
-  </pkt-accordion-item>
-  <pkt-accordion-item id="item-2" title="How do I get started?">
-    <p>Install the packages from NPM and follow the documentation.</p>
+<pkt-accordion skin="outlined" aria-labelledby="faq-heading">
+  <pkt-accordion-item id="faq-1" title="Hvem kan søke?">
+    <p>Alle som bor i Oslo kommune.</p>
   </pkt-accordion-item>
 </pkt-accordion>
 ```
-
-### Elements — single open (controlled)
-
-For single-open mode in Elements, manage state and bind `isOpen` and a click handler:
-
-```ts
-// In a Lit component
-@state() private openedItem = ''
-
-toggleCurrentOpenItem(e: MouseEvent, id: string) {
-  e.preventDefault()
-  this.openedItem = this.openedItem === id ? '' : id
-}
-
-render() {
-  return html`
-    <pkt-accordion skin="blue">
-      ${this.items.map(
-        (item) => html`
-          <pkt-accordion-item
-            id=${item.id}
-            title=${item.title}
-            .isOpen=${this.openedItem === item.id}
-            @click=${(e: MouseEvent) => this.toggleCurrentOpenItem(e, item.id)}
-          >
-            <p>${item.content}</p>
-          </pkt-accordion-item>
-        `,
-      )}
-    </pkt-accordion>
-  `
-}
-```
-
-`e.preventDefault()` stops the native `<details>` toggle from fighting the controlled `isOpen` state.

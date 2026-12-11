@@ -1,113 +1,47 @@
-# Backlink
+# Back link
 
-Backlink (back link) helps the user understand where they are and provides a simple way to navigate back to the previous step in the structure. It contributes to better overview and predictability, especially on sub-pages or when navigating deep in a hierarchy.
+A link back to the previous level, for sub-pages and deep hierarchies. Use either back link or [Breadcrumbs](breadcrumbs.md) in a solution, not both. Solutions used together with www.oslo.kommune.no always use back link, never breadcrumbs.
 
-## Availability
+**React:** `PktBackLink` · **Elements:** `<pkt-backlink>` · **Dark mode:** yes
 
-| Package        | Available | Tag / Import                                                                                     |
-| -------------- | --------- | ------------------------------------------------------------------------------------------------ |
-| React          | Yes       | `<PktBackLink>` — `import { PktBackLink } from '@oslokommune/punkt-react'`                       |
-| Elements       | Yes       | `<pkt-backlink>` — `import '@oslokommune/punkt-elements/dist/pkt-backlink.js'`                   |
-| Elements (CDN) | Yes       | `<script src="https://punkt-cdn.oslo.kommune.no/20/elements/pkt-backlink.js" type="module">` |
-
-Dark mode: Yes
-
-## Usage guidelines
-
-**Use backlink when:**
-
-- The user has navigated from a list or overview page
-- You don't use breadcrumbs but need local back-navigation
-- You want to reinforce the information hierarchy on the page
-
-**Avoid backlink when:**
-
-- Other navigation already covers the same need (e.g. the top menu)
-- The user's path back is not clear or obvious
-- You don't know which way back makes sense
-
-**Backlink vs Breadcrumbs:** Punkt supports both backlink and breadcrumbs as navigation patterns. Be consistent in your solution — use only one. If your solution is used together with Oslo municipality's public websites (www.oslo.kommune.no), always use backlink, never breadcrumbs.
-
-**Content guidelines:**
-
-- The link text should describe where the user will go — avoid vague text like just "Back"
-- Good examples: "Back to overview", "Back to search results"
+The link text says where the user goes ("Tilbake til oversikten"), not just "Tilbake".
 
 ## Props / Attributes
 
-| Prop (React)  | Attribute (Elements) | Type     | Default                         | Description                                     |
-| ------------- | -------------------- | -------- | ------------------------------- | ----------------------------------------------- |
-| `href`        | `href`               | string   | `"/"`                           | URL the link points to                          |
-| `text`        | `text`               | string   | `"Forsiden"`                    | Text displayed in the back link                 |
-| `ariaLabel`   | `ariaLabel`          | string   | `"Gå tilbake til forrige side"` | Text read by screen readers for the nav element |
-| `renderLink`  | —                    | function | plain `<a>`                     | React only: custom link renderer (see below)    |
+| Prop (React) | Attribute (Elements) | Type     | Default      | Description                                         |
+| ------------ | -------------------- | -------- | ------------ | --------------------------------------------------- |
+| `href`       | `href`               | string   | `"/"`        | Where the link goes                                 |
+| `text`       | `text`               | string   | `"Forsiden"` | Link text                                           |
+| `renderLink` | —                    | function | plain `<a>`  | React only: render with a router's link component   |
+
+Deprecated: `ariaLabel` → `strings={{ backlink: { label } }}` (the `nav` label, default "Gå tilbake til forrige side").
 
 ## Events
 
 | Event (React) | Event (Elements) | Description                         |
 | ------------- | ---------------- | ----------------------------------- |
-| `onClick`     | —                | Fires when the back link is clicked |
+| `onClick`     | —                | React: the link was clicked         |
 
-## Custom link renderer (React only)
+## Router links (React)
 
-Use `renderLink` to integrate with client-side routers without adding a router dependency to Punkt. The function receives `{ href, className, children, props }` and should return a React node.
+`renderLink` receives `{ href, className, children, props }` and returns a React node. Pass `className` through, or the link loses its styling.
 
 ```jsx
-// Next.js
 import Link from 'next/link'
+
 <PktBackLink
-  href="/overview"
-  text="Back to overview"
+  href="/oversikt"
+  text="Tilbake til oversikten"
   renderLink={({ href, className, children }) => (
     <Link href={href} className={className}>{children}</Link>
   )}
 />
-
-// React Router
-import { Link } from 'react-router-dom'
-<PktBackLink
-  href="/overview"
-  text="Back to overview"
-  renderLink={({ href, className, children }) => (
-    <Link to={href} className={className}>{children}</Link>
-  )}
-/>
 ```
 
-If `renderLink` is not provided, a plain `<a>` element is used.
+With React Router, use `<Link to={href} …>` in the same place.
 
-## Accessibility
-
-- The link text must make sense on its own — describe where the link goes
-- Keyboard: navigate with Tab, activate with Enter. The component has a visible focus indicator
-- Do not use backlink as the only way to navigate back — it should supplement, not replace, the main navigation
-
-## Examples
-
-### React
-
-```jsx
-import { PktBackLink } from '@oslokommune/punkt-react'
-
-{
-  /* Basic backlink */
-}
-;<PktBackLink href="/overview" text="Back to overview" />
-
-{
-  /* With click handler (e.g. for router navigation) */
-}
-;<PktBackLink
-  text="Back to search results"
-  onClick={(e) => {
-    e.preventDefault()
-    navigate('/search')
-  }}
-/>
-```
-
-### Elements
+## Example
 
 ```html
-<pkt-backlink href="/overview" text="Back to overview"></pkt-backlink>
+<pkt-backlink href="/oversikt" text="Tilbake til oversikten"></pkt-backlink>
 ```

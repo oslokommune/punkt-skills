@@ -1,100 +1,28 @@
 # Build System
 
-## Build tool
+The Elements library build (`vite.config.ts`), the dev app and the lint setup. The root commands are in [checklists.md](checklists.md#before-you-finish).
 
-**Vite** with `vite-plugin-dts` for TypeScript declarations. The dev server reloads the page when a component changes.
+## Library build
 
-Don't add `vite-plugin-web-components-hmr`. Its `lit` preset only registers classes that extend `LitElement` directly, and here that is the shared base class `PktShadowElement`. Every new element then wraps the base prototype in one more `Proxy`, so rendering slows down with every element on the page and the button demo never loads.
+- **Entries:** `vite.config.ts` reads `src/components/` and creates one entry per directory, plus `index`. A new component needs no registration, but every directory there needs an `index.ts` or the build fails.
+- **Output:** `dist/pkt-{name}.js` (ES) and `dist/pkt-{name}.cjs`, plus one `.d.ts` per source file from `vite-plugin-dts`. Tests, `src/tests/` and `src/docs/` are excluded, so their types are never published.
+- **Steps:** `npm run build` is `tsc && vite build && node scripts/bundle-shared-types.js`. The last step bundles `shared-types` and `shared-utils` into `dist/` and rewrites the import paths in the `.d.ts` files.
+- **Browser target:** `build.target` lowers Safari and iOS to 15, because older Safari can't parse class static blocks. Keep it when you upgrade Vite. `npm run check-browser-support` (after a build) fails on syntax or APIs newer than Safari 15, and the PR workflow runs it.
+- **Dependencies:** everything is bundled, `lit` included, so the built JS imports no packages and the CDN can serve `dist/` as is. `lit` stays in `dependencies` because the published `.d.ts` files import its types (`PktElement extends LitElement`). Packages used only by the dev app or tooling (`@lit-labs/router`, `urlpattern-polyfill`, `@types/node`) belong in `devDependencies`.
 
-## Library build (`vite.config.ts`)
+## Dev app
 
-Builds the component library for npm distribution:
+- `npm run dev-elements` from the root starts the dev server, which reloads the page when a component changes. `vite.config-app.ts` builds the dev app from `src/docs/` and `index.html` into `dist-app/`.
+- Don't add `vite-plugin-web-components-hmr`. Its `lit` preset only registers classes that extend `LitElement` directly, which here is `PktShadowElement`. Every element then wraps the base prototype in one more `Proxy`, rendering slows down with every element, and the button demo never loads.
+- The `pkt` alias points at the CSS package's source (`../css/src`), so the dev app (`@use 'pkt/scss/pkt'`) works without building `punkt-css`. Elements doesn't depend on `punkt-css` in `package.json`. Keep it that way: `punkt-css` depends on Elements for `pkt-icon.js` in its dev pages.
 
-- **Format:** ES modules (`.js`) + CommonJS (`.cjs`)
-- **Entries:** Separate entry for each component + a combined `index` entry
-- **Naming:** `pkt-{name}.js` / `pkt-{name}.cjs`
-- **Types:** one `.d.ts` per source file via `vite-plugin-dts`. Tests (`*.test.ts`, `src/tests/`) and the dev app (`src/docs/`) are excluded, so their types are not published.
-- **Browser target:** `build.target` is Vite's default except Safari and iOS, which are lowered to 15. Vite 8's default (Safari 16.4) let class static blocks through, and older Safari can't parse them, so no component loaded on older iPhones. Keep the target when upgrading Vite. `npm run check-browser-support` runs in the PR workflow and fails on syntax or APIs newer than Safari 15.
-- **Dependencies:** everything is bundled, `lit` included. The built JS imports no packages, so the CDN can serve `dist/` as is. `lit` stays in `dependencies` anyway, because the published `.d.ts` files import its types (`PktElement extends LitElement`); without it, consumers' types break. Packages used only by the dev app or the tooling (`@lit-labs/router`, `urlpattern-polyfill`, `@types/node`) belong in `devDependencies`.
+## Lint
 
-### Output structure
+`eslint.config.js` uses `eslint-plugin-lit` (recommended), `typescript-eslint` and `eslint-config-prettier`. `npm run lint-elements` runs it, and so does the PR workflow.
 
-```
-dist/
-├── pkt-index.js              # Combined entry (all components)
-├── pkt-button.js             # Individual component (ES)
-├── pkt-button.cjs            # Individual component (CJS)
-├── button.d.ts               # TypeScript declarations
-├── pkt-select.js
-├── pkt-select.cjs
-├── select.d.ts
-└── ...
-```
-
-### Path aliases
-
-The Vite config maps the same aliases as `tsconfig.json`:
-
-```typescript
-resolve: {
-  alias: {
-    'shared-types': '../../shared-types/',
-    'shared-utils': '../../shared-utils/',
-    'shared-strings': '../../shared-strings/',
-    '@': path.resolve(__dirname, 'src'),
-    'pkt': path.resolve(__dirname, '../css/src'),
-    'pktAssets': '@oslokommune/punkt-assets/dist',
-    'componentSpecs': '../../component-specs/',
-  }
-}
-```
-
-`pkt` points at the CSS package's **source**, not its built `dist`, so the demo app (`src/index.scss`,
-`@use 'pkt/scss/pkt'`) works without building `punkt-css` first. Elements does not depend on
-`punkt-css` in `package.json`; keep it that way, since `punkt-css` depends on Elements for
-`pkt-icon.js` in its dev pages.
-
-## Dev app build (`vite.config-app.ts`)
-
-Builds the documentation/demo app from `src/docs/` and `index.html`. Output goes to `dist-app/`.
-
-## Commands
-
-From `packages/elements/`:
-
-```bash
-npm run dev          # Vite dev server
-npm run build        # tsc + vite build (library)
-npm run build-app    # tsc + vite build (documentation app)
-npm run preview      # Preview built documentation app
-npm run type-check   # tsc --noEmit (type checking only)
-npm run check-browser-support  # After build: fails on syntax or APIs that Safari 15 can't run
-```
-
-## Consumer usage
-
-```javascript
-// Import individual components (tree-shakable)
-import '@oslokommune/punkt-elements/dist/pkt-button.js'
-import '@oslokommune/punkt-elements/dist/pkt-select.js'
-
-// Import all components
-import '@oslokommune/punkt-elements'
-```
-
-## Adding a new component to the build
-
-Nothing to do. `vite.config.ts` reads `src/components/` and creates one entry per directory, plus `index`:
-
-```typescript
-const components = fs
-  .readdirSync(baseFolder)
-  .filter((f) => fs.statSync(path.join(baseFolder, f)).isDirectory())
-
-const entries = {
-  index: baseFolder + 'index.ts',
-  ...components.reduce((obj, name) => ({ ...obj, [name]: baseFolder + name }), {}),
-}
-```
-
-Every directory in `src/components/` therefore needs an `index.ts`, or the build fails.
+- `src/docs/**` is ignored.
+- `no-console` is an error but allows `console.warn`, which the guarded registration uses. Test files and `test-framework.ts` turn it off.
+- `@typescript-eslint/no-explicit-any` warns. `ban-ts-comment` and `no-empty-function` are off.
+- `settings.lit.elementBaseClasses` tells the Lit plugin which classes are elements. Add any new base class there.
+- Keep the glob in the `lint` script quoted (`eslint 'src/**/*.ts'`). Unquoted, `sh` expands `**` like `*` and most files are skipped.
+- Don't run Prettier on `packages/elements`. It reformats the Lit templates far beyond your edit.
