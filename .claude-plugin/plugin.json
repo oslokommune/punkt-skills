@@ -1,7 +1,7 @@
 {
   "name": "punkt-designsystem",
   "description": "Skills for designing, building and developing with the Punkt design system by Oslo kommune. Covers Punkt components (React and Elements), Punkt CSS, UX and form design, UX writing, accessibility and design review.",
-  "version": "1.42.0",
+  "version": "1.42.1",
   "author": {
     "name": "Team Designsystem, Digitaliseringsetaten, Oslo kommune",
     "email": "punkt@dig.oslo.kommune.no"
