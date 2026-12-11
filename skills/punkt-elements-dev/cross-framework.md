@@ -15,10 +15,10 @@ Rules that Elements (`packages/elements`) and React (`packages/react`) share. Bo
 
 ## Component specs
 
-`component-specs/{name}.spec.ts` is the API contract for both frameworks and the docs. Read it before you add or change a prop. Modal is the exception: its spec is an older JSON file, `component-specs/modal.json`.
+`component-specs/{name}.spec.ts` is the API contract for both frameworks and the docs. Read it before you add or change a prop.
 
 - Write a spec with `defineComponentSpec<I{Name}SpecProps>({ … })` from `component-specs/lib/define-component-spec.ts`, which type-checks prop keys and defaults. Model: `component-specs/button.spec.ts`.
-- Register it in `component-specs/lib/typed-spec-registry.ts`. `load-spec.ts` looks there first and falls back to JSON.
+- Register it in `component-specs/lib/typed-spec-registry.ts`, where `load-spec.ts` finds it.
 - `type`, `values` and `default` come from shared-types (next section), never from literals.
 - Each prop has a `category` from `component-specs/lib/categories.ts`: `contents`, `ui`, `functionality`, `accessibility` or `tech`. `name` and `description` are Norwegian.
 - `isHTML: true` gives the component an HTML recipe (see [Conformance and HTML recipes](#conformance-and-html-recipes)). Components that need JavaScript to work, like the footer, don't get it.
@@ -104,6 +104,7 @@ Applies to every dropdown: listbox, calendar and time picker.
 - Starting it fires `pkt-popup-open` on `document`, and every other open dropdown gets `onOtherPopupOpen`. Pass the component's quiet close there (the one an outside click uses, without refocusing), so only one dropdown is open at a time.
 - An Escape that closes a dropdown calls `preventDefault()` and `stopPropagation()`, so a surrounding modal stays open. `pkt-modal` ignores an Escape with `defaultPrevented`.
 - A `document` listener for that Escape uses the capture phase, so it runs before the modal's listeners and the dialog polyfill's. Only consume Escape while a dropdown is open, or the modal can't be closed from the field.
+- With stacked or nested modals, Escape closes only the top one in both frameworks. `pkt-modal` handles only an Escape whose target is in its own `<dialog>`, as the nearest open one, and calls `preventDefault()` so the browser doesn't also close the modal below. Under dialog-polyfill it leaves Escape to the polyfill, which closes the top dialog and ignores `preventDefault()`.
 - Outside-click listeners on `document` use the capture phase too, so a `stopPropagation()` elsewhere can't hide the click.
 
 ## Option groups

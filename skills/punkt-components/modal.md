@@ -9,6 +9,7 @@ A dialog or side drawer over the page, for confirmations, focused tasks or detai
 - Props / Attributes
 - Events
 - Open and close: pick one way
+- Older browsers
 - Testing
 - Examples
 
@@ -17,26 +18,26 @@ A dialog or side drawer over the page, for confirmations, focused tasks or detai
 | Prop (React)           | Attribute (Elements)   | Type                                                    | Default    | Description                                                           |
 | ---------------------- | ---------------------- | ------------------------------------------------------- | ---------- | --------------------------------------------------------------------- |
 | `open`                 | `open`                 | boolean                                                 | `false`    | Opens and closes the modal                                            |
-| `headingText`          | `headingText`          | string                                                  | —          | Heading. It names the dialog (`aria-labelledby`)                      |
-| `headingIconName`      | `headingIconName`      | string                                                  | —          | Decorative icon before the heading. Needs `headingText`               |
-| `headingIconPath`      | `headingIconPath`      | string                                                  | —          | Own path for that icon                                                |
+| `headingText`          | `headingtext`          | string                                                  | —          | Heading. It names the dialog (`aria-labelledby`)                      |
+| `headingIconName`      | `headingiconname`      | string                                                  | —          | Decorative icon before the heading. Needs `headingText`               |
+| `headingIconPath`      | `headingiconpath`      | string                                                  | —          | Own path for that icon                                                |
 | `size`                 | `size`                 | `"small"` \| `"medium"` \| `"large"` \| `"fit-content"` | `"medium"` | `small` for short confirmations; `fit-content` shrinks to the content |
 | `variant`              | `variant`              | `"dialog"` \| `"drawer"`                                | `"dialog"` | Centred dialog or side drawer                                         |
-| `drawerPosition`       | `drawerPosition`       | `"left"` \| `"right"`                                   | `"right"`  | Drawer side                                                           |
-| `closeOnBackdropClick` | `closeOnBackdropClick` | boolean                                                 | `false`    | Closes on a click on the backdrop                                     |
-| `hideCloseButton`      | `hideCloseButton`      | boolean                                                 | `false`    | Hides the close button. Then give another way to close                |
-| `closeButtonSkin`      | `closeButtonSkin`      | `"blue"` \| `"yellow-filled"`                           | `"blue"`   | Close button style                                                    |
-| `transparentBackdrop`  | `transparentBackdrop`  | boolean                                                 | `false`    | Transparent backdrop                                                  |
-| `removePadding`        | `removePadding`        | boolean                                                 | `false`    | No padding around the content                                         |
+| `drawerPosition`       | `drawerposition`       | `"left"` \| `"right"`                                   | `"right"`  | Drawer side                                                           |
+| `closeOnBackdropClick` | `closeonbackdropclick` | boolean                                                 | `false`    | Closes on a click on the backdrop                                     |
+| `hideCloseButton`      | `hideclosebutton`      | boolean                                                 | `false`    | Hides the close button. Then give another way to close                |
+| `closeButtonSkin`      | `closebuttonskin`      | `"blue"` \| `"yellow-filled"`                           | `"blue"`   | Close button style                                                    |
+| `transparentBackdrop`  | `transparentbackdrop`  | boolean                                                 | `false`    | Transparent backdrop                                                  |
+| `removePadding`        | `removepadding`        | boolean                                                 | `false`    | No padding around the content                                         |
 
-Put 1 to 3 buttons in a `<div class="pkt-modal__buttons">` inside the modal. Dropdowns from combobox, datepicker, timepicker and phone input show on top of the modal's edges; see [forms.md](forms.md#dropdowns-in-modals-cards-and-scroll-containers).
+Put 1 to 3 buttons in a `<div class="pkt-modal__btn-wrapper">` inside the modal. Dropdowns from combobox, datepicker, timepicker and phone input show on top of the modal's edges; see [forms.md](forms.md#dropdowns-in-modals-cards-and-scroll-containers).
 
 ## Events
 
-| Event (React) | Event (Elements) | Description                                          |
-| ------------- | ---------------- | ---------------------------------------------------- |
-| `onClose`     | `close`          | The modal closed (close button, Escape, backdrop)    |
-| —             | `showModal`      | Elements only: the modal opened                      |
+| Event (React) | Event (Elements) | Description                                                                                            |
+| ------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `onClose`     | `close`          | Fires once when the modal closes: close button, Escape, backdrop click, `close()` or `open` turned off |
+| —             | `showModal`      | Elements only: the modal opened, from the `open` attribute or `showModal()`                            |
 
 The Elements `close` event bubbles, and so does `close` from a closable [Alert](alert.md) or [Messagebox](messagebox.md). A `close` listener on `pkt-modal` therefore also gets the `close` of an alert inside it. Check the target, or closing the alert closes the modal:
 
@@ -56,9 +57,15 @@ React's `onClose` fires only when the modal itself closes.
 
 Never mix them on one modal. If you set `open` and also call `showModal()`, your state goes out of sync.
 
+Page scroll is locked while the modal is open, also when it is opened with `showModal()` on the dialog itself (the React `ref`). With stacked or nested modals, Escape closes only the one on top.
+
+## Older browsers
+
+Safari before 15.4 has no `<dialog>`. Both React and Elements then load `dialog-polyfill` on their own, so `open`, `showModal()` and `close()` work there too. Other browsers never download it.
+
 ## Testing
 
-jsdom doesn't implement `showModal()`, `close()` or `::backdrop` ([jsdom#3294](https://github.com/jsdom/jsdom/issues/3294)), so opening and closing fails in jsdom-based unit tests. Mock them, or test the open/close flow in a real browser (Playwright, Cypress):
+jsdom has `HTMLDialogElement`, but not `showModal()`, `close()` or `::backdrop` ([jsdom#3294](https://github.com/jsdom/jsdom/issues/3294)), so opening and closing fails in jsdom-based unit tests. Mock them, or test the open/close flow in a real browser (Playwright, Cypress):
 
 ```ts
 beforeEach(() => {
@@ -83,7 +90,7 @@ const [open, setOpen] = useState(false)
 <PktButton onClick={() => setOpen(true)}>Slett saken</PktButton>
 <PktModal open={open} headingText="Slette saken?" size="small" onClose={() => setOpen(false)}>
   <p>Du kan ikke angre dette.</p>
-  <div className="pkt-modal__buttons">
+  <div className="pkt-modal__btn-wrapper">
     <PktButton color="red" onClick={handleDelete}>Slett</PktButton>
     <PktButton skin="tertiary" onClick={() => setOpen(false)}>Avbryt</PktButton>
   </div>
@@ -91,7 +98,7 @@ const [open, setOpen] = useState(false)
 ```
 
 ```html
-<pkt-modal id="filters" headingText="Filtre" variant="drawer"></pkt-modal>
+<pkt-modal id="filters" headingtext="Filtre" variant="drawer"></pkt-modal>
 <script>
   const modal = document.querySelector('#filters')
   document.querySelector('#open-filters').addEventListener('click', () => modal.setAttribute('open', ''))
