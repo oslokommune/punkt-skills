@@ -15,7 +15,7 @@ Rules that Elements (`packages/elements`) and React (`packages/react`) share. Bo
 
 ## Component specs
 
-`component-specs/{name}.spec.ts` is the API contract for both frameworks and the docs. Read it before you add or change a prop. Four older specs are still JSON (`modal`, `searchinput`, `steps`, `step-item`).
+`component-specs/{name}.spec.ts` is the API contract for both frameworks and the docs. Read it before you add or change a prop. Three older specs are still JSON (`modal`, `steps`, `step-item`).
 
 - Write a spec with `defineComponentSpec<I{Name}SpecProps>({ … })` from `component-specs/lib/define-component-spec.ts`, which type-checks prop keys and defaults. Model: `component-specs/button.spec.ts`.
 - Register it in `component-specs/lib/typed-spec-registry.ts`. `load-spec.ts` looks there first and falls back to JSON.
