@@ -83,7 +83,7 @@ The catalogue has two levels: namespace, then key.
 | Namespace        | Contents                                                         |
 | ---------------- | ---------------------------------------------------------------- |
 | `generic`        | `from`, `to`, `close`                                            |
-| `forms`          | `optional`, `required`, `readMore`                               |
+| `forms`          | `optional`, `required`, `readMore`, `readLess`                   |
 | `validation`     | Validation messages for all form fields                          |
 | `dates`          | Month and day names, `week`, `month`, `year`                     |
 | `calendar`       | `prevMonth`, `nextMonth`                                         |
@@ -136,7 +136,7 @@ Single-string props still work and win over every string layer, but will be remo
 | Deprecated                                        | Use                                     |
 | ------------------------------------------------- | --------------------------------------- |
 | `requiredText`, `optionalText`                    | `forms.required`, `forms.optional`      |
-| `helptextDropdownButton`                          | `forms.readMore`                        |
+| `helptextDropdownButton`                          | `forms.readMore` + `forms.readLess`     |
 | `placeholder` on Search Input                     | `searchinput.placeholder`               |
 | `searchPlaceholder` on Header                     | `header.search`                         |
 | `ariaLabel` on Back link                          | `backlink.label`                        |
