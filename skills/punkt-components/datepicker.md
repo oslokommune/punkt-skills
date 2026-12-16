@@ -19,6 +19,10 @@ Lets the user type a date or pick it from a calendar: one date, several dates, o
 | `showRangeLabels`  | `show-range-labels`  | boolean                               | `false`        | From/to labels in range mode                                                             |
 | `min`              | `min`                | string (ISO date)                     | —              | Earliest allowed date                                                                    |
 | `max`              | `max`                | string (ISO date)                     | —              | Latest allowed date                                                                      |
+| `minBehavior`      | `min-behavior`       | `"block"` \| `"disable"`              | `"block"`      | `"disable"` lets the user page past `min`. Days before it are disabled                   |
+| `maxBehavior`      | `max-behavior`       | `"block"` \| `"disable"`              | `"block"`      | `"disable"` lets the user page past `max`. Days after it are disabled                    |
+| `minNotice`        | `min-notice`         | string                                | —              | Text at the top of the calendar in months with days before `min`. Needs `"disable"`      |
+| `maxNotice`        | `max-notice`         | string                                | —              | Text at the top of the calendar in months with days after `max`. Needs `"disable"`       |
 | `excludedates`     | `excludedates`       | `string[]` (ISO dates)                | —              | Dates that can't be picked. The Elements attribute is comma-separated                    |
 | `excludeweekdays`  | `excludeweekdays`    | `string[]`                            | —              | Weekdays that can't be picked (1 to 7). The Elements attribute is comma-separated           |
 | `dateformat`       | `dateformat`         | string                                | `"dd.MM.yyyy"` | Display format                                                                           |
@@ -44,6 +48,22 @@ Lets the user type a date or pick it from a calendar: one date, several dates, o
 | `ariaDescribedby`  | `aria-describedby`   | string                                | —              | `id` of an element that describes the field                                              |
 
 The calendar shows on top of modal and container edges: see [forms.md](forms.md#dropdowns-in-modals-cards-and-scroll-containers).
+
+## Limits that explain themselves
+
+By default the calendar stops paging at `min` and `max`, so the user never sees why a period is unavailable. With `minBehavior="disable"` or `maxBehavior="disable"` the user can page past the limit, the days outside it are disabled, and `minNotice` or `maxNotice` explains why. Each notice is a short plain-text sentence, shown as an info alert in size `xsmall` at the top of the calendar, only in months that have days outside the limit. The alerts sit in one status region and don't announce themselves. The notice also describes the date grid, so it is read when focus enters the grid. A date typed outside the limit is still rejected by validation.
+
+The calendar opens on the last selected date, then `currentmonth`, then today. A start month outside `min` or `max` moves to the limit, so the calendar never opens on a month where nothing can be picked. The one exception is a `currentmonth` set outside a limit with `"disable"`, which is kept.
+
+```tsx
+<PktDatepicker
+  id="per-dato"
+  label="Vis data per dato"
+  min="2026-11-01"
+  minBehavior="disable"
+  minNotice="Vi har ingen data før 1. november 2026."
+/>
+```
 
 ## Range behaviour
 
