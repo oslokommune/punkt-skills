@@ -34,7 +34,7 @@ Avoid `icon-only` unless there is no alternative, and avoid disabled buttons: sa
 | `form`              | `form`                 | string                                                                                         | —              | `id` of a form the button sits outside of    |
 | `fullWidth`         | `full-width`           | boolean                                                                                        | `false`        | Full width of the container                  |
 | `fullWidthOnMobile` | `full-width-on-mobile` | boolean                                                                                        | `false`        | Full width on small screens only             |
-| `isLoading`         | `isLoading`            | boolean                                                                                        | `false`        | Shows a loading spinner                      |
+| `isLoading`         | `isLoading`            | boolean                                                                                        | `false`        | Shows a spinner and blocks clicks and form submission. Stays focusable, with `aria-busy` and `aria-disabled` |
 | `disabled`          | `disabled`             | boolean                                                                                        | `false`        | Disables the button                          |
 | `state`             | `state`                | `"normal"` \| `"focus"` \| `"hover"` \| `"active"`                                             | —              | Forces a visual state, for documentation only |
 
