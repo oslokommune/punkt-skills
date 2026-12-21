@@ -18,6 +18,7 @@ Copy the block you need into your task list and tick items off as you go. Run ev
 - [ ] React counterpart (punkt-react-dev skill)
 - [ ] Conformance test `packages/conformance/src/tests/{name}.conformance.test.tsx`; with `isHTML`, `spec: '{name}'` and the Astro component (cross-framework.md#conformance-and-html-recipes)
 - [ ] `<section data-section="test">` on both dev pages and `packages/e2e/tests/{name}.spec.ts` (root CLAUDE.md, "E2E Tests")
+- [ ] Code Connect template `code-connect/elements/{name}.figma.ts` once the component exists in Figma (`code-connect/README.md`)
 - [ ] Every item in "Before you finish" passes
 ```
 
@@ -31,6 +32,7 @@ For every change to Elements, including a new element:
 - [ ] npm run check-browser-support -w @oslokommune/punkt-elements
 - [ ] CI=true npm run test-elements               (read the Errors line too)
 - [ ] npm run check-strings
+- [ ] npm run check-code-connect                  (a prop, its values or its default changed: update the template first)
 - [ ] npm run test-conformance                    (rendered DOM changed)
 - [ ] npm run test-e2e -- tests/{name}.spec.ts    (behaviour changed)
 - [ ] Same change needed in React? Run the punkt-react-dev checklist as well
