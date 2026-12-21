@@ -24,6 +24,7 @@ Exceptions that already exist are deliberate. Don't add one to a new component:
 - `pkt-input-wrapper` is itself the `.pkt-inputwrapper` box, and `pkt-icon` carries `pkt-icon`.
 - Footers and the global header carry `*-host` classes, and `pkt-header-menu` carries `pkt-header-menu`.
 - Alerts and messageboxes toggle `pkt-hide` on a closed host with `updateClassAttribute()` (`src/utils/classutils.ts`).
+- `pkt-accordion` renders in shadow DOM, and Punkt CSS styles it through `::part(container)`. An `id` outside a shadow root can't be referenced from inside it, so `aria-labelledby` stays on the host and the host gets `role="group"` when it is set. React puts both on its root `div`.
 
 `npm run test-conformance` renders React, Elements and the Astro recipes and fails on any difference inside the host ([cross-framework.md](cross-framework.md#conformance-and-html-recipes)).
 

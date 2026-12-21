@@ -12,6 +12,8 @@ How the dark and light scopes are generated, when a component needs its own dark
 
 Change the pair in the map, never the generated output. Components that use `color-token()` or `var(--pkt-color-…)` then adapt with no rules of their own.
 
+The tokens paint nothing. `base/_defaults.scss` paints the page with `:where(body) { background-color: background-default }` in every mode. Without it, dark mode on `<body>` left the browser canvas white, because `color-scheme` on `<body>` doesn't reach the canvas, and axe reported light text on white. It sits on `body`, not `html`: a body background propagates to the canvas, so the colour follows `data-mode` on either element, and a consumer's own `body` background still fills the whole canvas. `:where()` keeps it at zero specificity. Nested dark sections are left alone: a component or consumer that sets `data-mode="dark"` paints its own background.
+
 ## Component dark rules
 
 Add dark rules only for what tokens can't express, such as a shadow's opacity, or brand-coloured skins. Two placements are used:

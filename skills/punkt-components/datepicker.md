@@ -25,7 +25,7 @@ Lets the user type a date or pick it from a calendar: one date, several dates, o
 | `maxNotice`        | `max-notice`         | string                                | —              | Text at the top of the calendar in months with days after `max`. Needs `"disable"`       |
 | `excludedates`     | `excludedates`       | `string[]` (ISO dates)                | —              | Dates that can't be picked. The Elements attribute is comma-separated                    |
 | `excludeweekdays`  | `excludeweekdays`    | `string[]`                            | —              | Weekdays that can't be picked (1 to 7). The Elements attribute is comma-separated           |
-| `dateformat`       | `dateformat`         | string                                | `"dd.MM.yyyy"` | Display format                                                                           |
+| `dateformat`       | `dateformat`         | string                                | `"dd.MM.yyyy"` | Format of the dates in the tags of `multiple`. The typed fields are native `<input type="date">` (text on iOS), so their format follows the browser's language |
 | `weeknumbers`      | `weeknumbers`        | boolean                               | `false`        | Week numbers in the calendar                                                             |
 | `withcontrols`     | `withcontrols`       | boolean                               | `false`        | Month and year dropdowns in the calendar                                                 |
 | `currentmonth`     | `currentmonth`       | string (ISO date)                     | —              | Month the calendar opens on                                                              |

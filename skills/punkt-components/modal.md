@@ -59,6 +59,8 @@ Never mix them on one modal. If you set `open` and also call `showModal()`, your
 
 Page scroll is locked while the modal is open, also when it is opened with `showModal()` on the dialog itself (the React `ref`). With stacked or nested modals, Escape closes only the one on top.
 
+On close, the browser moves focus back to the element that opened the modal. To send focus somewhere else, such as a row the modal just created, move it in `onClose` / `close`. Focus moved before the modal closes is taken back.
+
 ## Older browsers
 
 Safari before 15.4 has no `<dialog>`. Both React and Elements then load `dialog-polyfill` on their own, so `open`, `showModal()` and `close()` work there too. Other browsers never download it.

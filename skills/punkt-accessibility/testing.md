@@ -8,6 +8,8 @@ Source: [Testverktøy](https://punkt.oslo.kommune.no/latest/universell-utforming
 - **In the browser:** Silktide, Punkt's favourite, which also simulates a screen reader and disabilities.
 - **Quick check of a running page:** `npx @axe-core/cli http://localhost:3000`.
 
+axe lists every `pkt-select` under *needs review* for colour contrast. The chevron is a background gradient, so axe can't work out the background. The text uses the same input tokens as `pkt-textinput`, which axe passes, so treat it as a pass.
+
 Siteimprove follows the approach UU-tilsynet uses, so it's useful before an audit.
 
 For JSDOM tests of Elements, wait for rendering with `await customElements.whenDefined('pkt-textinput')`. Mock the `HTMLDialogElement` methods when testing modals.

@@ -13,7 +13,7 @@ Consent checkboxes are always opt-in: never pre-check them.
 | `id`             | `id`                 | string                                | **required** | Unique id                                                                           |
 | `label`          | `label`              | string                                | —            | Label                                                                               |
 | `name`           | `name`               | string                                | —            | Form field name. Inherited from Checkbox Group when unset                           |
-| `value`          | `value`              | string                                | —            | Value submitted with the form                                                       |
+| `value`          | `value`              | string                                | `"on"`       | Value submitted with the form. As natively, `value=""` submits an empty string                                                       |
 | `form`           | `form`               | string                                | —            | `id` of the `<form>` the field belongs to, when it sits outside it                  |
 | `checked`        | `checked`            | boolean                               | `false`      | Controlled checked state                                                            |
 | `defaultChecked` | `defaultChecked`     | boolean                               | `false`      | Initially checked (uncontrolled)                                                    |
@@ -26,7 +26,7 @@ Consent checkboxes are always opt-in: never pre-check them.
 | `hideLabel`      | `hideLabel`          | boolean                               | `false`      | Hides the label visually; screen readers still read it                              |
 | `disabled`       | `disabled`           | boolean                               | `false`      | Disables the checkbox                                                               |
 | `required`       | `required`           | boolean                               | `false`      | This checkbox must be checked                                                       |
-| `hasError`       | `hasError`           | boolean                               | `false`      | Error state                                                                         |
+| `hasError`       | `hasError`           | boolean                               | `false`      | Error state only. The error text belongs to a group: for a consent box that must be ticked, wrap it in a [Checkbox Group](checkbox-group.md) and set `errorMessage` there |
 | `requiredTag` / `optionalTag` | `requiredTag` / `optionalTag` | boolean           | `false`      | Tag next to the label                                                               |
 | `tagText`        | `tagText`            | string                                | —            | Custom tag next to the label                                                        |
 

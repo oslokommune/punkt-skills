@@ -71,7 +71,7 @@ Source: [Sjekklister for UU](https://punkt.oslo.kommune.no/latest/god-praksis/sj
 **Visual**
 
 - [ ] Contrast meets WCAG AA
-- [ ] Touch targets at least 48 px
+- [ ] Targets at least 24 × 24 px, or spaced apart (WCAG 2.5.8). 44 × 44 px where possible, especially primary actions and on touch screens (WCAG 2.5.5)
 - [ ] Text over images has sufficient contrast
 
 **Mobile and small screens**
@@ -104,7 +104,7 @@ Source: [Sjekklister for UU](https://punkt.oslo.kommune.no/latest/god-praksis/sj
 - [ ] Screen reader: correct name, role, value and states (expanded, pressed, selected)
 - [ ] Images/icons: decorative hidden, meaningful have accessible names
 - [ ] Forms: labels, type, autocomplete; errors described in text and linked to the field
-- [ ] Contrast and size: WCAG AA; touch targets 44–48 px; works at 200 % zoom
+- [ ] Contrast and size: WCAG AA; targets at least 24 × 24 px (WCAG 2.5.8); works at 200 % zoom
 - [ ] Modal/overlay: focus trapped, background inert, closable by keyboard
 - [ ] Responsive across sizes and devices without loss of content or function
 - [ ] Quick test: axe/Lighthouse/WAVE + a screen-reader pass (e.g. VoiceOver)

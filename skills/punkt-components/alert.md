@@ -34,6 +34,8 @@ Deprecated: `compact` → `size="small"`.
 | ------------- | ---------------- | ----------------------------------------------------------------- |
 | `onClose`     | `close`          | The close button was clicked. The Elements event bubbles: see [modal.md](modal.md#events) |
 
+Closed from the keyboard, the alert moves focus to the nearest focusable element after it, or before it if nothing follows. If a better place exists, such as the heading of the section the alert was in (give it `tabindex="-1"`), move focus there in `onClose` / `close`: focus you set wins. Closed with a mouse or finger, focus is left alone.
+
 Deprecated: Elements event `on-close` → `close`.
 
 ## Slots

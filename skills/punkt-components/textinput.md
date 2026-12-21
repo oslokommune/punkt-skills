@@ -31,6 +31,7 @@ Use the right `type` (`email`, `tel`, `number` …) for the mobile keyboard, and
 | `counterMaxLength` | `counterMaxLength`   | number                                | —            | Limit shown by the counter                                               |
 | `readOnly`         | `readonly`           | boolean                               | `false`      | Can't be changed                                                         |
 | `autoComplete`     | `autocomplete`       | string                                | `"off"`      | Native autocomplete                                                      |
+| `inputMode`        | `inputmode`          | string                                | —            | Native `inputmode`: the on-screen keyboard, such as `numeric` for a postcode |
 | `disabled`         | `disabled`           | boolean                               | `false`      | Disables the field                                                       |
 | `helptext`         | `helptext`           | string                                | —            | Help text below the label                                                |
 | `helptextDropdown` | `helptextDropdown`   | string                                | —            | Expandable help text                                                     |

@@ -9,7 +9,7 @@ Markup for `.pkt-layout`, `.pkt-container` and `.pkt-grid` is in [typography-and
 | Content | Width | Why |
 | ------- | ----- | --- |
 | Forms, step-by-step flows, receipts | `--phablet` (≈ 500–576px) | Short eye movements; one field per line |
-| Articles and information pages | `--tablet` (48rem) | Readable line length |
+| Articles and information pages | `--tablet` (48rem) | Room for images and tables. Cap the prose itself narrower: see [visual-design.md](visual-design.md) |
 | Overview pages with cards or link cards | default `.pkt-container` (1204px content, same as the footer) | Room for a 2–3 column grid |
 | Admin tools, tables, dashboards | `--desktop` or `--full` | Room for data |
 

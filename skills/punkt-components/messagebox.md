@@ -21,6 +21,8 @@ The other skins have no dark variant and render `data-mode="light"`, so the box 
 | ------------- | ---------------- | --------------------------------------------------------------------------- |
 | `onClose`     | `close`          | The close button was clicked. The Elements event bubbles: see [modal.md](modal.md#events) |
 
+Focus after closing works as in [Alert](alert.md#events).
+
 Deprecated: Elements event `on-close` → `close`.
 
 ## Slots

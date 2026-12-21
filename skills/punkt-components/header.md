@@ -93,6 +93,8 @@ import { PktHeader, PktLink } from '@oslokommune/punkt-react'
 
 Both variants render a spacer that takes the header's height, so a fixed header doesn't cover the content and you don't need to change `position` inside a layout such as `.pkt-layout`.
 
+A `fixed` or `sticky` header writes its height to `--pkt-header-scroll-padding` on `<html>`, and Punkt CSS uses it as `scroll-padding-top`. Anchor links and elements that get focus then land below the header instead of under it. Your own `scroll-padding-top` on `html` wins.
+
 ## Global header
 
 The kommune-wide header for open public pages. Menu, search and contact link come from the shared header/footer payload published by oslo.kommune.no (`https://cdn.web.oslo.kommune.no/header-footer/header-footer.json`), so the menu stays current without you maintaining it. A global header and footer on the same page share one request. CSP: the domain must be in `connect-src`, and in `form-action` if you use that directive ([csp.md](csp.md)).

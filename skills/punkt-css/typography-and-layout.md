@@ -15,7 +15,7 @@ Text alignment, truncation and link classes are in [Helper Classes](helper-class
 
 ## Body and heading defaults
 
-`<body>` gets Oslo Sans (`'Oslo Sans', arial, sans-serif`), 1rem, light weight (300), line height 1.75rem and `color: var(--pkt-color-text-body-default)`.
+`<body>` gets Oslo Sans (`'Oslo Sans', arial, sans-serif`), 1rem, light weight (300), line height 1.75rem, `color: var(--pkt-color-text-body-default)` and `background-color: var(--pkt-color-background-default)`. The background has zero specificity, so your own `background` on `body` wins. It follows dark mode on `<html>` or `<body>`, and it covers a background set on `<html>`.
 
 `h1` to `h6` are reset to 1rem and regular weight (400), and `h1` to `h4` lose their margins. A heading without a `pkt-txt-*` class looks like slightly bolder body text.
 
@@ -23,8 +23,10 @@ Text alignment, truncation and link classes are in [Helper Classes](helper-class
 
 `.pkt-txt-{size}` is regular weight; `.pkt-txt-{size}-{weight}` sets another weight.
 
-- **Sizes:** 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 36, 40, 48, 54, 70
+- **Sizes:** 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 36, 40, 54
 - **Weights:** no suffix = regular (400), `-light` (300), `-medium` (500), `-bold` (700)
+
+`.pkt-txt-48` and `.pkt-txt-70` also exist, but only in regular and outside the documented scale. `.pkt-txt-48-medium` does nothing: write `pkt-txt-48 pkt-font-medium`.
 
 ```html
 <p class="pkt-txt-16-light">Body text</p>

@@ -26,6 +26,8 @@ Style `.pkt-timepicker`, never `pkt-timepicker`, and use a modifier class instea
 
 The one exception is `display` on the host: custom elements are inline by default, and React has no host to fix. It may use an attribute when the value must be right before JavaScript runs (`pkt-input-wrapper[inline] { display: inline-block }` in `components/_inputwrapper.scss`), but only for `display`.
 
+A host box can also get in the way. A sticky box can't leave its parent, so a sticky `<header>` inside `<pkt-header>` and `<pkt-header-service>` (each exactly as tall as the header) never moved. Those hosts get `display: contents` when they hold a `--sticky` header (`:has()` in `components/_header*.scss`), and the `<header>` sticks inside the page as it does in React.
+
 `pkt-accordion[skin='…']` in `components/_accordion.scss` predates the rule. Don't copy it.
 
 ## The custom element is a thin wrapper

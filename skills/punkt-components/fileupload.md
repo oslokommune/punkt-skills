@@ -35,7 +35,7 @@ Unlike the other form fields, **every Elements attribute here is kebab-case**, i
 | `form`                | `form`                   | string                                     | —            | `id` of the `<form>` the field belongs to, when it sits outside it  |
 | `uploadStrategy`      | `upload-strategy`        | `"form"` \| `"custom"`                     | `"form"`     | When files are uploaded                                             |
 | `multiple`            | `multiple`               | boolean                                    | `false`      | More than one file                                                  |
-| `value`               | `.value` (property only) | `FileItem[]`                               | —            | Controlled file list                                                |
+| `value`               | `.value` (property only) | `FileItem[]`                               | —            | Controlled file list. Uncontrolled, it stays `undefined`: read the list from `files-changed` |
 | `defaultValue`        | `.defaultValue` (property only) | `FileItem[]`                        | —            | Uncontrolled initial list. Use this or `value`, not both            |
 | `accept`              | `accept`                 | string                                     | `""`         | Filters the native file dialog only. Not validation                 |
 | `allowedFormats`      | `allowed-formats`        | `string[]`                                 | —            | Validated formats: extensions (`pdf`) or MIME patterns (`image/*`). The attribute is comma-separated |

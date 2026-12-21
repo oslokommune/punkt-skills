@@ -10,7 +10,7 @@ One option among mutually exclusive choices. Always group radio buttons with [Ra
 | ---------------- | -------------------- | ------------------------------------- | ------------ | ------------------------------------------------------------------------------------ |
 | `id`             | `id`                 | string                                | **required** | Unique id                                                                            |
 | `label`          | `label`              | string                                | **required** | Label                                                                                |
-| `value`          | `value`              | string                                | —            | Value submitted with the form                                                        |
+| `value`          | `value`              | string                                | `"on"`       | Value submitted with the form. As natively, `value=""` submits an empty string                                                        |
 | `name`           | `name`               | string                                | —            | Shared by the radios in a group. Inherited from Radio Group when unset               |
 | `form`           | `form`               | string                                | —            | `id` of the `<form>` the field belongs to, when it sits outside it                   |
 | `checked`        | `checked`            | boolean                               | `false`      | Controlled checked state                                                             |

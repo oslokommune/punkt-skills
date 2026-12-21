@@ -8,11 +8,15 @@ Turning on dark mode for a page or section, and what changes with it.
 
 ```html
 <body data-mode="dark">...</body>
-
-<section data-mode="dark" class="p-size-32">...</section>
 ```
 
 The dark scope also sets `color-scheme: dark`, so native controls (date pickers, number spinners, scrollbars) go dark too.
+
+The page background is `<body>`'s `background-default`, so it goes dark too ([body defaults](typography-and-layout.md#body-and-heading-defaults)). A dark section paints nothing: give it a background yourself, or its light text sits on the light page.
+
+```html
+<section data-mode="dark" class="pkt-color-bg-background-default p-size-32">...</section>
+```
 
 ### Light mode inside dark mode
 
@@ -49,6 +53,8 @@ Under `[data-mode="dark"]`, semantic tokens that need a different value get one.
 | `brand-*` and their helper classes | Never change |
 
 This is why semantic tokens beat brand tokens: the token carries the dark mode decision.
+
+Icons in the default dark blue follow the text colour in dark mode. Multi-colour icons keep their colours, and a `--fg-color` you set still wins.
 
 To target dark mode explicitly in your own CSS:
 

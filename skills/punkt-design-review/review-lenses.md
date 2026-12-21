@@ -45,4 +45,4 @@ Run Punkt's pre-merge checklist.
 
 - Run the [responsive checks](../punkt-ux-design/layout-and-page-patterns.md#responsive-checks): the widths, zoom levels and orientations listed there.
 - Nothing is cut off, and stacking makes sense.
-- Touch targets are at least 44–48px. Tables use `dataLabel`.
+- Targets are at least 24 × 24px (WCAG 2.5.8), and 44 × 44px for primary actions on touch screens ([building-accessible-uis.md](../punkt-accessibility/building-accessible-uis.md)). Tables use `dataLabel`.

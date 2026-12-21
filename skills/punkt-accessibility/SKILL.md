@@ -11,7 +11,7 @@ Universal design (UU) for Oslo kommune solutions built with Punkt. Oslo kommune 
 
 1. Punkt components are built and documented against WCAG 2.1, with known issues registered per component. Punkt guarantees them only when they are used as designed.
 2. Each team owns the rest: structure, content, flows, custom code, and its own accessibility statement.
-3. Touch targets are at least 48px, as Punkt's checklist asks. That is stricter than WCAG 2.1 AA.
+3. Targets are at least 24 × 24 CSS px (WCAG 2.2 SC 2.5.8, AA), and 44 × 44 where you can (SC 2.5.5, AAA). Every Punkt button size passes 2.5.8.
 4. Keep Punkt's focus styles. The skip link (`.pkt-skiplink`) is the first focusable element.
 5. Automated tools find only about 30% of issues. Combine automated checks, keyboard testing, a screen reader and user testing.
 6. When asked to verify accessibility, run the relevant checklist and report each item as ✅ pass, ❌ fail or ⚠️ not verified, with evidence: a tool result, the code location, or the manual step performed. Check only the items that apply (a page without forms skips the form items), and never mark as passing what you couldn't check.

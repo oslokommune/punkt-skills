@@ -47,7 +47,7 @@ Use the recommended heading sizes in [typography-and-layout.md](../punkt-css/typ
 
 - Create contrast with weight and size, not colour.
 - Use at most 3–4 text styles on one screen (for example H1, H2, body, small).
-- Keep line length readable, about 60–80 characters. Put prose in `pkt-container--tablet` or a similar width.
+- Keep line length readable, about 60–80 characters. `pkt-container--tablet` alone is too wide: 16px text runs to about 95 characters a line there, 18px to about 85. Cap prose at about 34rem (16px) or 38rem (18px) with `max-inline-size` on the text. Don't use `ch`: Oslo Sans has a wide zero, so `65ch` still gives about 95 characters.
 - Give every block of text a descriptive heading. Keep headings in order (h1 → h2 → h3).
 
 **Don't**

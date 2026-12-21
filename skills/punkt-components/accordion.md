@@ -45,7 +45,7 @@ The icon is a chevron that turns when the row opens. `indicator="plus-minus"` sh
 | `skin`           | `skin`               | `"borderless"` \| `"outlined"` \| `"gray"` \| `"beige"` \| `"blue"` \| `"plus-minus"` | `"borderless"` | Visual style                                     |
 | `compact`        | `compact`            | boolean                                                                              | `false`        | Less padding, for accordions among many elements |
 | `indicator`      | `indicator`          | `"chevron"` \| `"plus-minus"`                                                        | —              | Open/closed icon; chevron when unset             |
-| `ariaLabelledBy` | `aria-labelledby`    | string                                                                               | —              | `id` of the heading that names the accordion     |
+| `ariaLabelledBy` | `aria-labelledby`    | string                                                                               | —              | `id` of the heading that names the accordion. The accordion becomes a `group` |
 | `name`           | `name`               | string                                                                               | —              | Group name passed to the items                   |
 
 ### PktAccordionItem
