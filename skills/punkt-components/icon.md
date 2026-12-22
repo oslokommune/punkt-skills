@@ -4,7 +4,7 @@ An SVG icon from Oslo kommune's icon library. Use only the names listed below.
 
 **React:** `PktIcon` · **Elements:** `<pkt-icon>`
 
-Icons are fetched with `fetch()` from `https://cdn.ikoner.oslo.kommune.no/icons/`, so the CSP needs that origin in `connect-src` ([csp.md](csp.md)). To serve them from somewhere else (CSP, offline), set `path` or `window.pktIconPath`. The loading animations in Loader and Button (`loader`, `spinner`, `spinner-blue`) come from the Punkt CDN (`window.pktAnimationPath`).
+Icons are fetched with `fetch()` from `https://cdn.ikoner.oslo.kommune.no/icons/`, so the CSP needs that origin in `connect-src` ([csp.md](csp.md)). To serve them from somewhere else (CSP, offline), set `path` or `window.pktIconPath`. The loading animations in Loader and Button (`loader`, `spinner`, `spinner-blue`, and seasonal ones such as `snowman`) come from the Punkt CDN (`window.pktAnimationPath`).
 
 ## Props / Attributes
 
