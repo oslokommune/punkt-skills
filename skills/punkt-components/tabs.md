@@ -30,7 +30,7 @@ React also takes a `tabs` array (`{ text, href?, action?, disabled?, controls?, 
 | `controls`   | `controls`           | string                       | —        | `id` of the tab's panel (`aria-controls`)                                |
 | `icon`       | `icon`               | string (icon name)           | —        | Icon in the tab                                                          |
 | `tag`        | `tag`                | string                       | —        | Badge text                                                               |
-| `tagSkin`    | `tag-skin`           | any [Tag](tag.md) skin       | `"blue"` | Badge colour                                                             |
+| `tagSkin`    | `tag-skin`           | any [Tag](tag.md) skin       | `"blue"` | Badge colour. Prefer a `-light` skin, such as `blue-light`               |
 | `disabled`   | `disabled`           | boolean                      | `false`  | Not selectable, skipped by the arrow keys                                |
 
 Elements exports `IPktTabsAttributes` and `IPktTabItemAttributes` with the attribute names, for typing templates.
@@ -68,7 +68,7 @@ Use it for in-page panels, not for a navigation menu.
 ```jsx
 <PktTabs togglePanels ariaLabelledBy="case-heading">
   <PktTabItem index={0} controls="panel-overview" active>Oversikt</PktTabItem>
-  <PktTabItem index={1} controls="panel-documents" tag="3" tagSkin="red">Dokumenter</PktTabItem>
+  <PktTabItem index={1} controls="panel-documents" tag="3" tagSkin="red-light">Dokumenter</PktTabItem>
 </PktTabs>
 <div id="panel-overview">…</div>
 <div id="panel-documents" hidden>…</div>
@@ -82,7 +82,7 @@ Use it for in-page panels, not for a navigation menu.
 ```html
 <pkt-tabs toggle-panels aria-labelledby="case-heading">
   <pkt-tab-item index="0" controls="panel-overview" active>Oversikt</pkt-tab-item>
-  <pkt-tab-item index="1" controls="panel-documents" tag="3" tag-skin="red">Dokumenter</pkt-tab-item>
+  <pkt-tab-item index="1" controls="panel-documents" tag="3" tag-skin="red-light">Dokumenter</pkt-tab-item>
 </pkt-tabs>
 <div id="panel-overview">…</div>
 <div id="panel-documents" hidden>…</div>
