@@ -76,7 +76,7 @@ import { PktTable, PktTableBody, PktTableDataCell, PktTableHeader, PktTableHeade
     <tr role="row">
       <td data-label="Dato">19.01.2026</td>
       <td data-label="Status">
-        <span class="pkt-table__cell-wrapper"><span class="pkt-tag pkt-tag--yellow">Under behandling</span></span>
+        <span class="pkt-table__cell-wrapper"><span class="pkt-tag pkt-tag--yellow-light">Under behandling</span></span>
       </td>
     </tr>
   </tbody>

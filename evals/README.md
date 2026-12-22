@@ -100,11 +100,11 @@ skills-evals/
 
 ## Grader-typer
 
-| Type | Bruk | Viktige felt |
-| --- | --- | --- |
+| Type        | Bruk                                              | Viktige felt                                                        |
+| ----------- | ------------------------------------------------- | ------------------------------------------------------------------- |
 | `tool_used` | At en skill slo inn, eller at den ikke gjorde det | `tool`, `input_match`, `min`, `max`, `arm: both` for negative caser |
-| `regex` | Eksakte fakta i svaret | `pattern`, `flags`, `match: not_contains` |
-| `llm` | Vurderinger som ikke lar seg matche | Rubrikken i brødteksten |
+| `regex`     | Eksakte fakta i svaret                            | `pattern`, `flags`, `match: not_contains`                           |
+| `llm`       | Vurderinger som ikke lar seg matche               | Rubrikken i brødteksten                                             |
 
 `tool_order`, `file_exists` og `baseline` finnes også. Hele formatet er beskrevet i [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md).
 

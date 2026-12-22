@@ -38,7 +38,7 @@ With `clickCardLink` the heading becomes a link covering the whole card, followe
 | `openLinkInNewTab` | `openLinkInNewTab`   | boolean                                                                     | `false`      | Opens the card link in a new tab                             |
 | `metaLead`         | `metaLead`           | string                                                                      | —            | Bold metadata, such as an author                             |
 | `metaTrail`        | `metaTrail`          | string                                                                      | —            | Normal-weight metadata, such as a date                       |
-| `tags`             | `tags`               | `Array<{ text: string, skin?: string, iconName?: string, ariaLabel?: string }>` | —        | Tags on the card. `skin` takes the [Tag](tag.md) skins       |
+| `tags`             | `tags`               | `Array<{ text: string, skin?: string, iconName?: string, ariaLabel?: string }>` | —        | Tags on the card. `skin` takes the [Tag](tag.md) skins; prefer `-light`       |
 | `tagPosition`      | `tagPosition`        | `"top"` \| `"bottom"`                                                       | `"top"`      | Where the tags sit                                           |
 | `ariaLabel`        | `ariaLabel`          | string                                                                      | —            | Accessible name. Defaults to the heading or subheading       |
 
@@ -59,7 +59,7 @@ import { PktCard } from '@oslokommune/punkt-react'
   heading="Barnehageplass"
   clickCardLink="/barnehage/sok"
   image={{ src: '/bilder/barnehage.jpg' }}
-  tags={[{ text: 'Ny', skin: 'green' }]}
+  tags={[{ text: 'Ny', skin: 'green-light' }]}
 />
 
 <PktCard heading="Nyhet" layout="horizontal" metaLead="Bymiljøetaten" metaTrail="15.01.2026">
@@ -74,6 +74,6 @@ import { PktCard } from '@oslokommune/punkt-react'
 <script>
   const card = document.querySelector('pkt-card')
   card.image = { src: '/bilder/barnehage.jpg' }
-  card.tags = [{ text: 'Ny', skin: 'green' }]
+  card.tags = [{ text: 'Ny', skin: 'green-light' }]
 </script>
 ```

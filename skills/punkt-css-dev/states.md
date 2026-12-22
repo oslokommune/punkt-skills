@@ -48,7 +48,7 @@ Consumers put the class on every element that would match: a container with a `:
 
 ## Focus indicators
 
-Visible focus styles go on `:focus-visible`; `:focus` is only for resets. A clicked link or tab keeps focus, so a `:focus` style would stay after the click.
+Visible focus styles go on `:focus-visible`; `:focus` is only for resets. A clicked link or tab keeps focus, so a `:focus` style would stay after the click. The purple `border-states-focus` is reserved for this: never use it, or `brand-purple-1000`, for anything else.
 
 - **Controls** (button, input, checkbox, combobox, listbox, tag, tabs, accordion) use an outline:
 

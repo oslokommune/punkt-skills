@@ -8,6 +8,7 @@ Patterns to search for in the code. Each one usually signals a finding.
 | `border-radius` or `box-shadow` on Punkt components; overrides of `.pkt-*` classes | Restyled components; breaks Oslo's visual identity and can break accessibility |
 | `font-family` declarations other than Punkt's | Oslo Sans is required |
 | `outline: none` or `outline: 0` | Removes the visible focus |
+| `brand-purple-1000` or `#e0adff` anywhere; `border-states-focus` outside focus styles | Purple is reserved for the keyboard focus border, set through `border-states-focus` |
 | `placeholder=` without a visible label | Placeholder used as the label |
 | `disabled` on submit buttons; disabling until the form is valid | Users can't find out what's wrong |
 | `checked` / `defaultChecked` on consent checkboxes | Breaks GDPR opt-in |
@@ -22,5 +23,6 @@ Patterns to search for in the code. Each one usually signals a finding.
 | Deprecated classes and props, such as `.bg-*` and `.txt-*` | Will be removed in a future major version. Don't keep a list here: the component files in [punkt-components](../punkt-components/SKILL.md) mark deprecated props and classes, and [punkt-css](../punkt-css/SKILL.md) marks deprecated CSS |
 | Standalone `gap-size-*` classes | Removed in Punkt 19, so they no longer do anything |
 | Several `skin="primary"` buttons in one view | More than one primary action |
+| Strong tag skins (`blue`, `green`, `red`, `yellow`, `beige`, `blue-dark`) used routinely | Tags should be `-light` by default; strong skins are for special cases |
 | Missing `dataLabel` on `PktTableDataCell` | Unlabelled values on mobile |
 | Toasts that auto-dismiss with important content | Hard for screen-reader users to read |

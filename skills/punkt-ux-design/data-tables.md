@@ -29,7 +29,7 @@ Include only the columns the task needs, with the most important first. Add feat
 - Use moderate row height and subtle row contrast, with enough space between rows.
 - Wide tables: make the header sticky, and optionally the first column. Avoid horizontal scrolling; if you can't, test it with users.
 - Write short, specific column headers. Put a `<caption>` first to name the table.
-- Show status with a tag that has text, coloured by meaning. Never colour alone.
+- Show status with a tag that has text, coloured by meaning, in a `-light` skin (`green-light`, not `green`). Never colour alone.
 - Use small inputs and buttons inside tables, and xsmall only in very dense expert tools.
 
 ## Responsive
@@ -69,4 +69,4 @@ Below 768px, each row becomes a block. **Every data cell needs `dataLabel`**, or
 
 - Choose clarity over density. Use compact sizes only for expert, high-frequency users.
 - Show only the summary numbers that drive decisions, then the work list.
-- Charts: use dark blue for the main series, then distinguishable brand colours with enough contrast. Label series directly, and never rely on colour alone.
+- Charts: use dark blue for the main series, then distinguishable brand colours with enough contrast, but never purple, which is reserved for keyboard focus. Label series directly, and never rely on colour alone.

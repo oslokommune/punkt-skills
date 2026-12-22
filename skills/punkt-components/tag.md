@@ -6,18 +6,18 @@ A short label for a status or category, optionally with an icon or a close butto
 
 ## Skins
 
-Each colour has a strong and a `-light` variant; blue also has `blue-pale`.
+**Use the `-light` skins by default**: `blue-light` rather than `blue`, `green-light` rather than `green`, and so on. Set `skin` explicitly, since the component's own default is `gray`. Use a strong skin only in special cases, when one tag must stand out from the rest, such as a critical status that needs action now. Never use strong skins for a whole list or table column of tags.
 
-| Skin                         | Use                                         |
-| ---------------------------- | ------------------------------------------- |
-| `gray` (default)             | Neutral; the only skin with dark mode       |
-| `gray-light`                 | Quieter neutral                             |
-| `blue-dark`                  | Strong emphasis, light text on a dark fill  |
-| `blue`, `blue-light`, `blue-pale` | Blue, lighter, faintest                |
-| `green`, `green-light`       | Positive status or category                 |
-| `red`, `red-light`           | Negative status or warning                  |
-| `yellow`, `yellow-light`     | Attention or pending                        |
-| `beige`, `beige-light`       | Neutral alternative                         |
+| Use                                | Default skin                             | Strong skin, special cases only |
+| ---------------------------------- | ---------------------------------------- | ------------------------------- |
+| Neutral status or category, filter | `gray-light`                             | `gray` (component default)      |
+| Information or category            | `blue-light`, or the fainter `blue-pale` | `blue`, or `blue-dark` (light text on a dark fill) |
+| Positive status or category        | `green-light`                            | `green`                         |
+| Negative status or warning         | `red-light`                              | `red`                           |
+| Attention or pending               | `yellow-light`                           | `yellow`                        |
+| Neutral alternative                | `beige-light`                            | `beige`                         |
+
+Exception: `gray` is the only skin that adapts to dark mode, so use it for neutral tags in a service that supports dark mode.
 
 ## Props / Attributes
 
@@ -49,9 +49,9 @@ In React, `onClick` on a closable tag is replaced by the close handler: use `onC
 ## Example
 
 ```jsx
-<PktTag skin="green" iconName="check">Godkjent</PktTag>
+<PktTag skin="green-light" iconName="check">Godkjent</PktTag>
 
 {filters.map((f) => (
-  <PktTag key={f.id} closeTag onClose={() => removeFilter(f.id)}>{f.label}</PktTag>
+  <PktTag key={f.id} skin="gray-light" closeTag onClose={() => removeFilter(f.id)}>{f.label}</PktTag>
 ))}
 ```

@@ -16,6 +16,8 @@ Punkt's colour tokens, how to use them in CSS, SCSS and HTML, and the full token
 
 **Use semantic tokens.** They carry the dark mode decision (see [Dark Mode](dark-mode.md)); brand tokens never change. Use a brand token only when no semantic token fits.
 
+**Purple is reserved for keyboard focus.** Never use `--pkt-color-brand-purple-1000` for anything except the focus border shown on keyboard navigation (`:focus-visible`), and set that through `--pkt-color-border-states-focus`, not the brand token. No purple backgrounds, text, icons, other borders, charts or decoration: it would weaken the focus signal.
+
 ## Using colours
 
 Every token is a custom property on `:root`, named `--pkt-color-{token}`. Use it the same way in CSS and SCSS:
@@ -114,7 +116,7 @@ Prefix `brand-`. The neutral scale runs light to dark as the numbers rise.
 | Red         | `red-100` #fff2f1, `red-400` #ffdfdc, `red-600` #ffb4ac, `red-1000` #ff8274 |
 | Yellow      | `yellow-500` #ffe7bc, `yellow-1000` #f9c66b |
 | Beige       | `light-beige-1000` #f8f0dd, `dark-beige-1000` #d0bfae |
-| Purple      | `purple-1000` #e0adff |
+| Purple      | `purple-1000` #e0adff (keyboard focus border only) |
 | Neutrals    | `neutrals-white` #ffffff, `-50` #f9f9f9, `-100` #f2f2f2, `-200` #e6e6e6, `-300` #cccccc, `-400` #b3b3b3, `-500` #9a9a9a, `-600` #808080, `-700` #666666, `-800` #4d4d4d, `-900` #333333, `-1000` #2c2c2c, `neutrals-black` #000000, `neutrals-transparent` |
 
 So the full custom property is, for example, `--pkt-color-brand-neutrals-200`.

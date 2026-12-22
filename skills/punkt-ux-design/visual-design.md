@@ -19,7 +19,7 @@ Class names, token values and SCSS usage are in the **punkt-css** skill ([colors
 | Strong outline | `border-default` |
 | Panels and sections | `surface-subtle-*` (lightest) → `surface-default-*` → `surface-strong-*` (boldest) |
 | Hover and active | Warm blue, through `text-action-*` and `border-states-*` |
-| Focus | `border-states-focus`. Never remove or restyle focus |
+| Focus | `border-states-focus`. The only place purple is used. Never remove or restyle focus |
 
 **Meaning carried by colour.** Always pair colour with text or an icon.
 
@@ -34,6 +34,8 @@ Class names, token values and SCSS usage are in the **punkt-css** skill ([colors
 
 - Prefer semantic tokens, which adapt to dark mode. Use brand tokens only for illustration or decoration.
 - Pick one brand colour as the accent for a service and let shades complement it. Don't use the whole palette on one screen.
+- Never use purple (`brand-purple-1000`) for anything except the focus border on keyboard navigation. Not as an accent, surface, text, icon, chart or decoration colour.
+- Tags use the `-light` skins by default (`blue-light`, not `blue`). Save the strong skins for special cases where one tag must stand out. See [tag.md](../punkt-components/tag.md).
 - Buttons stay blue. Use `green` only to confirm completion ("Fullfør") and `red` only for destructive actions ("Slett").
 - Light brand colours (`brand-blue-1000`, `brand-green-1000`, `brand-yellow-1000`, `brand-red-1000`) are surfaces and accents, never text colours on white.
 - Every text/background pair must pass WCAG AA: 4.5:1 for normal text, 3:1 for large text and UI parts. Check with Punkt's kontrastsjekker, and test with a colour-blindness simulator such as Color Oracle.
