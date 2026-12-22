@@ -16,7 +16,7 @@ Internals of specific components that are easy to break. Read the section for th
 
 - `button.pkt-link` shares the `a` rules through `button:where(.pkt-link:not(.pkt-btn))`, which keeps the specificity of `a`, and resets the button's font. `.pkt-btn` and `.pkt-link-button` are left out because Helptext and the header put `pkt-link` on their own buttons.
 - Normalise's `[type='button']:-moz-focusring` outline (0,2,0) beats the shared focus rule, so the button turns it off in its own rule.
-- In `--icon-left`/`--icon-right` the icon sits on the first text line, offset by `(1lh - var(--pkt-link-icon-size)) / 2`. A component that resizes `.pkt-link__icon` must set `--pkt-link-icon-size` to the same size, as breadcrumbs and `.pkt-icon--inherit` do, or the icon drifts off the line.
+- In `--icon-left`/`--icon-right` the icon sits on the first text line, offset by `(1lh - var(--pkt-link-icon-size)) / 2`. A component that resizes `.pkt-link__icon` must set `--pkt-link-icon-size` to the same size, as breadcrumbs and `.pkt-icon--inherit` do, or the icon drifts off the line. The offset counts from the top of the link, so a `p` inside it (MDX wraps link text on its own line in one) gets `margin-block: 0` through `:where(p)`.
 - The visited colour excludes `.pkt-linkcard`, `.pkt-btn` and `.pkt-tabs__link` by name (see [States](states.md#avoid-naming-other-components-in-not)).
 
 ## Checkbox and radio
