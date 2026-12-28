@@ -22,6 +22,16 @@ Copy the block you need into your task list and tick items off as you go. Run ev
 - [ ] Every item in "Before you finish" passes
 ```
 
+## New or changed animation
+
+For a seasonal loader animation in `packages/assets/src/animations/`:
+
+```markdown
+- [ ] npm run svgo-animations -- {name}.svg      (optimises the file in place; plain `svgo` deletes the hidden frames)
+- [ ] Compare the result with the export frame by frame at a large size, then commit the optimised file
+- [ ] Under 200 KB, or the `punkt-assets` build fails (`packages/assets/CONTRIBUTING.md`, "Animasjoner")
+```
+
 ## Before you finish
 
 For every change to React, including a new component:
