@@ -19,6 +19,7 @@ Copy the block you need into your task list and tick items off as you go. Run ev
 - [ ] Conformance test `packages/conformance/src/tests/{name}.conformance.test.tsx`; with `isHTML`, `spec: '{name}'` and the Astro component (cross-framework.md#conformance-and-html-recipes)
 - [ ] `<section data-section="test">` on both dev pages and `packages/e2e/tests/{name}.spec.ts` (root CLAUDE.md, "E2E Tests")
 - [ ] Code Connect template `code-connect/elements/{name}.figma.ts` once the component exists in Figma (`code-connect/README.md`)
+- [ ] Folder name differs from the docs page, or there is no docs page: path added to `EXTRA_PATHS` or `NO_DOCS_PAGE` in `apps/docs-astro/scripts/last-updated.mjs` (root CLAUDE.md, "Sist oppdatert")
 - [ ] Every item in "Before you finish" passes
 ```
 
@@ -46,6 +47,7 @@ For every change to Elements, including a new element:
 - [ ] npm run test-conformance                    (rendered DOM changed)
 - [ ] npm run test-e2e -- tests/{name}.spec.ts    (behaviour changed)
 - [ ] Same change needed in React? Run the punkt-react-dev checklist as well
+- [ ] Commit type `feat`, `fix` or `perf` only if users notice the change; otherwise `[skip sist-oppdatert]` in the description (root CLAUDE.md, "Sist oppdatert")
 ```
 
 Fix every failure and rerun the failing command until all pass.
